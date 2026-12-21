@@ -186,3 +186,16 @@ body > .site-bar .bar {width:calc(min(100%,1220px) - 12rem);margin-inline:auto}
 @media(max-width:979px){body > .site-bar .bar {width:calc(100% - 4rem)}}
 #main > .inner {padding-top:1.5em}
 #main > .inner > section#banner {margin-top:0}
+/* The guiding question: the one typographic moment of the opening panel,
+   in the guide's serif italic and the lantern colour. */
+@font-face{font-family:"Guide Serif";src:url(../../bmep/fonts/guide-serif-italic.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+#banner .content .research-question {
+  margin:1.3em 0 1.5em;padding:.15em 0 .15em 1.1em;border-left:2px solid var(--c);
+  font-family:"Guide Serif",Georgia,serif;font-style:italic;font-weight:400;
+  font-size:24px;line-height:1.38;letter-spacing:-.005em;color:var(--c);
+  max-width:26em;text-wrap:balance
+}
+html[data-theme="dark"] #banner .content .research-question {text-shadow:0 0 18px rgba(241,196,140,.22)}
+@media(max-width:979px){#banner .content .research-question {font-size:21px}}
+@media(max-width:480px){#banner .content .research-question {font-size:19.5px;padding-left:.9em}}
+#banner .content .research-question + p{margin-top:0}@media(max-width:480px){#banner .content .research-question{text-wrap:pretty;margin-bottom:1.2em}}
