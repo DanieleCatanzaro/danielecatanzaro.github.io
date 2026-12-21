@@ -141,9 +141,8 @@ h1,h2,h3,h4 {letter-spacing:-.01em}
 #contact .page-footer {border-top:0;margin-top:1.5em;padding-top:0}
 
 /* Opening: the introduction on a panel, the profiles as small cards. */
-#banner {border:0}
-#banner > .content {padding:2em 2.2em;background:var(--panel);border-radius:10px}
+#main > .inner > #banner {border:0;margin-top:1.5em;margin-bottom:2.2em;padding:2.2em 2.4em;background:var(--panel);border-radius:10px}
 #banner > .content > header h1 {margin-top:0}
 #main .profile-links {margin:1.2em 0 0}
 #main .profile-links li {background:var(--wash)}
-@media(max-width:979px){#banner > .content {padding:1.4em 1.3em}}
+@media(max-width:979px){#main > .inner > #banner {padding:1.4em 1.3em}}
