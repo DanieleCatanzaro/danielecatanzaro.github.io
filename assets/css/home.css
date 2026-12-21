@@ -174,3 +174,8 @@ body {font-size:16px}
 #main .fold > summary h4, #main .fold > summary h3 {margin:0}
 /* In the dark theme the subtitles glow faintly, like lanterns in mist. */
 html[data-theme="dark"] #main h4, html[data-theme="dark"] #main .fold > summary h3, html[data-theme="dark"] #main .fold > summary h4 {text-shadow:0 0 14px rgba(241,196,140,.28)}
+/* Contact addresses a little smaller. */
+#main #offices p {font-size:14px;line-height:1.6}
+/* Dante closes the page on its own, under the last panel. */
+#main .page-coda {border-top:0;margin:1.4em 0 3em;padding:0;text-align:center}
+#main .page-coda p {color:var(--muted);font-size:14px;line-height:1.6;margin:0}
