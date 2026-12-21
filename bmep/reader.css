@@ -1,47 +1,58 @@
 @import url("../assets/css/reading.css");
 @font-face{font-family:"Guide Serif";src:url(fonts/guide-serif-roman.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 @font-face{font-family:"Guide Serif";src:url(fonts/guide-serif-italic.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
-:root,:root.light,:root[data-theme="light"]{--reading-serif:"Guide Serif",Georgia,serif}
+/* The guide follows the homepage: system font, the same sizes, each chapter on a panel. */
+:root,:root.light,:root[data-theme]{--reading-serif:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--reading-ui:var(--reading-serif)}
 *{box-sizing:border-box}
 :root{scroll-padding-top:6rem}
-body{margin:0;color:var(--fg);background:var(--bg);font:18px/1.68 var(--reading-serif)}
-nav,figure,footer,aside,.contents,.tag,summary,.source{font:15px/1.55 var(--reading-ui)}
+body{margin:0;color:var(--fg);background:var(--bg);font:16px/1.65 var(--reading-serif);overflow-x:clip}
 a,summary,button{color:var(--a);cursor:pointer;text-underline-offset:.2em}a:hover,summary:hover{color:var(--b)}
-nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
-nav>div:first-child{width:min(94%,1100px);margin:auto;height:64px;display:flex;align-items:center;gap:22px;position:relative}
-.author{font:bold 19px Georgia;color:var(--fg)}.brand{border-left:1px solid var(--line);padding-left:20px;letter-spacing:.12em;font-size:13px;font-weight:bold}.here{color:var(--muted);margin-left:auto}
-.progress{height:2px;background:var(--a)}nav a,.contents a,footer a{text-decoration:none}
-#theme,#chapters summary{display:grid;place-items:center;min-width:36px;height:40px;font-size:23px;background:none;border:0;padding:0}
-#chapters summary::-webkit-details-marker{display:none}
-#chapters div{position:absolute;right:0;top:100%;width:min(325px,94vw);background:var(--wash);padding:12px;border:1px solid var(--line);max-height:80vh;overflow:auto;box-shadow:0 12px 26px #0003}
-details a{display:block;padding:9px}article details a{display:inline;padding:0}
-small{color:var(--muted);margin-right:1em;font-variant-numeric:tabular-nums}
-[aria-current],strong{color:var(--b)}
-main{width:min(90%,745px);margin:clamp(34px,6vw,80px) auto}
-header{border-bottom:1px solid var(--line);margin-bottom:2em}
-.tag,figcaption{color:var(--a);letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:650}
-h1,h2,.lead{font-family:var(--reading-serif);text-wrap:balance}
-h1{font-size:clamp(37px,6vw,62px);line-height:1.08;letter-spacing:-.035em;margin:.35em 0}
-.lead{font-size:clamp(21px,3vw,26px);line-height:1.4;color:var(--muted)}
-h2{font-size:1.55em;line-height:1.22;margin:1.7em 0 .45em}
-blockquote{border-left:3px solid var(--b);margin:1.8em 0;padding-left:1em;font-size:1.3em;line-height:1.45}
-figure{margin:2em 0;background:var(--wash);padding:clamp(14px,3vw,28px);border-block:1px solid var(--line);font-variant-numeric:tabular-nums}
-figure:empty{display:none}figcaption{margin-bottom:1rem}
-button,select{background:var(--bg);border:1px solid var(--line);padding:.55em .85em;border-radius:4px;font:inherit;color:var(--fg)}
+/* Same column as the homepage: at most 1220px, less the same side margins. */
+.site-bar .bar,main{width:calc(min(100%,1220px) - 12rem);margin-inline:auto}
+@media(max-width:1680px){.site-bar .bar,main{width:calc(min(100%,1220px) - 10rem)}}
+@media(max-width:1280px){.site-bar .bar,main{width:calc(min(100%,1220px) - 8rem)}}
+@media(max-width:979px){.site-bar .bar,main{width:calc(100% - 4rem)}}
+main{margin-block:1.5em 3em;padding:2.4em 2.6em 1.6em;background:var(--panel);border-radius:10px}
+@media(max-width:979px){main{padding:1.8em 1.3em 1em;border-radius:8px}}
+header{margin-bottom:1.6em}
+.tag{color:var(--muted);font-size:14px}
+h1,h2{font-weight:700;color:var(--a);text-wrap:balance}
+h1{font-size:clamp(30px,3.4vw,40px);line-height:1.15;letter-spacing:-.025em;margin:.3em 0 .35em}
+.lead{font-size:18px;line-height:1.5;color:var(--muted);margin:0;text-wrap:balance}
+h2{font-size:20px;line-height:1.5;letter-spacing:-.01em;margin:1.9em 0 .6em}
+strong{font-weight:600}
+article a{text-decoration:underline}
+blockquote{margin:1.6em 0;padding:.1em 0 .1em 1.2em;border-left:2px solid var(--b);text-wrap:balance}
+figure{margin:1.8em 0;padding:clamp(14px,3vw,26px);background:var(--wash);border-radius:8px;font:15px/1.55 var(--reading-ui);font-variant-numeric:tabular-nums}
+figure:empty{display:none}
+figcaption{margin-bottom:1rem;color:var(--c);font-weight:700}
+button,select{background:var(--panel);border:1px solid var(--line);padding:.5em .85em;border-radius:6px;font:inherit;color:var(--fg)}
 button:hover,button[aria-pressed=true]{border-color:var(--a);color:var(--a)}
-.controls,footer{display:flex;flex-wrap:wrap;gap:.45em;justify-content:space-between;align-items:center}
-.controls{justify-content:center;margin:.6rem 0}
+.controls{display:flex;flex-wrap:wrap;gap:.45em;justify-content:center;align-items:center;margin:.6rem 0}
 svg{display:block;margin:auto;max-width:100%}figure svg{width:min(100%,480px)}svg text{fill:var(--fg);text-anchor:middle;font:bold 17px system-ui}
-.eq{font:1.15em/1.6 var(--reading-serif);text-align:center;padding:8px;color:var(--a);overflow:auto}
-aside,footer,.contents,article details{border-top:1px solid var(--line);padding:1.25rem 0;margin-top:1.4rem}
-aside{color:var(--muted);overflow-wrap:anywhere}aside h2{margin:0}aside li{margin:.65em 0}aside ul{padding-left:1.2em}
-.contents div{display:grid;grid-template-columns:1fr 1fr}
+/* Displayed formulas in a serif made for reading mathematics, variables in italic. */
+.eq{font-family:"Guide Serif","STIX Two Math","Cambria Math",Georgia,serif;font-size:1.3em;line-height:1.7;text-align:center;padding:.4em 8px;color:var(--fg);overflow:auto;font-variant-numeric:lining-nums}
+.eq i{font-style:italic;padding-right:.04em}
+sub,sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline}
+sub{bottom:-.3em}sup{top:-.45em}
+.eq sub,.eq sup{font-size:.68em}
+aside{margin-top:2em;padding:1.1em 1.3em;background:var(--wash);border-radius:8px;color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+aside h2{margin:0 0 .4em;font-size:16px;color:var(--c)}aside p{margin:.4em 0}aside li{margin:.65em 0}aside ul{padding-left:1.2em}
+footer{display:flex;flex-wrap:wrap;gap:.45em;justify-content:space-between;align-items:center;margin-top:1.6em;font-size:15px}
+footer a{text-decoration:none;font-weight:600}
+.contents{margin-top:2em}
+.contents summary{color:var(--c);font-weight:700;margin-bottom:.8em}
+.contents div{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.5em}
+.contents a{display:block;padding:.55em .8em;background:var(--wash);border-radius:6px;text-decoration:none;font-size:15px;font-weight:600}
+.contents small{color:var(--muted);margin-right:.8em;font-weight:400;font-variant-numeric:tabular-nums}
+article details{margin-top:1.4rem}
+.contents [aria-current]{color:var(--b)}
 input[type=range]{width:100%;accent-color:var(--a)}table{width:100%;border-collapse:collapse;text-align:center;font-size:inherit}td,th{padding:.45em .2em;border-bottom:1px solid var(--line)}td button{padding:.4em}
 output{color:var(--b);display:block;text-align:center;margin-top:1em;font-weight:600}mark{background:var(--b);color:var(--bg)}
 .dna{font:bold clamp(15px,4vw,21px)/1.8 monospace;letter-spacing:.08em;text-align:center;white-space:pre}
-.skip{position:absolute;left:-200vw}.skip:focus{left:0;z-index:8;background:var(--bg)}
-@media(max-width:600px){body{font-size:17px}.here{display:none}.brand{margin-right:auto;padding-left:9px}nav>div:first-child{gap:7px}.author{font-size:16px}figure{font-size:13px;margin-inline:-2vw}.contents div{display:block}td button{padding:.35em .1em}.dna{letter-spacing:0}.eq{font-size:1.05em}footer{font-size:13px}}
-@media print{nav,footer,.contents{display:none}figure{break-inside:avoid}}
+.skip{position:absolute;left:-200vw}.skip:focus{left:0;z-index:2100;background:var(--bg)}
+@media(max-width:600px){body{font-size:15.5px}figure{font-size:13px;margin-inline:-.6em;padding:12px}td button{padding:.35em .1em}.dna{letter-spacing:0}.eq{font-size:1.15em}footer{font-size:13px}}
+@media print{.site-bar,footer,.contents{display:none}figure{break-inside:avoid}main{background:none;padding:0}}
 @media(max-width:390px){.dna{font-size:clamp(13px,4.4vw,16px)}td{padding:4px 1px}#matrix td button{font-size:11px}}
-
-article,.eq{font-variant-numeric:lining-nums}
+article{font-variant-numeric:lining-nums}
+.eq .op{font-size:1.3em;line-height:0;vertical-align:-.08em;padding-right:.08em}

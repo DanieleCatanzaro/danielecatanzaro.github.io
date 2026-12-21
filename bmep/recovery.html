@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>First the topology, then the branch lengths · Daniele Catanzaro</title><meta name="description" content="Pauplin’s formula lets us compare topologies without computing a separate vector of branch lengths for every candidate. What can we recover after we have chosen one?">
-<link rel="stylesheet" href="reader.css"><script defer src="reader.js"></script>
+<link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="../assets/css/bar.css"><script defer src="reader.js"></script>
 <script data-goatcounter="https://danielecatanzaro.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head>
-<body><a class="skip" href="#main">Skip to text</a><nav><div><a class="author" href="../index.html">Daniele Catanzaro</a><a class="brand" href="./">BMEP</a>
+<body><a class="skip" href="#main">Skip to text</a><nav class="site-bar" aria-label="Main navigation"><div class="bar"><a class="author" href="../index.html">Daniele Catanzaro</a><a class="brand" href="./">BMEP</a>
 <span class="here">Branch lengths</span><button id="theme" aria-label="Toggle color theme">◐</button><details id="chapters"><summary aria-label="Chapters"><svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M2 4H22 M2 11H22 M2 18H22"/></svg></summary><div><a href="./"><small>01</small>Inference</a><a href="applications.html"><small>02</small>Applications</a><a href="criteria.html"><small>03</small>Criteria</a><a href="distances.html"><small>04</small>Distances</a><a href="compression.html"><small>05</small>Compression</a><a href="additivity.html"><small>06</small>Additivity</a><a href="fitting.html"><small>07</small>Fitting</a><a href="history.html"><small>08</small>History</a><a href="problem.html"><small>09</small>The BMEP</a><a href="statistics.html"><small>10</small>Statistics</a><a href="recovery.html" aria-current="page"><small>11</small>Branch lengths</a><a href="interpretations.html"><small>12</small>Interpretations</a><a href="entropy.html"><small>13</small>Entropy</a><a href="scaling.html"><small>14</small>Symmetric scaling</a><a href="likelihood.html"><small>15</small>Likelihood</a></div></details></div><div class="progress" style="width:73.333%"></div></nav>
 <main id="main"><header><div class="tag">Balanced minimum evolution &nbsp; / &nbsp; 11 of 15</div>
 <h1>First the topology, then the branch lengths</h1><p class="lead">Pauplin’s formula lets us compare topologies without computing a separate vector of branch lengths for every candidate. What can we recover after we have chosen one?</p></header>
 <article>
 <h2>Eliminating the continuous parameters</h2>
-<p>Fix a labeled topology T. The weighted least squares model associated with BME uses a diagonal variance matrix V whose entry for pair ij is proportional to 2<sup>τᵢⱼ</sup>. The unconstrained estimate solves the normal equations</p>
-<div class="eq">(Y<sub>T</sub>ᵀ V⁻¹ Y<sub>T</sub>) ŵ = Y<sub>T</sub>ᵀ V⁻¹ d̂.</div>
+<p>Fix a labeled topology T. The weighted least squares model associated with BME uses a diagonal variance matrix V whose entry for pair ij is proportional to 2<sup>τ<sub>ij</sub></sup>. The unconstrained estimate solves the normal equations</p>
+<div class="eq">(Y<sub>T</sub><sup>T</sup> V<sup>−1</sup> Y<sub>T</sub>) ŵ = Y<sub>T</sub><sup>T</sup> V<sup>−1</sup> d̂.</div>
 <p>The sum of these estimates is exactly the BME score. Thus we can evaluate the total directly during the search and solve for individual lengths only on the chosen topology. The link concerns a particular weighting scheme. Arbitrary weighted least squares estimators do not inherit all the properties of BME.</p>
 <h2>Recovering a quartet</h2>
 <p>On AB | CD write a, b, c and d for the terminal lengths and x for the internal length. In exact data the difference d<sub>AC</sub> − d<sub>BC</sub> cancels the shared path and leaves a − b. The same is true with D in place of C. Average the two contrasts and combine with a + b = d<sub>AB</sub>.</p>

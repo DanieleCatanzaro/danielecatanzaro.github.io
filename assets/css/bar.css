@@ -1,0 +1,20 @@
+/* The top bar shared by the homepage and the BMEP guide. */
+.site-bar {position:sticky;top:0;z-index:2000;background:var(--bg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.site-bar::after {content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
+.site-bar .bar {height:64px;display:flex;align-items:center;gap:22px;position:relative}
+.site-bar a {text-decoration:none;border:0;color:var(--a)}
+.site-bar a:hover, .site-bar summary:hover, .site-bar button:hover {color:var(--b)}
+.site-bar .author {font-size:19px;font-weight:700;letter-spacing:-.01em;color:var(--fg)}
+.site-bar .brand {border-left:1px solid var(--line);padding-left:20px;letter-spacing:.12em;font-size:13px;font-weight:700}
+.site-bar .here {color:var(--muted);margin-left:auto;white-space:nowrap}
+.site-bar #theme, .site-bar summary {display:grid;place-items:center;min-width:36px;height:40px;margin:0;padding:0;border:0;background:none;box-shadow:none;color:var(--a);font-family:inherit;font-size:23px;font-weight:400;line-height:1;letter-spacing:0;text-transform:none;cursor:pointer;list-style:none}
+.site-bar summary::-webkit-details-marker {display:none}
+.site-bar details > div {position:absolute;right:0;top:100%;width:min(325px,94vw);max-height:80vh;overflow:auto;padding:12px;background:var(--wash);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 26px #0003}
+.site-bar details a {display:block;padding:9px}
+.site-bar details .sub a {padding:5px 9px 5px 26px;font-size:14px}
+.site-bar details .guide {margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
+.site-bar small {color:var(--muted);margin-right:1em;font-variant-numeric:tabular-nums}
+.site-bar [aria-current] {color:var(--b)}
+.site-bar .progress {position:fixed;left:0;top:62px;width:0;height:2px;background:var(--a);z-index:2001}
+.site-bar a:focus-visible, .site-bar summary:focus-visible, .site-bar button:focus-visible {outline:2px solid var(--a);outline-offset:2px}
+@media(max-width:600px){.site-bar .author:not(:has(+ .brand)) {margin-right:auto}.site-bar .here {display:none}.site-bar .brand {margin-right:auto;padding-left:9px}.site-bar .bar {gap:7px}.site-bar .author {font-size:16px}}

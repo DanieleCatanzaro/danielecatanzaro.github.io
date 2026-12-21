@@ -128,3 +128,15 @@ if($('products')){
  const {K,log}=balance(D);
  $('products').innerHTML='<figcaption>Original quartet · all candidates</figcaption>'+table(['Split','Product','−½ log₂ ℒ + K','L(T)'],names.map((x,t)=>[x,(2**log[t]).toFixed(6),f(K-log[t]/2),f(L(t))]))+out('K = '+f(K)+' · AB | CD maximizes the product');
 }
+
+// Set single-letter variables in displayed formulas in italic.
+document.querySelectorAll('.eq').forEach(eq=>{
+ const walk=document.createTreeWalker(eq,NodeFilter.SHOW_TEXT),nodes=[];
+ while(walk.nextNode())nodes.push(walk.currentNode);
+ nodes.forEach(n=>{
+  const html=n.data.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  let out=n.parentNode.nodeName==='SUB'&&/^[a-z,]+$/.test(n.data)?html.replace(/[a-z]+/g,'<i>$&</i>'):html.replace(/(^|[^A-Za-zα-ω;&])([A-Za-zα-ωϕ])(?![A-Za-zα-ω])/g,'$1<i>$2</i>');
+  out=out.replace(/[∑∏]/g,'<span class="op">$&</span>');
+  if(out!==html){const s=document.createElement('span');s.innerHTML=out;n.replaceWith(...s.childNodes)}
+ });
+});

@@ -499,6 +499,7 @@
     </style>
     <link href="assets/css/reading.css" rel="stylesheet"/>
     <link href="assets/css/home.css" rel="stylesheet"/>
+    <link href="assets/css/bar.css" rel="stylesheet"/>
   </head>
   <body class="is-preload">
     <!-- Wrapper -->
@@ -507,22 +508,18 @@
       <div id="main">
         <div class="inner">
           <!-- Header -->
-          <header id="header">
-            <nav class="top-nav" aria-label="Main navigation">
-              <a class="theme-toggle" href="#" id="theme-toggle" aria-label="Toggle dark mode">
-                <i class="icon solid fa-moon"></i>
-              </a>
-              <a class="nav-toggle" id="nav-toggle" href="#" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav-panel" role="button">
-                <i class="icon solid fa-bars"></i>
-              </a>
-              <div class="nav-links" id="mobile-nav-panel">
-                <a href="#top" data-section="banner">Home</a>
-                <a href="#biography" data-section="biography">Biography</a>
-                <a href="#research" data-section="research">Research</a>
-                <div class="nav-item" id="nav-publications">
+          <nav class="site-bar" aria-label="Main navigation">
+            <div class="bar">
+              <a class="author" href="#top">Daniele Catanzaro</a>
+              <span class="here" id="here">Home</span>
+              <button id="theme" type="button" aria-label="Toggle color theme">&#9680;</button>
+              <details id="chapters"><summary aria-label="Sections"><svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M2 4H22 M2 11H22 M2 18H22"/></svg></summary>
+                <div id="mobile-nav-panel">
+                  <a href="#top" data-section="banner">Home</a>
+                  <a href="#biography" data-section="biography">Biography</a>
+                  <a href="#research" data-section="research">Research</a>
                   <a href="#scientificproduction" data-section="scientificproduction">Publications</a>
-                  <button type="button" class="sub-toggle" aria-label="Show the Publications menu" aria-expanded="false" aria-controls="publications-menu"></button>
-                  <div class="sub-links" id="publications-menu">
+                  <div class="sub">
                     <a href="#selected-contributions">Selected Contributions</a>
                     <a href="#classification">Publications by Research Area</a>
                     <a href="#under-review" data-open="under-review">Manuscripts Under Review</a>
@@ -530,14 +527,16 @@
                     <a href="#codes">Software &amp; Data</a>
                     <a href="#journals-metrics">Publication Venues</a>
                   </div>
+                  <a href="#talks" data-section="talks">Talks</a>
+                  <a href="#teaching" data-section="teaching">Teaching</a>
+                  <a href="#supervision" data-section="supervision">Supervision</a>
+                  <a href="#contact" data-section="contact">Contact</a>
+                  <a class="guide" href="bmep/">Guide to the BMEP</a>
                 </div>
-                <a href="#talks" data-section="talks">Talks</a>
-                <a href="#teaching" data-section="teaching">Teaching</a>
-                <a href="#supervision" data-section="supervision">Supervision</a>
-                <a href="#contact" data-section="contact">Contact</a>
-              </div>
-            </nav>
-          </header>
+              </details>
+            </div>
+            <div class="progress" id="progress"></div>
+          </nav>
           <!-- Banner -->
           <section id="banner">
             <div class="content">
@@ -1654,80 +1653,30 @@
     <script>
     (function () {
       const root = document.documentElement;
-      const toggle = document.getElementById('theme-toggle');
-      const icon = toggle.querySelector('i');
-
-
-
-      function updateIcon() {
-        const isDark = root.getAttribute('data-theme') === 'dark';
-        icon.classList.toggle('fa-moon', !isDark);
-        icon.classList.toggle('fa-sun', isDark);
-      }
-
-      updateIcon();
-
-      toggle.addEventListener('click', function (e) {
-        e.preventDefault();
-        const isDark = root.getAttribute('data-theme') === 'dark';
-        const next = isDark ? 'light' : 'dark';
+      document.getElementById('theme').addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         root.setAttribute('data-theme', next);
         try { localStorage.setItem('bmep-light', next === 'light' ? 'yes' : 'no'); } catch {}
-        updateIcon();
       });
     })();
     </script>    
     <script>
       (function () {
-        const navToggle = document.getElementById('nav-toggle');
+        const menu = document.getElementById('chapters');
         const navPanel = document.getElementById('mobile-nav-panel');
-        const item = document.getElementById('nav-publications');
-        const subToggle = item.querySelector('.sub-toggle');
+        const here = document.getElementById('here');
+        const progress = document.getElementById('progress');
 
-        // Hamburger menu (phones and small tablets)
-        function setMenu(open) {
-          document.body.classList.toggle('menu-open', open);
-          navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        }
-
-        navToggle.addEventListener('click', function (event) {
-          event.preventDefault();
-          setMenu(!document.body.classList.contains('menu-open'));
-        });
-
-        // Publications submenu (horizontal bar)
-        let hovering = false;
-
-        function setSub(open) {
-          item.classList.toggle('open', open);
-          subToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        }
-
-        item.addEventListener('pointerenter', function (event) {
-          if (event.pointerType === 'mouse') { hovering = true; setSub(true); }
-        });
-        item.addEventListener('pointerleave', function (event) {
-          if (event.pointerType === 'mouse') { hovering = false; setSub(false); }
-        });
-        item.addEventListener('focusout', function (event) {
-          if (!hovering && !item.contains(event.relatedTarget)) { setSub(false); }
-        });
-        subToggle.addEventListener('click', function () {
-          setSub(hovering || !item.classList.contains('open'));
-        });
+        function setMenu(open) { menu.open = open; }
+        function setSub() {}
 
         document.addEventListener('click', function (event) {
-          if (!navToggle.contains(event.target) && !navPanel.contains(event.target)) {
-            setMenu(false);
-            setSub(false);
-          }
+          if (!menu.contains(event.target)) { setMenu(false); }
         });
         document.addEventListener('keydown', function (event) {
-          if (event.key === 'Escape') {
-            const back = item.querySelector('.sub-links').contains(document.activeElement) && subToggle.offsetParent;
+          if (event.key === 'Escape' && menu.open) {
             setMenu(false);
-            setSub(false);
-            if (back) { subToggle.focus(); }
+            menu.querySelector('summary').focus();
           }
         });
 
@@ -1797,6 +1746,9 @@
             if (i === current) { link.setAttribute('aria-current', 'location'); }
             else { link.removeAttribute('aria-current'); }
           });
+          here.textContent = links[current].textContent;
+          const room = page.scrollHeight - window.innerHeight;
+          progress.style.width = (room > 0 ? Math.min(100, 100 * window.scrollY / room) : 0) + '%';
         }
 
         function queueMark() {

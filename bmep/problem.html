@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Which phylogeny has minimum balanced length? · Daniele Catanzaro</title><meta name="description" content="The distance matrix is given. The unknown is the pattern of connections among the labeled leaves.">
-<link rel="stylesheet" href="reader.css"><script defer src="reader.js"></script>
+<link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="../assets/css/bar.css"><script defer src="reader.js"></script>
 <script data-goatcounter="https://danielecatanzaro.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head>
-<body><a class="skip" href="#main">Skip to text</a><nav><div><a class="author" href="../index.html">Daniele Catanzaro</a><a class="brand" href="./">BMEP</a>
+<body><a class="skip" href="#main">Skip to text</a><nav class="site-bar" aria-label="Main navigation"><div class="bar"><a class="author" href="../index.html">Daniele Catanzaro</a><a class="brand" href="./">BMEP</a>
 <span class="here">The BMEP</span><button id="theme" aria-label="Toggle color theme">◐</button><details id="chapters"><summary aria-label="Chapters"><svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M2 4H22 M2 11H22 M2 18H22"/></svg></summary><div><a href="./"><small>01</small>Inference</a><a href="applications.html"><small>02</small>Applications</a><a href="criteria.html"><small>03</small>Criteria</a><a href="distances.html"><small>04</small>Distances</a><a href="compression.html"><small>05</small>Compression</a><a href="additivity.html"><small>06</small>Additivity</a><a href="fitting.html"><small>07</small>Fitting</a><a href="history.html"><small>08</small>History</a><a href="problem.html" aria-current="page"><small>09</small>The BMEP</a><a href="statistics.html"><small>10</small>Statistics</a><a href="recovery.html"><small>11</small>Branch lengths</a><a href="interpretations.html"><small>12</small>Interpretations</a><a href="entropy.html"><small>13</small>Entropy</a><a href="scaling.html"><small>14</small>Symmetric scaling</a><a href="likelihood.html"><small>15</small>Likelihood</a></div></details></div><div class="progress" style="width:60.000%"></div></nav>
 <main id="main"><header><div class="tag">Balanced minimum evolution &nbsp; / &nbsp; 09 of 15</div>
 <h1>Which phylogeny has minimum balanced length?</h1><p class="lead">The distance matrix is given. The unknown is the pattern of connections among the labeled leaves.</p></header>
@@ -12,16 +12,16 @@
 <p>Let Γ be a set of n ≥ 3 taxa. We represent a phylogeny by the triple T = (U, φ, w). The unrooted binary tree U is the underlying graph, φ assigns each taxon to a distinct leaf and w records the branch lengths. An internal vertex has degree three. The labeled topology consists of U and φ together.</p>
 <p>Write 𝒯<sub>n</sub> for the set of such topologies. Since the BME length depends only on the labeled topology and the input matrix D, we use T for a candidate topology whenever we evaluate it.</p>
 <h2>Two lengths on the same path</h2>
-<p>The entry dᵢⱼ of D estimates evolutionary change in substitutions per site. The integer τᵢⱼ(T) counts branches on the unique path from i to j. Increasing a branch length changes the evolutionary distance along that path while leaving the number of branches unchanged.</p>
+<p>The entry d<sub>ij</sub> of D estimates evolutionary change in substitutions per site. The integer τ<sub>ij</sub>(T) counts branches on the unique path from i to j. Increasing a branch length changes the evolutionary distance along that path while leaving the number of branches unchanged.</p>
 <h2>From a fork to a coefficient</h2>
-<p>Start at leaf i with unit mass. At each internal vertex divide the arriving mass equally between the two branches leading away from i. A path of τᵢⱼ branches passes through τᵢⱼ − 1 forks. The fraction reaching j is therefore</p>
-<div class="eq">γᵢⱼ(T) = 2<sup>1−τᵢⱼ(T)</sup>.</div>
+<p>Start at leaf i with unit mass. At each internal vertex divide the arriving mass equally between the two branches leading away from i. A path of τ<sub>ij</sub> branches passes through τ<sub>ij</sub> − 1 forks. The fraction reaching j is therefore</p>
+<div class="eq">γ<sub>ij</sub>(T) = 2<sup>1−τ<sub>ij</sub>(T)</sup>.</div>
 <figure id="walk"></figure>
 <h2>The optimization problem</h2>
 <p>Given a symmetric matrix D of nonnegative evolutionary distances with zero diagonal, find a topology T in 𝒯<sub>n</sub> minimizing the estimated total branch length</p>
-<div class="eq">L(T) = ∑<sub>i&lt;j</sub> γᵢⱼ(T) dᵢⱼ.</div>
+<div class="eq">L(T) = ∑<sub>i&lt;j</sub> γ<sub>ij</sub>(T) d<sub>ij</sub>.</div>
 <p>The tutorial sums over ordered pairs. Each unordered pair then occurs twice, so its coefficient in each direction is halved.</p>
-<div class="eq">L(T) = ∑<sub>i</sub> ∑<sub>j≠i</sub> dᵢⱼ / 2<sup>τᵢⱼ(T)</sup>.</div>
+<div class="eq">L(T) = ∑<sub>i</sub> ∑<sub>j≠i</sub> d<sub>ij</sub> / 2<sup>τ<sub>ij</sub>(T)</sup>.</div>
 <h2>Solving our example</h2>
 <p>On AB | CD the two pairs AB and CD receive weight ½. The other four pairs each receive ¼. Every topology therefore carries a common term equal to a quarter of the sum of all six distances, plus a quarter of the sum for its two neighboring pairs.</p>
 <figure id="scores"></figure>
