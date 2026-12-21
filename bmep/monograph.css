@@ -98,7 +98,7 @@ html{scroll-padding-top:4.6rem}
 .hero-text p:not(.eyebrow,.lede,.jump,.by){font-size:1.015rem;line-height:1.6}
 .hero-text .by{margin-top:1.25rem}
 .hero-text .jump{margin-bottom:0}
-#walk,.portfolio{background:var(--hero);border:1px solid var(--line);border-radius:.5rem;padding:1.35rem}
+#walk{background:var(--hero);border:1px solid var(--line);border-radius:.5rem;padding:1.35rem}
 .plate{font:600 .78rem/1.45 var(--sans);letter-spacing:.085em;text-transform:uppercase;color:var(--water);margin:0 0 1rem}
 #walk .plate{text-align:center}
 .walk .switch{gap:.15rem;width:fit-content;margin:0 auto;border:1px solid var(--line);border-radius:.45rem;padding:.2rem;background:var(--bg)}
@@ -114,25 +114,11 @@ html{scroll-padding-top:4.6rem}
 .walk .leaf .weight{font:600 22px var(--sans);font-variant-numeric:tabular-nums}
 .walk .leaf.on .weight{fill:var(--accent)}
 .walk .tip{fill:none;stroke:var(--water);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.walk .joint,#tree5 .joint,#quartets .joint{fill:var(--head);stroke:var(--hero);stroke-width:2.5}
+.walk .joint,#tree5 .joint{fill:var(--head);stroke:var(--hero);stroke-width:2.5}
 #walk .readout{border-top:1px solid var(--line);padding-top:.85rem;font:600 .9rem/1.5 var(--sans);min-height:0;color:var(--head)}
 #tree5 .other{stroke-width:2.5}
 #tree5 .trace{stroke:var(--start);stroke-width:4}
 #tree5 .caption{font-size:14px;fill:var(--accent)}
-.portfolio{margin:1.4rem 0}
-.portfolio label{font-weight:bold}
-#rho{display:block;cursor:pointer;width:100%;margin:.5rem 0;height:1.6rem;accent-color:var(--water)}
-.bounds{display:flex;align-items:center;justify-content:space-between;font-size:.9rem}
-.bounds button{background:transparent;color:var(--water);cursor:pointer;border:none;text-decoration:underline;text-underline-offset:.2rem}
-#quartets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1.4rem 0}
-#quartets figure{color:var(--ink);border-top:3px solid var(--line);margin:0;padding:.85rem .35rem 0}
-#quartets .winner{color:var(--accent);border-color:currentColor}
-#quartets svg{width:100%;display:block}
-#quartets path,#quartets circle{stroke:currentColor;fill:var(--bg);stroke-width:3}
-#quartets path{fill:none}
-#quartets text{font:700 23px var(--slab);fill:currentColor;text-anchor:middle;dominant-baseline:central}
-#quartets figcaption{white-space:pre-line;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
-.portfolio details{margin-bottom:0}
 @media(max-width:85rem){
  #menuToggle{display:grid;place-items:center;order:4;width:44px;height:44px}
  #sections{display:none}
@@ -147,32 +133,21 @@ html{scroll-padding-top:4.6rem}
 }
 @media(max-width:36rem){
  .primary{gap:.85rem;font-size:.86rem;min-height:3.6rem}
- #walk,.portfolio{padding:.85rem .6rem}
+ #walk{padding:.85rem .6rem}
  .walk .switch button{font-size:.85rem;padding:.4rem .55rem}
  .walk .leaf .weight,.walk .leaf .num{font-size:24px}
  .plate{font-size:.7rem}
- #quartets{gap:.4rem}
- #quartets figure{font-size:.83rem;padding-inline:0}
- #quartets text{font-size:26px}
  .hero{padding-inline:1rem}
  .hero>*{min-width:0}
 }
 @media print{
- .mast,.bounds,#rho{display:none}
+ .mast{display:none}
  .hero{padding:0}
  #walk{break-inside:avoid}
- #quartets{break-inside:avoid}
 }
 
-.languages{position:relative;display:flex;align-items:center;gap:.28rem;font:700 .82rem var(--sans);color:var(--head);min-height:44px}
-.languages::after{content:"";width:.32rem;height:.32rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 .12rem .2rem 0}
-.languages select{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
-.languages:hover,.languages:focus-within{color:var(--water)}
-.languages:focus-within{outline:2px solid currentColor;outline-offset:3px}
-#translationNotice{font:italic .86rem var(--sans);color:var(--water)}
-html:not(:lang(en)) h1,html:not(:lang(en)) h2,html:not(:lang(en)) h3{hyphens:auto;overflow-wrap:anywhere}
-@media(max-width:26rem){.primary{gap:.62rem;font-size:.81rem}.primary .languages{font-size:.77rem}}
-@media(max-width:23rem){.languages svg{display:none}.primary{gap:.48rem;font-size:.76rem}}
+@media(max-width:26rem){.primary{gap:.62rem;font-size:.81rem}}
+@media(max-width:23rem){.primary{gap:.48rem;font-size:.76rem}}
 /* Reading and experiment controls */
 #sections li a[aria-current]{color:var(--head);border-inline-start:3px solid var(--water)}
 #sections details:nth-last-child(-n+3) ul{left:auto;right:0}

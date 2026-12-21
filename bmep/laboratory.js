@@ -139,7 +139,6 @@ function initLab({flow,change}){
     const input=document.querySelector("#dist input");
     input.value=e.target.value;input.dispatchEvent(new CustomEvent("varydistance"));
   };
-  initPortfolio();
   const setPart=initNavigation();
   const links=[...document.querySelectorAll("#sections details a")];
   const heads=links.map(a=>byId(a.hash.slice(1)));
@@ -199,47 +198,4 @@ function initNavigation(){
       item.a.setAttribute("aria-current","location");
     }else overview.setAttribute("aria-current","location");
   };
-}
-
-function initPortfolio(){
-  const rho=byId("rho"),out=byId("quartets");
-  const labels=["ABCD","ACBD","ADBC"];
-  const ns="http://www.w3.org/2000/svg";
-  function add(svg,tag,attrs,text){
-    const e=document.createElementNS(ns,tag);
-    for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);
-    if(text)e.textContent=text;
-    svg.append(e);
-  }
-  const figures=labels.map(order=>{
-    const f=document.createElement("figure"),g=document.createElementNS(ns,"svg");
-    g.setAttribute("viewBox","0 0 200 146");g.setAttribute("aria-hidden","true");
-    add(g,"path",{d:"M24 24 L64 73 L24 122 M64 73 H136 M176 24 L136 73 L176 122"});
-    for(const x of [64,136])add(g,"circle",{cx:x,cy:73,r:5,class:"joint"});
-    [...order].forEach((letter,i)=>{
-      const x=i<2?24:176,y=i%2?122:24;
-      add(g,"circle",{cx:x,cy:y,r:19});
-      add(g,"text",{x,y:y+1},letter);
-    });
-    const caption=document.createElement("figcaption");
-    f.append(g,caption);out.append(f);
-    return {f,caption};
-  });
-  function update(){
-    const r=+rho.value,d=Math.sqrt((1-r)/2);
-    const scores=[0.35+d,0.175+1.5*d,0.175+1.5*d];
-    const min=Math.min(...scores);
-    byId("rhoValue").value=r.toFixed(3);
-    scores.forEach((v,i)=>{
-      const {f,caption}=figures[i],label=labels[i];
-      f.classList.toggle("winner",v-min<1e-12);
-      caption.textContent=label.slice(0,2)+" | "+label.slice(2)+"\n"+v.toFixed(5);
-    });
-    byId("interpret").textContent=(r<0.755?"AB | CD is uniquely optimal.":r>0.755?
-      "AC | BD and AD | BC share the minimum.":"All three trees are optimal.")+
-      " Cross-group distance = "+d.toFixed(4)+".";
-  }
-  rho.oninput=update;
-  byId("breakpoint").onclick=()=>{rho.value="0.755";update();};
-  update();
 }
