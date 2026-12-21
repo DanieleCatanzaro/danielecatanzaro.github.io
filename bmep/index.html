@@ -93,6 +93,15 @@ footer{border-top:2px solid var(--water);margin-top:4rem;padding-top:1rem;font-s
 <a class="author" href="../index.html">Daniele Catanzaro</a>
 <button id="menuToggle" aria-controls="sections" aria-expanded="false">Menu ☰</button>
 <div id="sections"><a href="#top">Overview</a></div>
+<label class="languages" translate="no">
+<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+<span aria-hidden="true" id="languageCode">EN</span>
+<select id="language" aria-label="Language" title="Language">
+<option value="en" lang="en">English</option>
+<option value="fr" lang="fr">Français</option>
+<option value="it" lang="it">Italiano</option>
+<option value="es" lang="es">Español</option>
+</select></label>
 <button type="button" id="print" aria-label="Print or save PDF" title="Print or save PDF">PDF</button>
 <button type="button" id="theme" aria-label="Switch color theme" title="Switch color theme">☀</button>
 </nav></div>
@@ -104,6 +113,7 @@ footer{border-top:2px solid var(--water);margin-top:4rem;padding-top:1rem;font-s
 <p>Imagine comparing the same stretch of DNA across eight species. Each of the 28 pairs gives an estimate of evolutionary distance. We observe the sequences. We do not observe the branching events that connect them.</p>
 <p>The <strong>Balanced Minimum Evolution Problem</strong> (BMEP) asks us to place the species at the leaves of an unrooted binary tree of minimum estimated total length. Each extra edge between two leaves halves the weight of their observed distance in that estimate.</p>
 <p>Moving one leaf changes the weights of many pairs at once. With 20 species there are already more than 10²⁰ possible trees. How can we find the best one and prove that none of the others is shorter?</p>
+<p id="translationNotice" hidden translate="no"></p>
 <p class="by"><a href="../index.html">Daniele Catanzaro</a> · CORE, UCLouvain · December 2026</p>
 <p class="jump"><a href="#definition">Problem ↓</a> <a href="#applications">Applications</a> <a href="#lab">Tree laboratory</a> <a href="#bench">Experiments</a></p>
 </div>
@@ -1685,5 +1695,7 @@ load();
 })();
 
 </script>
+<script src="translations.js"></script>
+<script src="language.js"></script>
 </body>
 </html>
