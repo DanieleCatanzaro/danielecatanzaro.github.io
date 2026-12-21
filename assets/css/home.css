@@ -39,3 +39,46 @@ header.major> :last-child {border-bottom:1px solid var(--line)}
   .top-nav {gap:.9em;font-size:14px}
   .top-nav .nav-links {gap:1em}
 }
+
+/* One type scale: headings, body text, and a single smaller size for secondary text. */
+:root {--fs-small:15.75px}
+@media(max-width:979px){:root {--fs-small:15px}}
+#main h4 {font-size:1em;color:var(--a);line-height:1.4}
+#main h4 .text-danger {color:inherit}
+#banner .research-question {font-size:var(--fs-small);line-height:1.6;margin-bottom:1.4em}
+.pub-year,.talk-date,.pub-note,.fold-count,.fold-all,.fold-all:hover,.footer-small {font-size:var(--fs-small)}
+#main h3 .fold-count {font-size:var(--fs-small)}
+
+/* Justified text where the measure is wide enough. */
+@media(min-width:737px){
+  #main section p {text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+  #main #banner .content > p:last-child, #main .pub-list p, #main .past-courses p {text-align:left;hyphens:manual}
+}
+
+/* Space around headings, so that each heading belongs to the text below it. */
+#main section h3 {margin:2.2em 0 .8em}
+#main section h4 {margin:1.6em 0 .6em}
+#main section h2 + p, #main .pub-block > h3:first-child, #main .row > [class*=col-] > :first-child {margin-top:0}
+#selected-contributions .row {margin-top:.4em}
+#main .fold > summary h3 {margin:0}
+#main section .fold {margin-top:2.2em}
+
+/* Questions that guide the research. */
+#main .research-questions {list-style:none;margin:1.4em 0 1.8em;padding:1em 1.4em;background:var(--wash);border-left:3px solid var(--a);border-radius:4px}
+#main .research-questions li {position:relative;list-style:none;margin:.5em 0;padding-left:1.3em;text-align:left}
+#main .research-questions li::before {content:"";position:absolute;left:0;top:.7em;width:.4em;height:.4em;border-radius:50%;background:var(--b)}
+
+/* Talks: room between entries. */
+#main .talk-list li {margin-bottom:1.05em;line-height:1.6}
+
+/* Past courses in four columns. */
+.past-courses h4 {margin-top:0}
+.past-courses ul {margin-bottom:1em}
+.past-courses li {margin-bottom:.55em;line-height:1.55}
+#main .past-courses .course-level {margin:0 0 .3em;color:var(--muted);font-style:italic}
+#teaching-resources {margin-top:1em}
+@media(min-width:737px){
+  #main .row > .col-4 p {text-align:left;hyphens:manual}
+}
+.fold-count {line-height:1.4}
+@media(max-width:736px){#main .research-questions {padding:.8em 1em}}

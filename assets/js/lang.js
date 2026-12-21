@@ -87,7 +87,7 @@
     if (!window.CSS?.highlights || !window.Highlight) return;
     const dates = new Highlight();
     for (const item of document.querySelectorAll('section li')) {
-      if (item.querySelector('.pub-year')) continue;
+      if (item.querySelector('.pub-year') || item.closest('.plain-dates')) continue;
       const nodes = document.createTreeWalker(item, NodeFilter.SHOW_TEXT);
       while (nodes.nextNode()) {
         const node = nodes.currentNode;
