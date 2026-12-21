@@ -41,28 +41,6 @@ function checkCounterexample(){
   byId("checks").textContent=labels.length+" leaves · Kraft "+(kraft?"holds":"fails")+" · M = "+m+" · minimum strong triangle slack = "+slack+".";
 }
 
-// Orthogonal rotations on a copy of the symmetric density matrix.
-function eigenvalues(matrix){
-  const a=matrix.map(r=>r.slice()), ix=indices(a.length);
-  for(let iter=0;iter<2000;iter++){
-    let p=0,q=1;
-    for(const i of ix)for(const j of ix)
-      if(i<j&&Math.abs(a[i][j])>Math.abs(a[p][q])){p=i;q=j;}
-    const v=a[p][q],x=a[p][p],y=a[q][q];
-    if(Math.abs(v)<1e-14)break;
-    const theta=Math.atan2(2*v,y-x)/2,c=Math.cos(theta),s=Math.sin(theta);
-    for(const k of ix)if(k!==p&&k!==q){
-      const f=a[p][k],g=a[q][k];
-      a[p][k]=a[k][p]=c*f-s*g;
-      a[q][k]=a[k][q]=s*f+c*g;
-    }
-    a[p][p]=c*c*x+s*s*y-2*c*s*v;
-    a[q][q]=s*s*x+c*c*y+2*c*s*v;
-    a[p][q]=a[q][p]=0;
-  }
-  return ix.map(i=>a[i][i]).sort((a,b)=>a-b);
-}
-
 function showTree(shape,start,flow){
   const labels=indices(8).map(i=>i+1);
   byId("shape8").value=shape;byId("start8").value=start;
@@ -82,25 +60,11 @@ function showTree(shape,start,flow){
     const f=flow(i);
     return labels.map(j=>i===j?0:f.sigma[j]+1);
   });
-  const w=lengths.map(r=>r.map(t=>t?2**(-t):0));
   const mode=byId("matrix8").selectedIndex;
   matrixView("grid8",lengths.map(r=>r.map(t=>t?(mode>=3?+(t===mode-1):[t,"1/"+2**t,"1/"+2**(t-1)][mode]):0)),labels,start-1);
   const cherries=lengths.flat().filter(t=>t===2).length/2;
   const h=lengths.map(r=>sum(r.map(t=>t?(t-1)*2**(1-t):0)));
   byId("stat8").textContent=cherries+" cherries · H"+ "("+start+") = "+h[start-1]+" bits · total entropy = "+sum(h)+" bits · M = "+sum(lengths.flat().map(t=>t*2**(-t)))+".";
-  const groups=new Map();
-  for(const x of eigenvalues(w)){
-    const k=x.toFixed(6);groups.set(k,(groups.get(k)||0)+1);
-  }
-  byId("eigs").textContent=Array.from(groups,([k,m])=>k+(m>1?" × "+m:"")).join("  ·  ");
-  const axis=x=>40+640*(x+.25);
-  let dots="";
-  for(const [x,count] of groups){
-    for(let i=0;i<count;i++){
-      dots+='<circle cx="'+axis(+x)+'" cy="'+(80-17*i)+'" r="6" fill="'+(+x===-.25?'var(--start)':'var(--water)')+'"/>';
-    }
-  }
-  byId("spectralPlot").innerHTML='<svg viewBox="0 0 560 130" aria-hidden="true"><path d="M40 95 H520 M200 10 V99" stroke="currentColor" opacity=".55"/>'+dots+'<g font-size="16" text-anchor="middle" fill="currentColor"><text x="40" y="118">−¼</text><text x="200" y="118">0</text><text x="520" y="118">½</text></g></svg>';
   const order=labels.slice(start-1).concat(labels.slice(0,start-1));
   byId("orders").textContent="Compatible traversal "+order.concat(start).join(" → ")+". Tour length = "+sum(order.map((v,i)=>lengths[v-1][order[(i+1)%8]-1]))+" edges.";
 }
@@ -139,6 +103,7 @@ async function bench(){
     if(!reply.ok)throw Error();
     const [names,...lines]=(await reply.text()).trim().split(/\r?\n/).map(s=>s.split(","));
     const data=lines.map(r=>Object.fromEntries(names.map((k,i)=>[k,r[i]])));
+    window.drawComparison(data);
     for(const name of new Set(data.map(r=>r.dataset)))f.add(new Option(name,name));
     f.value="M43";
     function draw(){
@@ -189,7 +154,7 @@ function initLab({flow,change}){
 }
 let closedProofs=[];
 window.addEventListener("beforeprint",()=>{
-  closedProofs=[...document.querySelectorAll("details:not([open])")];
+  closedProofs=[...document.querySelectorAll("main details:not([open])")];
   closedProofs.forEach(d=>d.open=true);
 });
 window.addEventListener("afterprint",()=>closedProofs.forEach(d=>d.open=false));

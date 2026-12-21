@@ -89,37 +89,52 @@ footer{border-top:2px solid var(--water);margin-top:4rem;padding-top:1rem;font-s
 <div class="mast">
 <nav class="primary" aria-label="Main navigation">
 <a class="author" href="../index.html">Daniele Catanzaro</a>
-<button id="menuToggle" aria-controls="sections" aria-expanded="false">Menu ☰</button>
+<button id="menuToggle" aria-controls="sections" aria-expanded="false" aria-label="Chapter menu"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg></button>
 <div id="sections"><a href="#top">Overview</a>
-<details><summary>Foundations</summary><ul><li><a href="#definition" id="toc-definition">Problem statement</a></li>
+<details><summary>Origins</summary><ul>
+<li><a href="#definition">Problem statement</a></li>
+<li><a href="#history">History</a></li>
 <li><a href="#applications">Beyond biology</a></li>
-<li><a href="#history" id="toc-history">History</a></li>
-<li><a href="#readings" id="toc-readings">Four interpretations</a></li>
-<li><a href="#statistics" id="toc-statistics">Statistical guarantees</a></li>
-<li><a href="#likelihood" id="toc-likelihood">Maximum likelihood</a></li>
 </ul></details>
-<details><summary>Tree metrics</summary><ul><li><a href="#entropy" id="toc-entropy">The entropic interpretation</a></li>
-<li><a href="#structure" id="toc-structure">Contraction & manifold</a></li>
+<details><summary>Trees</summary><ul>
+<li><a href="#anatomy">Counting trees</a></li>
+<li><a href="#quartet">Splits and quartets</a></li>
+<li><a href="#lab">Tree laboratory</a></li>
 </ul></details>
-<details><summary>Geometry</summary><ul><li><a href="#polyhedra" id="toc-polyhedra">Polyhedral combinatorics</a></li>
-<li><a href="#representations" id="toc-representations">Three representations</a></li>
-<li><a href="#models" id="toc-models">Indicator formulation</a></li>
-<li><a href="#spectrum" id="toc-spectrum">Spectral structure</a></li>
+<details><summary>Criteria</summary><ul>
+<li><a href="#readings">Four interpretations</a></li>
+<li><a href="#entropy">The entropic interpretation</a></li>
+<li><a href="#statistics">Statistical guarantees</a></li>
+<li><a href="#likelihood">Maximum likelihood</a></li>
 </ul></details>
-<details><summary>Complexity</summary><ul><li><a href="#complexity" id="toc-complexity">Hardness</a></li>
-<li><a href="#approximation" id="toc-approximation">Approximation</a></li>
+<details><summary>Realization</summary><ul>
+<li><a href="#recognition">Recognizing a tree</a></li>
+<li><a href="#structure">Contraction & manifold</a></li>
 </ul></details>
-<details><summary>Algorithms</summary><ul><li><a href="#exact" id="toc-exact">Exact algorithms</a></li>
-<li><a href="#heuristics" id="toc-heuristics">Heuristics</a></li>
-<li><a href="#certificate" id="toc-certificate">Optimality certificates</a></li>
-<li><a href="#robust" id="toc-robust">Uncertain distances</a></li>
+<details><summary>Geometry</summary><ul>
+<li><a href="#polyhedra">Polyhedral combinatorics</a></li>
+<li><a href="#representations">Three representations</a></li>
+<li><a href="#solver">Five-leaf projection</a></li>
+<li><a href="#models">Indicator formulation</a></li>
 </ul></details>
-<details><summary>Laboratory</summary><ul><li><a href="#lab" id="toc-lab">Tree laboratory</a></li>
-<li><a href="#solver" id="toc-solver">Five-leaf projection</a></li>
-<li><a href="#bench" id="toc-bench">Computational record</a></li>
-<li><a href="#instances" id="toc-instances">Instances and code</a></li>
-<li><a href="#open" id="toc-open">Open questions</a></li>
-<li><a href="#references" id="toc-references">References</a></li>
+<details><summary>Complexity</summary><ul>
+<li><a href="#complexity">Hardness</a></li>
+<li><a href="#approximation">Approximation</a></li>
+</ul></details>
+<details><summary>Algorithms</summary><ul>
+<li><a href="#heuristics">Heuristics</a></li>
+<li><a href="#exact">Exact algorithms</a></li>
+<li><a href="#certificate">Optimality certificates</a></li>
+<li><a href="#search">A certificate in 105 trees</a></li>
+<li><a href="#robust">Uncertain distances</a></li>
+</ul></details>
+<details><summary>Evidence</summary><ul>
+<li><a href="#bench">Computational record</a></li>
+<li><a href="#comparison">Paired benchmarks</a></li>
+<li><a href="#instances">Instances and code</a></li>
+<li><a href="#atlas">Research milestones</a></li>
+<li><a href="#notation">Notation</a></li>
+<li><a href="#references">References</a></li>
 </ul></details>
 </div>
 <label class="languages" translate="no">
@@ -135,7 +150,7 @@ footer{border-top:2px solid var(--water);margin-top:4rem;padding-top:1rem;font-s
 </nav></div>
 <header class="hero">
 <div class="hero-text">
-<p class="eyebrow">Combinatorics, geometry and algorithms</p>
+<p class="eyebrow">Mathematical foundations, combinatorics and algorithms</p>
 <h1>The Balanced Minimum Evolution Problem</h1>
 <p class="lede">Given the genetic distances between species, which tree should we draw?</p>
 <p>Imagine comparing the same stretch of DNA across eight species. Each of the 28 pairs gives an estimate of evolutionary distance. We observe the sequences. We do not observe the branching events that connect them.</p>
@@ -143,7 +158,7 @@ footer{border-top:2px solid var(--water);margin-top:4rem;padding-top:1rem;font-s
 <p>Moving one leaf changes the weights of many pairs at once. With 20 species there are already more than 10²⁰ possible trees. How can we find the best one and prove that none of the others is shorter?</p>
 <p id="translationNotice" hidden translate="no"></p>
 <p class="by"><a href="../index.html">Daniele Catanzaro</a> · CORE, UCLouvain · December 2026</p>
-<p class="jump"><a href="#definition">Problem ↓</a> <a href="#applications">Applications</a> <a href="#lab">Tree laboratory</a> <a href="#bench">Experiments</a></p>
+<p class="jump"><a href="#anatomy">Tree explorer</a> <a href="#search">Exact search</a> <a href="#definition">Problem ↓</a> <a href="#applications">Applications</a> <a href="#bench">Experiments</a></p>
 </div>
 <div class="walk" id="walk">
 <p class="plate">Figure 1 &nbsp; / &nbsp; How a tree weights a distance</p><div class="switch" role="group" aria-label="Tree shape">
@@ -157,7 +172,8 @@ footer{border-top:2px solid var(--water);margin-top:4rem;padding-top:1rem;font-s
 </header>
 <div class="page">
 <main>
-<div class="part">I &nbsp; / &nbsp; Foundations</div><h2 id="definition">What the problem asks</h2>
+<div class="part"><span translate="no">I / </span><span>Origins</span></div>
+<h2 id="definition">What the problem asks</h2>
 <p>Let
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Γ</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\Gamma=\{1,\dots,n\}</annotation></semantics></math>,
 with
@@ -230,28 +246,6 @@ them contradict each other.</p>
 <p>Root a traversal temporarily at each leaf in turn. Each traversal visits O(n) vertices and gives one row of path lengths, so a given tree can be scored in O(n²) time. Searching for the minimizer is <a href="#complexity">NP-hard even for metric data</a>. The count of trees alone would not prove this.</p>
 <p>The four-leaf comparison explains the difficulty. Different subsets of four species can favor splits that cannot coexist in one tree. Even the choice between two close relatives can depend on their distances to all the other species. A greedy procedure such as <a href="#heuristics">Neighbor-Joining</a> commits to a sequence of choices. An <a href="#certificate">exact algorithm</a> must also exclude every better alternative, often by bounding entire families of trees at once.</p>
 <p>Two features of the criterion recur throughout this monograph. First, the integer path lengths must describe one common tree. Second, their exponential weights have fixed row sums. My collaborators and I have used the first observation to <a href="#structure">characterize feasible matrices</a> and the second to derive <a href="#entropy">information-theoretic bounds</a>. Both enter the <a href="#models">integer programming formulation</a>.</p>
-
-<h2 id="applications">Beyond biological evolution</h2>
-<p>A tree can summarize dissimilarities even when no historical ancestor is being reconstructed. Removing an internal edge divides the objects into two groups. The collection of these splits is the output. To interpret it as a nested hierarchy one must choose a root. Merge heights and decisions based on the groups require additional modeling choices.</p>
-<h3>Language families</h3>
-<p><a href="#ref-languages">Pompei, Loreto &amp; Tria (2011)</a> estimated lexical distances from word lists and compared reconstructed language trees with expert classifications. They included FastME, a heuristic for balanced minimum evolution, alongside Neighbor-Joining and FastSBiX. This is a documented use of the criterion outside molecular biology. A shared word may also reflect borrowing, so even a tree with a very low score deserves linguistic scrutiny.</p>
-<h3>Portfolio construction as a research question</h3>
-<p>Could a minimum-length tree provide the groups used in a hierarchical allocation procedure? <a href="#ref-hrp">Hierarchical Risk Parity</a> motivates this question. The experiment below substitutes a BME tree for the grouping step. It is a proposed variant with synthetic inputs, separate from the published HRP algorithm.</p>
-<div class="portfolio">
-<p class="plate">Experiment &nbsp; / &nbsp; Four assets</p>
-<p>Fix the return correlations of A with B at 0.82 and C with D at 0.68. Give the four cross-group pairs a common correlation r. Convert each correlation to a dissimilarity using d = √((1 − ρ)/2).</p>
-<label for="rho">Cross-group correlation &nbsp; <output id="rhoValue" for="rho"></output></label>
-<input id="rho" type="range" min="0" max="0.85" step="0.005" value="0.4">
-<div class="bounds"><span>0</span><button type="button" id="breakpoint">Show the tie</button><span>0.85</span></div>
-<div id="quartets"></div>
-<p id="interpret" aria-live="polite"></p>
-<details><summary>Derive the switching point</summary>
-<p>The within-pair distances are 0.30 and 0.40. The competing cherry sums are 0.70 and twice the common cross-group distance. They coincide at d = 0.35, hence r = 1 − 2(0.35)² = 0.755. All three topologies then tie. The two crossed topologies always tie with each other by symmetry.</p>
-<p>The correlation matrix is positive definite across the slider range. The two within-pair contrasts have eigenvalues 0.18 and 0.32. On the remaining subspace the diagonal entries are 1.82 and 1.68 and the off-diagonal entry is 2r, so the determinant remains positive even at r = 0.85.</p></details>
-</div>
-<p>To test the idea, estimate correlations in a rolling training window, root each candidate tree by a fixed rule and hold the allocation rule constant. Compare alternative groupings on subsequent data using realized risk, turnover and stability of splits. Minimizing BME length alone provides no guarantee about any of these quantities.</p>
-<h3>Grouping services in a communication network</h3>
-<p>As a second modeling proposal, represent each service by its normalized traffic profile and compare profiles with a dissimilarity such as total variation distance. A low-scoring tree suggests groups of services with similar traffic patterns. One could then compare the groups against a conventional clustering method on held-out traffic. Capacity, latency and the physical cost of the network would still have to enter a separate design problem.</p>
 <h2 id="history">History</h2>
 <h3 id="from-parsimony-to-minimum-evolution">From parsimony to minimum
 evolution</h3>
@@ -335,6 +329,71 @@ href="#ref-CFP2020" role="doc-biblioref">Catanzaro, Frohn, et al.
 solutions <span class="citation" data-cites="CPSW2026">(<a
 href="#ref-CPSW2026" role="doc-biblioref">Catanzaro, Pesenti, Sapucaia,
 et al. 2026</a>)</span>.</p>
+<h2 id="applications">Beyond biological evolution</h2>
+<p>A tree can summarize dissimilarities even when no historical ancestor is being reconstructed. Removing an internal edge divides the objects into two groups. The collection of these splits is the output. To interpret it as a nested hierarchy one must choose a root. Merge heights and decisions based on the groups require additional modeling choices.</p>
+<h3>Language families</h3>
+<p><a href="#ref-languages">Pompei, Loreto &amp; Tria (2011)</a> estimated lexical distances from word lists and compared reconstructed language trees with expert classifications. They included FastME, a heuristic for balanced minimum evolution, alongside Neighbor-Joining and FastSBiX. This is a documented use of the criterion outside molecular biology. A shared word may also reflect borrowing, so even a tree with a very low score deserves linguistic scrutiny.</p>
+<h3>A quartet built from correlations</h3>
+<p>Here four assets supply a synthetic distance matrix. The tree groups assets. Allocating capital would require a separate rule.</p><div class="portfolio">
+<p class="plate">Experiment &nbsp; / &nbsp; Four assets</p>
+<p>Fix the return correlations of A with B at 0.82 and C with D at 0.68. Give the four cross-group pairs a common correlation r. Convert each correlation to a dissimilarity using d = √((1 − ρ)/2).</p>
+<label for="rho">Cross-group correlation &nbsp; <output id="rhoValue" for="rho"></output></label>
+<input id="rho" type="range" min="0" max="0.85" step="0.005" value="0.4">
+<div class="bounds"><span>0</span><button type="button" id="breakpoint">Show the tie</button><span>0.85</span></div>
+<div id="quartets"></div>
+<p id="interpret" aria-live="polite"></p>
+<details><summary>Derive the switching point</summary>
+<p>The within-pair distances are 0.30 and 0.40. The competing cherry sums are 0.70 and twice the common cross-group distance. They coincide at d = 0.35, hence r = 1 − 2(0.35)² = 0.755. All three topologies then tie. The two crossed topologies always tie with each other by symmetry.</p>
+<p>The correlation matrix is positive definite across the slider range. The two within-pair contrasts have eigenvalues 0.18 and 0.32. On the remaining subspace the diagonal entries are 1.82 and 1.68 and the off-diagonal entry is 2r, so the determinant remains positive even at r = 0.85.</p></details>
+</div>
+<div class="part"><span translate="no">II / </span><span>Trees</span></div>
+<h2 id="anatomy">How many trees are hidden in a distance matrix?</h2>
+<p>Six species give us fifteen measurements. There are 105 ways to connect the six labels by an unrooted binary tree. Yet if we erase the labels and ignore the drawing, only two shapes remain. This distinction between shape and topology matters every time we count solutions.</p>
+<h3>One more leaf</h3>
+<p>Let m count internal vertices. Counting degrees and using the edge count of a tree gives n + 3m = 2(n + m − 1). Hence there are n − 2 internal vertices, 2n − 3 edges and n − 3 internal edges. Subdivide one edge, then attach the new leaf at the subdivision vertex.</p>
+<div class="formula" translate="no">b₃ = 1 &nbsp; · &nbsp; bₙ₊₁ = (2n − 3)bₙ<br>b₆ = 3 × 5 × 7 = 105</div>
+<details><summary>Why no topology appears twice</summary>
+<p>Fix the insertion order. Remove the last leaf and its incident edge. Suppress the new degree-two vertex by joining its two neighbours. The recovered edge records the last choice. Repeating gives a unique history down to the three-leaf tree. The same argument proves that the branches of an exact search partition the feasible set.</p></details>
+<div class="experiment booklab" id="six">
+<div class="plate">Topology and path lengths</div>
+<div class="labrow"><label for="topology">Tree number</label><output id="rank6"></output></div>
+<input id="topology" type="range" min="1" max="105" value="1">
+<div class="labrow"><button id="twoPairs">Two cherries</button><button id="threePairs">Three cherries</button></div>
+<svg id="sixTree" viewBox="0 0 520 290" class="branchTree" aria-hidden="true"></svg>
+<div class="labrow"><label>From leaf 1 to <select id="destination"><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option></select></label><output id="pair6" translate="no"></output></div>
+<table id="matrix6" class="matrix" translate="no"></table>
+<dl><dt>One side of each split</dt><dd id="splits6"></dd>
+<dt>Row entropies in bits</dt><dd id="entropy6"></dd>
+<dt translate="no">L · Primates12 [1…6]</dt><dd id="score6"></dd></dl>
+<a href="#search">Follow the exact search ↓</a></div>
+<h3>Why 15 and 90?</h3>
+<p>The four internal vertices induce either a star or a path. In the star case, choose the partner of leaf 1 in five ways, then the partner of the smallest remaining label in three ways. The last pair is forced. The path accounts for the other 90 trees. Alternatively, order all six labels along the path and divide 6! by eight for the two end-pair swaps and reversal.</p>
+<p><a href="#ref-enum">Catanzaro &amp; Pesenti (2019)</a> · <a href="#solver">From trees to vertices</a></p>
+
+<h2 id="quartet">What does a single internal edge tell us?</h2>
+<p>Cut an internal edge. Its two components partition the leaves. On four leaves this split determines the entire topology. Write a, b, c and d for the pendant lengths and e for the internal length of 12|34. Sum the observed distances in the three possible pairings.</p>
+<div class="formula" translate="no">s₁₂ = d₁₂ + d₃₄ = a + b + c + d<br>s₁₃ = s₁₄ = s₁₂ + 2e</div>
+<p>Each sum uses every pendant edge once. Only the two cross-pairings traverse the internal edge twice. Thus the two largest sums coincide for additive data, and half the gap to the smallest recovers e. For arbitrary distances BME still ranks the three trees by their pairing sums.</p>
+<div class="experiment booklab">
+<label for="noise4">Increase one distance</label> <span translate="no">d₁₂ = 2 + x &nbsp; · &nbsp; x = <output id="x4"></output></span>
+<input id="noise4" type="range" min="0" max="40" step="1" value="0">
+<p translate="no">d₃₄ = 2 &nbsp; · &nbsp; d₁₃ = d₁₄ = d₂₃ = d₂₄ = 3</p>
+<table class="matrix" translate="no"><thead><tr><th>T</th><th>s</th><th>L(T)</th></tr></thead><tbody id="q4"><tr><th>12 | 34</th><td></td><td></td></tr><tr><th>13 | 24</th><td></td><td></td></tr><tr><th>14 | 23</th><td></td><td></td></tr></tbody></table>
+<output translate="no" id="fourGap"></output>
+<p>Δ measures the difference between the two largest sums. γ is the BME gap between first and second place. At x = 2 all three trees tie. Beyond that point two trees tie for first even though the four-point condition fails.</p></div>
+<details><summary>Derive the score gap</summary>
+<p>Give every distance weight ¼. The two pairs in the displayed split receive an additional ¼ each. The common term cancels in a comparison. In the additive case the advantage is therefore e/2.</p></details>
+<p><a href="#ref-Buneman1971">Buneman (1971)</a> · <a href="#ref-Pauplin2000">Pauplin (2000)</a></p>
+
+<h2 id="lab">Tree laboratory</h2>
+<p>Each entry below is computed from the edges of the tree. The opening figure follows your selection. Switch shape or change the source leaf. Select any leaf to highlight its row. In the walk view this row gives a probability distribution. In an indicator view it identifies leaves at the chosen distance.</p>
+<div class="experiment">
+<div class="tools"><label>Shape <select id="shape8"><option value="balanced">Balanced</option><option value="caterpillar">Caterpillar</option></select></label>
+<label>Leaf <select id="start8"></select></label>
+<label>View <select id="matrix8"><option>Path length</option><option>Density W</option><option>Walk 2W</option><option>Indicator τ = 2</option><option>Indicator τ = 3</option><option>Indicator τ = 4</option><option>Indicator τ = 5</option><option>Indicator τ = 6</option><option>Indicator τ = 7</option></select></label></div>
+<div id="drawing8"></div><div class="tw" id="grid8"></div><p id="stat8" aria-live="polite"></p>
+<p id="orders"></p><a href="#top">Return to the opening figure ↑</a></div>
+<div class="part"><span translate="no">III / </span><span>Criteria</span></div>
 <h2 id="readings">Four ways to read the objective</h2>
 <h3 id="a-tree-length">A tree length</h3>
 <p>Suppose the distances are <em>additive</em> on
@@ -405,7 +464,135 @@ Radu Mihaescu and Lior Pachter later characterized the variance models
 for which least squares has a similar combinatorial form <span
 class="citation" data-cites="MihaescuPachter2008">(<a
 href="#ref-MihaescuPachter2008" role="doc-biblioref">Mihaescu and
-Pachter 2008</a>)</span>.</p>
+Pachter 2008</a>)</span>.</p><h3>Why a fair coin appears in a tour</h3>
+<p>Fix a starting leaf and choose an orientation at each internal vertex independently. Follow the outer boundary from that leaf to its successor. At the first fork, which of the other two edges continues along the boundary? Exactly one of the two orientations chooses the correct edge towards a prescribed destination. The same choice recurs at every internal vertex of the path.</p>
+<div class="formula" translate="no">Pr[next(i) = j] = 2<sup>1−τᵢⱼ</sup> = pᵢⱼ</div>
+<p>Linearity of expectation now gives the tour interpretation, even though successor events for different starting leaves are dependent. The next experiment uses all sixteen orientations of the selected six-leaf tree. Reversals count separately.</p>
+<div class="experiment booklab">
+<div class="plate">The sixteen tours · Primates12</div>
+<div class="labrow"><label for="tour6">Circular order</label><output id="tourCount"></output></div>
+<input type="range" min="0" max="15" value="0" id="tour6">
+<svg id="tourDrawing" viewBox="0 0 520 290" class="branchTree" aria-hidden="true"></svg>
+<output id="sequence6" translate="no"></output>
+<dl><dt>Cost of this tour</dt><dd id="tourCost"></dd>
+<dt>Mean cost of all tours</dt><dd id="tourMean"></dd>
+<dt translate="no">2L(T)</dt><dd id="doubleL"></dd></dl>
+<a href="#six">Change the topology ↑</a></div>
+<details><summary>Why the generating tree minimizes the score on additive distances</summary>
+<p>Assume nonnegative edge lengths. Replace each leg of any tour by the path between its endpoints on the generating tree. Removing any edge of that tree divides the leaves into two nonempty groups. A closed visit to all leaves must cross this cut at least twice. Summing over edges gives a lower bound of twice the total length for every tour.</p>
+<p>In a compatible order the leaves on each side form a single interval around the circle. Each edge is crossed exactly twice. Averaging proves optimality. If an internal edge has length zero, changing the resolution at that edge can leave all distances unchanged. This proof alone gives no uniqueness in that case.</p>
+<p><a href="#ref-SempleSteel2004">Semple &amp; Steel (2004)</a> · <a href="#ref-DesperGascuel2004">Desper &amp; Gascuel (2004)</a></p></details>
+
+<h2 id="entropy">The entropic interpretation</h2>
+<h3 id="paths-as-codes">Paths as codes</h3>
+<p>Kraft’s equality is familiar from information theory, where it
+describes the codeword lengths of a complete binary prefix code. Root
+the tree next to leaf
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+and the other leaves become the codewords, with lengths
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>τ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sigma_{ij}=\tau_{ij}-1</annotation></semantics></math>.
+A phylogeny therefore contains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+codes, one for each taxon, all read off the same tree.</p>
+<p>This is the link with Huffman coding <span class="citation"
+data-cites="Huffman1952 ParkerRam1999 Catanzaro2012">(<a
+href="#ref-Huffman1952" role="doc-biblioref">Huffman 1952</a>; <a
+href="#ref-ParkerRam1999" role="doc-biblioref">Parker and Ram 1999</a>;
+<a href="#ref-Catanzaro2012" role="doc-biblioref">Catanzaro et al.
+2012</a>)</span>, and also where the two problems part ways. Huffman’s
+objective is linear in the lengths
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">\sigma_{ij}</annotation></semantics></math>.
+The BMEP is linear in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><msub><mi>σ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></msup><annotation encoding="application/x-tex">2^{-\sigma_{ij}}</annotation></semantics></math>,
+and its
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+codes must come from a single tree. The first problem is solvable in
+polynomial time and the second is NP-hard.</p>
+<h3 id="from-distances-to-cross-entropy">From distances to
+cross-entropy</h3>
+<p>The BMEP is a cross-entropy minimization problem <span
+class="citation" data-cites="CFP2020">(<a href="#ref-CFP2020"
+role="doc-biblioref">Catanzaro, Frohn, et al. 2020</a>)</span>. The
+argument takes three steps.</p>
+<ol type="1">
+<li><strong>The tree gives distributions.</strong> Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msup><mn>2</mn><mrow><mi>−</mi><msub><mi>σ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></msup></mrow><annotation encoding="application/x-tex">p_{ij}=2^{-\sigma_{ij}}</annotation></semantics></math>.
+By Kraft’s equality each row
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>i</mi></msub><annotation encoding="application/x-tex">p_i</annotation></semantics></math>
+sums to one. It describes the tree as seen from taxon
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>,
+with high probability on close leaves and low probability on distant
+ones.</li>
+<li><strong>The distances give distributions.</strong> By Sinkhorn’s
+theorem there are positive factors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>π</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\pi_1,\dots,\pi_n</annotation></semantics></math>
+such that the numbers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>π</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><msub><mi>π</mi><mi>j</mi></msub><mspace width="0.167em"></mspace><msup><mn>2</mn><mrow><mi>−</mi><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></msup></mrow><annotation encoding="application/x-tex">q_{ij}=\pi_i\,\pi_j\,2^{-d_{ij}}</annotation></semantics></math>,
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>≠</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i\ne j</annotation></semantics></math>,
+sum to one along every row and column. Each row
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_i</annotation></semantics></math>
+describes the proximities suggested by the data.</li>
+<li><strong>Compare them.</strong> The cross-entropy is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>p</mi><mi>j</mi></msub><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><msub><mi>q</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">H(p,q)=-\sum_j p_j\log_2 q_j</annotation></semantics></math>.
+Substitute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">q_{ij}</annotation></semantics></math>,
+use the fact that rows and columns of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+sum to one, and the scaling factors collect into a constant:</li>
+</ol>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi mathvariant="normal">Γ</mi></mrow></munder><mi>H</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>i</mi></msub><mo>,</mo><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi mathvariant="normal">Γ</mi></mrow></munder><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><msub><mi>π</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">L(T)=\frac12\sum_{i\in\Gamma}H(p_i,q_i)+\sum_{i\in\Gamma}\log_2\pi_i.</annotation></semantics></math></span></p>
+<h3 id="every-tree-has-the-same-total-entropy">Every tree has the same
+total entropy</h3>
+<p>Path lengths satisfy a second identity, the equation of the
+phylogenetic manifold <span class="citation"
+data-cites="Catanzaro2012">(<a href="#ref-Catanzaro2012"
+role="doc-biblioref">Catanzaro et al. 2012</a>)</span>:</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi mathvariant="normal">Γ</mi></mrow></munder><mspace width="0.278em"></mspace><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi mathvariant="normal">Γ</mi><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mi>i</mi><mo stretchy="false" form="postfix">}</mo></mrow></munder><msub><mi>τ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mspace width="0.167em"></mspace><msup><mn>2</mn><mrow><mi>−</mi><msub><mi>τ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></msup><mo>=</mo><mn>2</mn><mi>n</mi><mo>−</mo><mn>3</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_{i\in\Gamma}\;\sum_{j\in\Gamma\setminus\{i\}}\tau_{ij}\,2^{-\tau_{ij}}=2n-3.</annotation></semantics></math></span></p>
+<p>The right-hand side is the number of edges. Now
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>σ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mn>2</mn><mrow><mi>−</mi><msub><mi>σ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></msup></mrow><annotation encoding="application/x-tex">H(p_i)=\sum_j\sigma_{ij}2^{-\sigma_{ij}}</annotation></semantics></math>,
+and replacing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">\sigma_{ij}</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\tau_{ij}-1</annotation></semantics></math>
+gives</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi mathvariant="normal">Γ</mi></mrow></munder><mi>H</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>n</mi><mo>=</mo><mn>3</mn><mi>n</mi><mo>−</mo><mn>6</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">bits</mtext><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_{i\in\Gamma}H(p_i)=2(2n-3)-n=3n-6\ \text{bits}.</annotation></semantics></math></span></p>
+<p>You can check this in the figure: with eight taxa the total is 18
+bits for the balanced tree and for the caterpillar alike. Cross-entropy
+is entropy plus Kullback–Leibler divergence,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>D</mi><mrow><mi>K</mi><mi>L</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mspace width="0.167em"></mspace><mo stretchy="false" form="postfix">∥</mo><mspace width="0.167em"></mspace><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H(p,q)=H(p)+D_{KL}(p\,\|\,q)</annotation></semantics></math>.
+Since the entropy part is constant, minimizing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L(T)</annotation></semantics></math>
+means minimizing the total divergence <span class="citation"
+data-cites="Tutorial2022">(<a href="#ref-Tutorial2022"
+role="doc-biblioref">Catanzaro et al. 2022</a>)</span>:</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi mathvariant="normal">Γ</mi></mrow></munder><msub><mi>D</mi><mrow><mi>K</mi><mi>L</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><mo stretchy="false" form="postfix">∥</mo><mspace width="0.167em"></mspace><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mfrac><mrow><mn>3</mn><mi>n</mi><mo>−</mo><mn>6</mn></mrow><mn>2</mn></mfrac><mo>+</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi mathvariant="normal">Γ</mi></mrow></munder><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><msub><mi>π</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">L(T)=\frac12\sum_{i\in\Gamma}D_{KL}(p_i\,\|\,q_i)+\frac{3n-6}{2}+\sum_{i\in\Gamma}\log_2\pi_i.</annotation></semantics></math></span></p>
+<p>The optimal tree is the one whose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+distributions are, taken together, closest to those derived from the
+distances. No tree shape starts with an advantage.</p>
+<h3 id="what-it-is-good-for-and-what-it-is-not">What it is good for, and
+what it is not</h3>
+<p>The interpretation yields lower bounds that are efficient to compute
+and tight on additive distances <span class="citation"
+data-cites="CFP2020">(<a href="#ref-CFP2020"
+role="doc-biblioref">Catanzaro, Frohn, et al. 2020</a>)</span>. They are
+used in exact algorithms <span class="citation"
+data-cites="Catanzaro2023">(<a href="#ref-Catanzaro2023"
+role="doc-biblioref">Catanzaro et al. 2023</a>)</span>.</p>
+<p>It should not be read as a probabilistic model of the data. The
+distributions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_i</annotation></semantics></math>
+come from a chosen transformation of the distances. Multiply all
+distances by a positive constant and the optimal tree stays the same,
+while
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+changes. The identity is exact, but on its own it does not make BME a
+likelihood method.</p><h3>Where did the entropy go?</h3>
+<p>On six leaves, a tree with three cherries gives the same sorted probabilities at every leaf. Each row contributes two bits. Break one cherry and the four end leaves contribute less. The two central leaves absorb exactly the difference.</p>
+<div class="tw"><table translate="no"><thead><tr><th>16 pᵢ</th><th>Hᵢ</th><th>×</th><th>Σ Hᵢ</th></tr></thead><tbody><tr><td>8, 2, 2, 2, 2</td><td>2</td><td>6</td><td>12</td></tr><tr><td>8, 4, 2, 1, 1</td><td>1.875</td><td>4</td><td rowspan="2">12</td></tr><tr><td>4, 4, 4, 2, 2</td><td>2.25</td><td>2</td></tr></tbody></table></div>
+<p><a href="#six">Check both shapes leaf by leaf ↑</a></p>
+
 <h2 id="statistics">Statistical guarantees</h2>
 <p><strong>Consistency.</strong> As the estimated distances converge to
 the true evolutionary distances, the optimal tree converges to the true
@@ -600,112 +787,18 @@ transfer automatically to the BMEP.</p>
 <p>With a correct, identifiable model and consistently estimated
 distances, both criteria converge to the same tree. On finite data they
 can disagree, and they generally rank suboptimal trees differently.</p>
-<div class="part">II &nbsp; / &nbsp; Tree metrics</div><h2 id="entropy">The entropic interpretation</h2>
-<h3 id="paths-as-codes">Paths as codes</h3>
-<p>Kraft’s equality is familiar from information theory, where it
-describes the codeword lengths of a complete binary prefix code. Root
-the tree next to leaf
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
-and the other leaves become the codewords, with lengths
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>τ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sigma_{ij}=\tau_{ij}-1</annotation></semantics></math>.
-A phylogeny therefore contains
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
-codes, one for each taxon, all read off the same tree.</p>
-<p>This is the link with Huffman coding <span class="citation"
-data-cites="Huffman1952 ParkerRam1999 Catanzaro2012">(<a
-href="#ref-Huffman1952" role="doc-biblioref">Huffman 1952</a>; <a
-href="#ref-ParkerRam1999" role="doc-biblioref">Parker and Ram 1999</a>;
-<a href="#ref-Catanzaro2012" role="doc-biblioref">Catanzaro et al.
-2012</a>)</span>, and also where the two problems part ways. Huffman’s
-objective is linear in the lengths
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">\sigma_{ij}</annotation></semantics></math>.
-The BMEP is linear in
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><msub><mi>σ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></msup><annotation encoding="application/x-tex">2^{-\sigma_{ij}}</annotation></semantics></math>,
-and its
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
-codes must come from a single tree. The first problem is solvable in
-polynomial time and the second is NP-hard.</p>
-<h3 id="from-distances-to-cross-entropy">From distances to
-cross-entropy</h3>
-<p>The BMEP is a cross-entropy minimization problem <span
-class="citation" data-cites="CFP2020">(<a href="#ref-CFP2020"
-role="doc-biblioref">Catanzaro, Frohn, et al. 2020</a>)</span>. The
-argument takes three steps.</p>
-<ol type="1">
-<li><strong>The tree gives distributions.</strong> Set
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msup><mn>2</mn><mrow><mi>−</mi><msub><mi>σ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></msup></mrow><annotation encoding="application/x-tex">p_{ij}=2^{-\sigma_{ij}}</annotation></semantics></math>.
-By Kraft’s equality each row
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>i</mi></msub><annotation encoding="application/x-tex">p_i</annotation></semantics></math>
-sums to one. It describes the tree as seen from taxon
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>,
-with high probability on close leaves and low probability on distant
-ones.</li>
-<li><strong>The distances give distributions.</strong> By Sinkhorn’s
-theorem there are positive factors
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>π</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\pi_1,\dots,\pi_n</annotation></semantics></math>
-such that the numbers
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>π</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><msub><mi>π</mi><mi>j</mi></msub><mspace width="0.167em"></mspace><msup><mn>2</mn><mrow><mi>−</mi><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></msup></mrow><annotation encoding="application/x-tex">q_{ij}=\pi_i\,\pi_j\,2^{-d_{ij}}</annotation></semantics></math>,
-for
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>≠</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i\ne j</annotation></semantics></math>,
-sum to one along every row and column. Each row
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_i</annotation></semantics></math>
-describes the proximities suggested by the data.</li>
-<li><strong>Compare them.</strong> The cross-entropy is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>p</mi><mi>j</mi></msub><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><msub><mi>q</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">H(p,q)=-\sum_j p_j\log_2 q_j</annotation></semantics></math>.
-Substitute
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">q_{ij}</annotation></semantics></math>,
-use the fact that rows and columns of
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
-sum to one, and the scaling factors collect into a constant:</li>
-</ol>
-<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi mathvariant="normal">Γ</mi></mrow></munder><mi>H</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>i</mi></msub><mo>,</mo><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi mathvariant="normal">Γ</mi></mrow></munder><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><msub><mi>π</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">L(T)=\frac12\sum_{i\in\Gamma}H(p_i,q_i)+\sum_{i\in\Gamma}\log_2\pi_i.</annotation></semantics></math></span></p>
-<h3 id="every-tree-has-the-same-total-entropy">Every tree has the same
-total entropy</h3>
-<p>Path lengths satisfy a second identity, the equation of the
-phylogenetic manifold <span class="citation"
-data-cites="Catanzaro2012">(<a href="#ref-Catanzaro2012"
-role="doc-biblioref">Catanzaro et al. 2012</a>)</span>:</p>
-<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi mathvariant="normal">Γ</mi></mrow></munder><mspace width="0.278em"></mspace><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi mathvariant="normal">Γ</mi><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mi>i</mi><mo stretchy="false" form="postfix">}</mo></mrow></munder><msub><mi>τ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mspace width="0.167em"></mspace><msup><mn>2</mn><mrow><mi>−</mi><msub><mi>τ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></msup><mo>=</mo><mn>2</mn><mi>n</mi><mo>−</mo><mn>3</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_{i\in\Gamma}\;\sum_{j\in\Gamma\setminus\{i\}}\tau_{ij}\,2^{-\tau_{ij}}=2n-3.</annotation></semantics></math></span></p>
-<p>The right-hand side is the number of edges. Now
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>σ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mn>2</mn><mrow><mi>−</mi><msub><mi>σ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></msup></mrow><annotation encoding="application/x-tex">H(p_i)=\sum_j\sigma_{ij}2^{-\sigma_{ij}}</annotation></semantics></math>,
-and replacing
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">\sigma_{ij}</annotation></semantics></math>
-with
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\tau_{ij}-1</annotation></semantics></math>
-gives</p>
-<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi mathvariant="normal">Γ</mi></mrow></munder><mi>H</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>n</mi><mo>=</mo><mn>3</mn><mi>n</mi><mo>−</mo><mn>6</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">bits</mtext><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_{i\in\Gamma}H(p_i)=2(2n-3)-n=3n-6\ \text{bits}.</annotation></semantics></math></span></p>
-<p>You can check this in the figure: with eight taxa the total is 18
-bits for the balanced tree and for the caterpillar alike. Cross-entropy
-is entropy plus Kullback–Leibler divergence,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>D</mi><mrow><mi>K</mi><mi>L</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mspace width="0.167em"></mspace><mo stretchy="false" form="postfix">∥</mo><mspace width="0.167em"></mspace><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H(p,q)=H(p)+D_{KL}(p\,\|\,q)</annotation></semantics></math>.
-Since the entropy part is constant, minimizing
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L(T)</annotation></semantics></math>
-means minimizing the total divergence <span class="citation"
-data-cites="Tutorial2022">(<a href="#ref-Tutorial2022"
-role="doc-biblioref">Catanzaro et al. 2022</a>)</span>:</p>
-<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi mathvariant="normal">Γ</mi></mrow></munder><msub><mi>D</mi><mrow><mi>K</mi><mi>L</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><mo stretchy="false" form="postfix">∥</mo><mspace width="0.167em"></mspace><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mfrac><mrow><mn>3</mn><mi>n</mi><mo>−</mo><mn>6</mn></mrow><mn>2</mn></mfrac><mo>+</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi mathvariant="normal">Γ</mi></mrow></munder><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><msub><mi>π</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">L(T)=\frac12\sum_{i\in\Gamma}D_{KL}(p_i\,\|\,q_i)+\frac{3n-6}{2}+\sum_{i\in\Gamma}\log_2\pi_i.</annotation></semantics></math></span></p>
-<p>The optimal tree is the one whose
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
-distributions are, taken together, closest to those derived from the
-distances. No tree shape starts with an advantage.</p>
-<h3 id="what-it-is-good-for-and-what-it-is-not">What it is good for, and
-what it is not</h3>
-<p>The interpretation yields lower bounds that are efficient to compute
-and tight on additive distances <span class="citation"
-data-cites="CFP2020">(<a href="#ref-CFP2020"
-role="doc-biblioref">Catanzaro, Frohn, et al. 2020</a>)</span>. They are
-used in exact algorithms <span class="citation"
-data-cites="Catanzaro2023">(<a href="#ref-Catanzaro2023"
-role="doc-biblioref">Catanzaro et al. 2023</a>)</span>.</p>
-<p>It should not be read as a probabilistic model of the data. The
-distributions
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_i</annotation></semantics></math>
-come from a chosen transformation of the distances. Multiply all
-distances by a positive constant and the optimal tree stays the same,
-while
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
-changes. The identity is exact, but on its own it does not make BME a
-likelihood method.</p>
+<div class="part"><span translate="no">IV / </span><span>Realization</span></div>
+<h2 id="recognition">Can these numbers come from one tree?</h2>
+<p>The input D records estimates. The decision matrix τ counts edges. Confusing the two makes the realization problem disappear. An additive distance matrix may have arbitrary positive edge lengths. In τ every edge has length one and no internal vertex has degree two or four.</p>
+<h3>Three tests on three different scales</h3>
+<p>Three leaves meet at a unique median vertex. The excess in the triangle inequality is twice the length of the arm from the middle label j to that median. A leaf has at least one edge on this arm.</p>
+<div class="formula" translate="no">τᵢⱼ + τⱼₖ − τᵢₖ ≥ 2</div>
+<p>Four distinct leaves span a subtree with two branching vertices. After suppressing degree-two vertices, each remaining edge represents a nonempty path. The two large quartet sums exceed the small sum by at least two. Which sum is small depends on the topology. This choice introduces a disjunction.</p>
+<p>A full row tests how an entire tree looks from one leaf. To see the limitation of a row test, put 3 in every off-diagonal entry of a matrix of order five. Every row passes Kraft and every strong triangle holds. Yet every quartet has three equal sums. A binary tree with unit edges cannot realize this matrix.</p>
+<details><summary>Check the arithmetic</summary><div translate="no" class="formula">4 · 2⁻³ = ½ &nbsp; · &nbsp; 3 + 3 − 3 ≥ 2<br>20 · 3 · 2⁻³ = 7.5 ≠ 2 · 5 − 3</div>
+<p>The global identity also rejects this matrix. The next example explains why one must still examine the range of a characterization.</p></details>
+<p><a href="#ref-CPSW2026">Catanzaro, Pesenti, Sapucaia &amp; Wolsey</a> · <a href="#ref-CPR">Catanzaro, Pesenti &amp; Ronco</a></p>
+
 <h2 id="structure">The manifold and the missing quartet</h2>
 <p>Write Θ<sub>n</sub> for the set of path-length matrices of unrooted binary trees. A <em>cherry</em> consists of two leaves incident to the same internal vertex. Their distance is two. This local observation gives a recursive test of global realizability.</p>
 <div class="resultbox"><b>1 · Cherry contraction</b> <a href="#ref-CPR">Catanzaro, Pesenti &amp; Ronco, Theorem 3</a>
@@ -720,8 +813,8 @@ likelihood method.</p>
 <p>Compress the six twin pairs (1,2), …, (11,12) of equation (44) in <a href="#ref-CPR">the paper</a> into blocks A through F. Each diagonal block has off-diagonal distance 2. Every other block is constant. Expand the matrix below to check the obstruction.</p>
 <div class="experiment"><label>Matrix <select id="counter"><option>Six blocks</option><option>All twelve leaves</option><option>After contracting (1,2)</option></select></label><div class="tw" id="counterGrid"></div><p id="checks" aria-live="polite"></p></div>
 <p>After contracting (1,2) to u, the distances to 3 and 5 are 3 and 4, while their mutual distance remains 6. The required inequality reads 3 + 4 ≥ 6 + 2. It fails by one. A different certificate is the tour (1, 3, 4, 7, 8, 11, 12, 9, 10, 5, 6), whose cost is 38 instead of the required minimum of 40.</p>
-
-<div class="part">III &nbsp; / &nbsp; Geometry</div><h2 id="polyhedra">Polyhedral combinatorics</h2>
+<div class="part"><span translate="no">V / </span><span>Geometry</span></div>
+<h2 id="polyhedra">Polyhedral combinatorics</h2>
 <h3 id="which-matrices-describe-a-tree">Which matrices describe a
 tree?</h3>
 <p>An integer symmetric matrix
@@ -863,7 +956,27 @@ et al. 2011</a>)</span>.</p>
 <div class="formula">∑<sub>ij ∈ H</sub> τ<sub>ij</sub> ≥ 4n − 8</div></div>
 <details><summary>Why the bound holds and when it is tight</summary><p>Deleting the omitted leaf and its pendant edge leaves 2n−4 edges in the spanning subtree, counting the two edges through the degree-two vertex separately. A cyclic traversal crosses each induced cut an even positive number of times. Equality means exactly two crossings per edge. An order from a planar embedding attains it. This proves validity and tightness. The facet proof additionally establishes the affine rank of the tight points.</p></details>
 <h3>Enumerating vertices</h3>
-<p>Listing all labelings of unlabelled shapes can repeatedly generate the same tree because of symmetries. <a href="#ref-enum">Catanzaro &amp; Pesenti</a> developed a dedicated iterative enumeration based on Prüfer coding. In contrast, the five-leaf experiment below needs only the choice of a middle leaf and one of three perfect matchings of the other four leaves.</p>
+<p>Listing all labelings of unlabelled shapes can repeatedly generate the same tree because of symmetries. <a href="#ref-enum">Catanzaro &amp; Pesenti</a> developed a dedicated iterative enumeration based on Prüfer coding. In contrast, the five-leaf experiment below needs only the choice of a middle leaf and one of three perfect matchings of the other four leaves.</p><h3>A change of coordinates can hide a distinction</h3>
+<p>Fix a pair on five leaves. Mix equally two trees in which its path has respectively two and four edges. Compare with a third tree in which it has three. The two descriptions have the same mean length for this pair.</p>
+<div class="formula" translate="no">½(2 + 4) = 3<br>½(2⁻² + 2⁻⁴) = 5/32 &gt; 2⁻³</div>
+<p>An indicator vector records how the mean was formed. A single mean cannot recover the expected weight. This explains why one must specify the coordinates of a relaxation when comparing lower bounds. The calculation concerns one coordinate only.</p>
+
+<h2 id="solver">Solve a small instance</h2>
+<p>Five taxa admit 15 trees, few enough to check them all. The starting
+values are the distances among the first five taxa of a <a
+href="#instances">benchmark instance</a>. Change any of them and the
+page recomputes the length of every tree. A label such as 1 2 | 3 | 4 5
+denotes cherries {1,2} and {4,5}, with leaf 3 attached to the central vertex. The highlighted path between 1 and 2 sets the horizontal coordinate of the projection below.</p>
+<div class="solver">
+<label>Distances <select id="inst"></select></label>
+<div class="grid" id="dist"></div>
+<div class="result"><div><svg id="tree5" viewBox="0 0 300 220" role="img"></svg><p class="msg" id="msg" aria-live="polite"></p></div>
+<ol class="rank" id="rank" aria-label="The 15 trees, shortest first"></ol></div>
+</div>
+<h3>Project the fifteen BME vertices</h3>
+<p>For each tree plot its weight 2<sup>1−τ₁₂</sup> against the contribution of the other nine pairs. The slope of a supporting line is −d<sub>12</sub>. Changing that distance rotates the line until a different tree becomes optimal. This projection can merge trees and hide edges of the full polytope.</p>
+<div class="experiment"><div id="proj"></div><p id="projText"></p><p id="cone" aria-live="polite"></p><label>Vary d₁₂ <input type="range" id="slope" min="0" step="any"></label><p class="hint">Blue marks the lower support, orange the selected tree. Edit any distance or select a ranked tree above. The slider changes the first distance.</p></div>
+<details><summary>Derive the interval from the normal cone</summary><p>Write the cost of each tree as y + tx, with t = d₁₂. A selected tree p minimizes this functional when (xₚ − x<sub>q</sub>)t ≤ y<sub>q</sub> − yₚ for every competitor q. Equal weights can exclude the tree altogether. The remaining inequalities are lower or upper bounds on t. Their intersection with t ≥ 0 is the displayed slice of the minimizing normal cone, including all ties. The endpoints are computed before rounding the display.</p></details>
 <h2 id="models">An exact indicator formulation</h2>
 <p>For each pair choose exactly one binary indicator z<sub>ij,k</sub>, 2 ≤ k ≤ n−1. Use the same variable for both orientations. Throughout this formulation t and w abbreviate linear expressions, so no additional decision variables are required.</p>
 <div class="formula">t<sub>ij</sub> = ∑<sub>k</sub> k z<sub>ij,k</sub></div>
@@ -878,14 +991,8 @@ et al. 2011</a>)</span>.</p>
 <h3>A nonlinear invariant becomes one linear row</h3>
 <div class="formula">2 ∑<sub>i&lt;j</sub> ∑<sub>k</sub> k 2<sup>−k</sup> z<sub>ij,k</sub> = 2n − 3.</div>
 <p>The factor two converts unordered pairs to the ordered convention. This is a linear equation on the indicator hull. At fractional points it computes the mean of k 2<sup>−k</sup>, which generally differs from evaluating that function at the mean length. For n ≤ 11 this row can replace the quartet exclusions together with the other three families. At n = 12 also include every eleven-leaf tour inequality. For larger orders retain the general quartet model.</p>
-<h2 id="spectrum">Spectral structure</h2>
-<p>Let W have zero diagonal and W<sub>ij</sub> = 2<sup>−τᵢⱼ</sup> elsewhere. The matrix of transition probabilities in the opening experiment is 2W. Its normalization matters when comparing eigenvalues.</p>
-<div class="resultbox"><b>4 · Cherries and the least eigenvalue</b> <a href="#ref-spec">Catanzaro, Pesenti &amp; Ronco · preprint</a>
-<p>For n ≥ 4 the smallest eigenvalue of W is −¼ and its multiplicity is the number of cherries. For n = 3 the three cherry contrasts span a space of dimension two.</p></div>
-<details><summary>Construct an eigenvector for each cherry</summary><p>The columns for twins i and j agree outside their own two positions. Hence W(e<sub>i</sub> − e<sub>j</sub>) = −¼(e<sub>i</sub> − e<sub>j</sub>). Disjoint cherries yield orthogonal contrasts. This proves a lower bound on multiplicity. Excluding further eigenvectors at or below −¼ requires the spectral theorem in the linked paper.</p></details>
-<p>Since W + I/4 is positive semidefinite and W is linear in z, any fixed vector v gives a valid linear inequality vᵀWv ≥ −‖v‖²/4. At a fractional solution a negative eigenvalue of W + I/4 supplies a separating vector. Passing this test is necessary for membership in the hull, with no claim of sufficiency.</p>
-
-<div class="part">IV &nbsp; / &nbsp; Complexity</div><h2 id="complexity">Computational complexity</h2>
+<div class="part"><span translate="no">VI / </span><span>Complexity</span></div>
+<h2 id="complexity">Computational complexity</h2>
 <p>Samuel Fiorini and Gwenaël Joret proved that, for some constant
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c&gt;1</annotation></semantics></math>,
 no polynomial-time algorithm approximates the BMEP within a factor
@@ -924,7 +1031,11 @@ data-cites="Approx2026">(<a href="#ref-Approx2026"
 role="doc-biblioref">Catanzaro, Pesenti, and Pisanu
 2026</a>)</span>.</p>
 <h3>Is the exponential objective responsible?</h3>
-<p>Remove the exponential and optimize the linear functional ∑<sub>i&lt;j</sub> c<sub>ij</sub> τ<sub>ij</sub> over Θ<sub>n</sub>. Both minimization and maximization are strongly NP-hard (<a href="#ref-hard">Catanzaro, Joret, Pierre &amp; Pisanu</a>). Thus linearizing the cost of a path does not resolve the difficulty of selecting a realizable matrix. This concerns the raw path lengths. Optimizing a linear functional of the dyadic weights is a different problem.</p>
+<p>Remove the exponential and optimize the linear functional ∑<sub>i&lt;j</sub> c<sub>ij</sub> τ<sub>ij</sub> over Θ<sub>n</sub>. Both minimization and maximization are strongly NP-hard (<a href="#ref-hard">Catanzaro, Joret, Pierre &amp; Pisanu</a>). Thus linearizing the cost of a path does not resolve the difficulty of selecting a realizable matrix. This concerns the raw path lengths. Optimizing a linear functional of the dyadic weights is a different problem.</p><h3>What survives a change of origin?</h3>
+<p>Add a constant c to every off-diagonal entry. Each row of walk probabilities sums to one and unordered pairs divide the total by two. Every feasible score therefore increases by nc/2. All absolute gaps survive. Relative errors can shrink arbitrarily as c grows.</p>
+<div class="formula" translate="no">(L + nc/2)/(L* + nc/2)<br>= 1 + (L − L*)/(L* + nc/2)</div>
+<p>This is why a transformation preserving the exact minimizers needs a separate analysis before it can transfer an approximation guarantee.</p>
+
 <h2 id="approximation">Approximation</h2>
 <p><strong>Metric distances.</strong> Fiorini and Joret’s algorithm
 finds in polynomial time a tree at most twice as long as the optimum
@@ -956,13 +1067,67 @@ of the optimum. The following refinement uses the entire distance matrix <span
 class="citation" data-cites="Approx2026">(<a href="#ref-Approx2026"
 role="doc-biblioref">Catanzaro, Pesenti, and Pisanu
 2026</a>)</span>.</p>
-<div class="resultbox"><b>5 · A data-dependent ratio</b> <a href="#ref-Approx2026">Propositions 8–9</a>
+<div class="resultbox"><b>4 · A data-dependent ratio</b> <a href="#ref-Approx2026">Propositions 8–9</a>
 <p>For positive off-diagonal entries, sort each row excluding its diagonal. Pair those entries in ascending order with the weights 2<sup>−2</sup>, 2<sup>−3</sup>, …, 2<sup>−(n−1)</sup>, repeating the last weight once. Sum all row products to get B. Reverse the order of the distances in each row to get U. Then B ≤ L(T) ≤ U.</p>
 <p>With δ the largest absolute triangle residual |d<sub>ik</sub> − d<sub>ij</sub> − d<sub>jk</sub>|, the guarantee can be written</p>
 <div class="formula">min { U/B, &nbsp; 2 + nδ/(2B) }.</div></div>
 <details><summary>Derive both terms</summary><p>In any row the sum of the r largest weights, for r ≤ n−2, is at most (1−2<sup>−r</sup>)/2. Indeed the remaining mass is positive, and a binary fraction strictly between that bound and ½ would require more than r powers of two. The displayed sequence attains every such prefix bound. Rearrangement and summation by parts now give the two row bounds. They can come from mutually incompatible trees.</p><p>Adding δ to all off-diagonal entries restores the triangle inequality and shifts every score by nδ/2. Apply the metric two-approximation to the shifted data and subtract the shift once. The result is at most twice the original optimum plus nδ/2. Dividing by the optimum and using B yields the second term. The first term holds for any tree.</p></details>
 <p><strong>A refinement of the shift argument.</strong> The same derivation works with the largest <em>positive</em> violation, taking zero if there is none. For metric data this immediately recovers the factor two. Neither calculation gives a performance guarantee for Neighbor-Joining itself.</p>
-<div class="part">V &nbsp; / &nbsp; Algorithms</div><h2 id="exact">Exact algorithms</h2>
+<div class="part"><span translate="no">VII / </span><span>Algorithms</span></div>
+<h2 id="heuristics">Heuristics</h2>
+<p><strong>Agglomeration.</strong> Neighbor-Joining starts from a star
+and repeatedly joins two elements. When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+elements remain it picks the pair minimizing</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>d</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>−</mo><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>d</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">Q(i,j)=(r-2)\,d_{ij}-\sum_k d_{ik}-\sum_k d_{jk},</annotation></semantics></math></span></p>
+<p>replaces it with a new element, and updates the distances. Like every
+greedy method, it never revises a choice.</p>
+<p><strong>Stepwise addition.</strong> Taxa are inserted one at a time,
+each on the edge that lengthens the tree least <span class="citation"
+data-cites="DesperGascuel2002">(<a href="#ref-DesperGascuel2002"
+role="doc-biblioref">Desper and Gascuel 2002</a>)</span>.</p>
+<p><strong>Local search.</strong> An initial tree is rearranged until no
+move improves it. The usual moves are <em>nearest neighbor
+interchange</em>, <em>subtree pruning and regrafting</em>, and <em>tree
+bisection and reconnection</em>, with neighborhoods of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n^3)</annotation></semantics></math>
+trees. FastME combines constructive methods with the first two <span
+class="citation" data-cites="Lefort2015">(<a href="#ref-Lefort2015"
+role="doc-biblioref">Lefort et al. 2015</a>)</span>. It recovers the
+correct tree whenever the distances agree with it on every quartet of
+taxa, a condition that is not sufficient for Neighbor-Joining <span
+class="citation" data-cites="BordewichMihaescu2013">(<a
+href="#ref-BordewichMihaescu2013" role="doc-biblioref">Bordewich and
+Mihaescu 2013</a>)</span>.</p>
+<p>How good are the results? On simulated trees with 24 taxa, FastME
+missed the optimum in 13.25% of the instances, by a relative gap of
+0.05%. It was proved optimal in at least 67.8% of them. The rest were
+not solved by the exact algorithm within an hour <span class="citation"
+data-cites="Catanzaro2023">(<a href="#ref-Catanzaro2023"
+role="doc-biblioref">Catanzaro et al. 2023</a>)</span>. A nearly optimal
+length does not imply a nearly correct topology, because very different
+trees can have very similar lengths.</p>
+<p><strong>Recent methods.</strong> PhyloES combines an evolution
+strategy with the local searches of FastME. On sets of 200 and 300 taxa
+it found shorter trees with considerably different topologies <span
+class="citation" data-cites="Gasparin2023">(<a href="#ref-Gasparin2023"
+role="doc-biblioref">Gasparin et al. 2023</a>)</span>. Other heuristics
+guide an agglomerative construction with the linear relaxation of an
+exact formulation, inside a beam search <span class="citation"
+data-cites="Dehaybe2025">(<a href="#ref-Dehaybe2025"
+role="doc-biblioref">Catanzaro et al. 2025</a>)</span>.</p><h3>Which pair would Neighbor-Joining choose first?</h3>
+<p>The closest pair minimizes a single entry. Neighbor-Joining subtracts two row totals. In the first six taxa of Primates12 the distinction can be checked directly. Sort the same fifteen candidates by either rule. Bold entries mark the minima in the selected column.</p>
+<div class="experiment booklab"><label>Rank by <select id="njOrder" translate="no"><option>Q(i,j)</option><option>dᵢⱼ</option></select></label>
+<div class="tw"><table class="matrix" translate="no"><thead><tr><th>ij</th><th>dᵢⱼ</th><th>∑ dᵢₖ</th><th>∑ dⱼₖ</th><th>Q(i,j)</th></tr></thead><tbody id="njRows"></tbody></table></div></div>
+<details><summary>What happens after joining i and j?</summary>
+<div class="formula" translate="no">dᵤₖ = (dᵢₖ + dⱼₖ − dᵢⱼ)/2</div>
+<p>If i and j form a cherry in an additive tree, both paths to k pass through their common neighbour u. Subtracting dᵢⱼ removes both pendant edges. The remaining distance from u to k has been counted twice. On noisy data this reduction is an estimate, and rebuilding the tree cannot undo an early pairing.</p>
+<a href="#ref-SaitouNei1987">Saitou &amp; Nei (1987)</a> · <a href="#ref-StudierKeppler1988">Studier &amp; Keppler (1988)</a></details>
+
+<h2 id="exact">Exact algorithms</h2>
 <div class="tw"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -1038,63 +1203,6 @@ taxa, though not all of them <span class="citation"
 data-cites="CPSW2026">(<a href="#ref-CPSW2026"
 role="doc-biblioref">Catanzaro, Pesenti, Sapucaia, et al.
 2026</a>)</span>.</p>
-<p>Two preprints from 2026, not yet peer reviewed at the time of
-writing, propose more compact formulations. One encodes rooted trees
-with fewer variables and finds feasible solutions with 40 and 45 taxa,
-without certifying optimality <span class="citation"
-data-cites="LeahySkums2026">(<a href="#ref-LeahySkums2026"
-role="doc-biblioref">Leahy and Skums 2026</a>)</span>. The other works
-directly with the weights
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><msub><mi>τ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></msup><annotation encoding="application/x-tex">2^{-\tau_{ij}}</annotation></semantics></math>
-and certifies optimality on instances with up to 20 taxa <span
-class="citation" data-cites="Chindelevitch2026">(<a
-href="#ref-Chindelevitch2026" role="doc-biblioref">Chindelevitch et al.
-2026</a>)</span>.</p>
-<h2 id="heuristics">Heuristics</h2>
-<p><strong>Agglomeration.</strong> Neighbor-Joining starts from a star
-and repeatedly joins two elements. When
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
-elements remain it picks the pair minimizing</p>
-<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>d</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>−</mo><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>d</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">Q(i,j)=(r-2)\,d_{ij}-\sum_k d_{ik}-\sum_k d_{jk},</annotation></semantics></math></span></p>
-<p>replaces it with a new element, and updates the distances. Like every
-greedy method, it never revises a choice.</p>
-<p><strong>Stepwise addition.</strong> Taxa are inserted one at a time,
-each on the edge that lengthens the tree least <span class="citation"
-data-cites="DesperGascuel2002">(<a href="#ref-DesperGascuel2002"
-role="doc-biblioref">Desper and Gascuel 2002</a>)</span>.</p>
-<p><strong>Local search.</strong> An initial tree is rearranged until no
-move improves it. The usual moves are <em>nearest neighbor
-interchange</em>, <em>subtree pruning and regrafting</em>, and <em>tree
-bisection and reconnection</em>, with neighborhoods of
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math>
-and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n^3)</annotation></semantics></math>
-trees. FastME combines constructive methods with the first two <span
-class="citation" data-cites="Lefort2015">(<a href="#ref-Lefort2015"
-role="doc-biblioref">Lefort et al. 2015</a>)</span>. It recovers the
-correct tree whenever the distances agree with it on every quartet of
-taxa, a condition that is not sufficient for Neighbor-Joining <span
-class="citation" data-cites="BordewichMihaescu2013">(<a
-href="#ref-BordewichMihaescu2013" role="doc-biblioref">Bordewich and
-Mihaescu 2013</a>)</span>.</p>
-<p>How good are the results? On simulated trees with 24 taxa, FastME
-missed the optimum in 13.25% of the instances, by a relative gap of
-0.05%. It was proved optimal in at least 67.8% of them. The rest were
-not solved by the exact algorithm within an hour <span class="citation"
-data-cites="Catanzaro2023">(<a href="#ref-Catanzaro2023"
-role="doc-biblioref">Catanzaro et al. 2023</a>)</span>. A nearly optimal
-length does not imply a nearly correct topology, because very different
-trees can have very similar lengths.</p>
-<p><strong>Recent methods.</strong> PhyloES combines an evolution
-strategy with the local searches of FastME. On sets of 200 and 300 taxa
-it found shorter trees with considerably different topologies <span
-class="citation" data-cites="Gasparin2023">(<a href="#ref-Gasparin2023"
-role="doc-biblioref">Gasparin et al. 2023</a>)</span>. Other heuristics
-guide an agglomerative construction with the linear relaxation of an
-exact formulation, inside a beam search <span class="citation"
-data-cites="Dehaybe2025">(<a href="#ref-Dehaybe2025"
-role="doc-biblioref">Catanzaro et al. 2025</a>)</span>.</p>
 <h2 id="certificate">Finding a tree and proving optimality</h2>
 <p>A feasible score gives an upper bound. An exact method also needs a lower bound valid for every unexplored completion. One way to see the distinction is to compare the branching objects.</p>
 <h3>Branch on an edge</h3>
@@ -1123,41 +1231,67 @@ role="doc-biblioref">Catanzaro et al. 2025</a>)</span>.</p>
 <p>A singleton has cut capacity exactly ½. A cut below ½ therefore separates a nontrivial subset. Conversely, if the global minimum is ½, this entire family is satisfied. This exact test differs from the heuristic search for short tours.</p></details>
 <h3>What a small gap can hide</h3>
 <p>On the 23-taxon SeedPlants500 subset, UBT-BC found the published optimum but still reported a 0.414% gap after one hour. MP-BB certified the optimum in 903.17 seconds. On the 23-taxon M43 subset, UBT-BC certified the optimum in 25.16 seconds at one node while MP-BB timed out. The <a href="#bench">experiment table</a> gives the corresponding root gaps and search sizes.</p>
+<h2 id="search">How to rule out 104 alternatives</h2>
+<p>A good tree supplies a number to beat. To certify it we need a second number for every unexplored branch. The following teaching example uses exactly the first six rows and columns of Primates12. It uses a simple relaxation so every pruning decision can be checked by hand.</p>
+<h3>A bound that fits on one row</h3>
+<p>In a six-leaf tree a path has two to five edges. In units of 1/16 each row of walk probabilities distributes 16 units among five destinations, at least one and at most eight each. Inserting a leaf never shortens an existing path. Its current probability therefore caps its final probability.</p>
+<div class="formula" translate="no">min ∑ⱼ dᵢⱼ uᵢⱼ &nbsp; · &nbsp; ∑ⱼ uᵢⱼ = 16<br>1 ≤ uᵢⱼ ≤ 16 pᵢⱼ(current)</div>
+<p>Use cap eight for a pair that has yet to appear. Give every destination one unit. Allocate the remaining eleven in order of increasing distance, filling each capacity before moving on. Sum the six row minima and divide by 32 to obtain the node bound.</p>
+<details><summary>Why independent rows give a valid lower bound</summary>
+<p>Every completion gives six feasible rows. Optimizing each separately drops symmetry and compatibility across rows, so the minimum can only decrease. If a costlier entry has surplus while a cheaper one has spare capacity, moving a unit to the cheaper entry improves the row. This exchange proves the greedy rule. The factor 32 accounts for the unit size and double counting.</p></details>
+<div class="experiment booklab" id="trace">
+<div class="labrow"><label>Instance <select id="source6"><option value="p" translate="no">Primates12 [1…6]</option><option value="a">Three equal pairs</option></select></label>
+<output id="stepCount"></output></div>
+<details><summary>Input distances</summary><pre translate="no" id="data6"></pre></details>
+<svg id="partial6" class="branchTree" viewBox="0 0 520 290" aria-hidden="true"></svg>
+<div class="labrow"><label for="step6">Search step</label><output id="path6" translate="no"></output></div>
+<input type="range" min="0" max="1" value="0" id="step6">
+<div class="labrow"><button id="reset6">Start</button><button id="prev6">Back</button><button id="next6">Next</button><button id="finish6">Finish</button></div>
+<div id="action6" aria-live="polite">
+<span>Branch on every edge</span>
+<span hidden>A better complete tree</span>
+<span hidden>Complete tree · no improvement</span>
+<span hidden>Prune this subtree · bound ≥ incumbent</span></div>
+<dl>
+<dt>Completions at this node</dt><dd id="nodeSize"></dd>
+<dt>Node lower bound</dt><dd id="bound6"></dd>
+<dt>Best score before this step</dt><dd id="old6"></dd>
+<dt>Best score now</dt><dd id="ub6"></dd>
+<dt>Visited leaves of the search</dt><dd id="evaluated6"></dd>
+<dt>Completions pruned</dt><dd id="skipped6"></dd>
+<dt>Still to examine</dt><dd id="remaining6"></dd>
+<dt>Best splits</dt><dd id="best6"></dd>
+</dl>
+<p id="done6" hidden>Certified. The bound or direct evaluation covers every topology. An independent exhaustive scan agrees.</p>
+<a id="lookup6" href="#six">Inspect this topology ↑</a></div>
+<p>The numbers above the slider identify successive edge choices in depth-first order. The initial upper bound comes from tree 1. Pruning at equality certifies the value but can skip other optimal trees. Decisions use the original decimals in integer units. The displayed scores are rounded. The exhaustive audit runs separately from pruning.</p>
+<p>For the published parallel search and the integer programming approach, see <a href="#ref-Catanzaro2023">MP-BB</a> · <a href="#ref-CPSW2026">UBT-BC</a>.</p>
+<h3>Why the same bound can prune nothing</h3>
+<p>On the synthetic matrix each of the three designated pairs has distance two and every other distance is four. Each row wants to put half its mass on its partner. One tree achieves this simultaneously for all six leaves. The search skips 84 complete trees. On Primates12 the independent rows give enough freedom that no internal search node is pruned with this rule and visit order. All 105 scores are needed in this run.</p>
+
 <h2 id="robust">Uncertain distances</h2>
 <p>Suppose each pairwise distance can vary independently in an interval. A large score may be unavoidable under a difficult scenario. Minimax regret measures the excess over the best tree for that same scenario, as in <a href="#ref-uncertain">Catanzaro, Labbé &amp; Pesenti</a>.</p>
 <div class="formula">min<sub>T</sub> max<sub>D</sub> [ L<sub>D</sub>(T) − min<sub>S</sub> L<sub>D</sub>(S) ]</div>
 <details><summary>Construct an adverse scenario for a fixed pair of trees</summary><p>Replace the difference by a maximum over competitor trees S. For fixed T and S, the coefficient of each distance is twice the difference between their dyadic weights. Select the upper endpoint for a positive coefficient and the lower endpoint for a negative one. Either works for a tie. Maximizing over S remains a combinatorial problem. Coupled uncertainty sets need not permit these independent choices.</p></details>
-<div class="part">VI &nbsp; / &nbsp; Laboratory</div><h2 id="lab">Tree laboratory</h2>
-<p>Each entry below is computed from the edges of the tree. The opening figure follows your selection. Switch shape or change the source leaf. Select any leaf to highlight its row. In the walk view this row gives a probability distribution. In an indicator view it identifies leaves at the chosen distance.</p>
-<div class="experiment">
-<div class="tools"><label>Shape <select id="shape8"><option value="balanced">Balanced</option><option value="caterpillar">Caterpillar</option></select></label>
-<label>Leaf <select id="start8"></select></label>
-<label>View <select id="matrix8"><option>Path length</option><option>Density W</option><option>Walk 2W</option><option>Indicator τ = 2</option><option>Indicator τ = 3</option><option>Indicator τ = 4</option><option>Indicator τ = 5</option><option>Indicator τ = 6</option><option>Indicator τ = 7</option></select></label></div>
-<div id="drawing8"></div><div class="tw" id="grid8"></div><p id="stat8" aria-live="polite"></p>
-<h3>Eigenvalues of W</h3><div id="eigs"></div><div id="spectralPlot"></div><p class="hint">Symmetric Jacobi rotations, rounded to six decimals. Repeated eigenvalues are grouped. Values shown are numerical checks.</p>
-<p id="orders"></p><a href="#top">Return to the opening figure ↑</a></div>
-<h2 id="solver">Solve a small instance</h2>
-<p>Five taxa admit 15 trees, few enough to check them all. The starting
-values are the distances among the first five taxa of a <a
-href="#instances">benchmark instance</a>. Change any of them and the
-page recomputes the length of every tree. A label such as 1 2 | 3 | 4 5
-denotes cherries {1,2} and {4,5}, with leaf 3 attached to the central vertex. The highlighted path between 1 and 2 sets the horizontal coordinate of the projection below.</p>
-<div class="solver">
-<label>Distances <select id="inst"></select></label>
-<div class="grid" id="dist"></div>
-<div class="result"><div><svg id="tree5" viewBox="0 0 300 220" role="img"></svg><p class="msg" id="msg" aria-live="polite"></p></div>
-<ol class="rank" id="rank" aria-label="The 15 trees, shortest first"></ol></div>
-</div>
-<h3>Project the fifteen BME vertices</h3>
-<p>For each tree plot its weight 2<sup>1−τ₁₂</sup> against the contribution of the other nine pairs. The slope of a supporting line is −d<sub>12</sub>. Changing that distance rotates the line until a different tree becomes optimal. This projection can merge trees and hide edges of the full polytope.</p>
-<div class="experiment"><div id="proj"></div><p id="projText"></p><p id="cone" aria-live="polite"></p><label>Vary d₁₂ <input type="range" id="slope" min="0" step="any"></label><p class="hint">Blue marks the lower support, orange the selected tree. Edit any distance or select a ranked tree above. The slider changes the first distance.</p></div>
-<details><summary>Derive the interval from the normal cone</summary><p>Write the cost of each tree as y + tx, with t = d₁₂. A selected tree p minimizes this functional when (xₚ − x<sub>q</sub>)t ≤ y<sub>q</sub> − yₚ for every competitor q. Equal weights can exclude the tree altogether. The remaining inequalities are lower or upper bounds on t. Their intersection with t ≥ 0 is the displayed slice of the minimizing normal cone, including all ties. The endpoints are computed before rounding the display.</p></details>
+<div class="part"><span translate="no">VIII / </span><span>Evidence</span></div>
 <h2 id="bench">Computational record</h2>
 <p><a href="#ref-CPSW2026">Table 9, Hard Set</a> compares 51 instances under a one-hour limit. UBT-BC certified 35 and MP-BB certified 18. Each observation is a leading submatrix, so instances from the same family overlap. These are published results, not new runs.</p>
 <div class="experiment"><div class="tools"><label>Family <select id="family"></select></label><label>Measure <select id="measure"><option value="time">Seconds</option><option value="gap">Root gap (%)</option><option value="nodes">Nodes</option></select></label></div>
 <p class="hint">Bars share a linear scale within the selection. Exact values appear alongside. A timeout is censored at one hour. A dash means no value was reported.</p>
 <div id="chart"></div><a href="hard-set.csv" download>Download the 51 observations (CSV)</a></div>
 <p>The CSV preserves the paper’s objective scale. Time is in seconds, gaps are percentages and node counts refer to different branching schemes. A smaller node count need not imply less work.</p>
+<h2 id="comparison">Which algorithm would you choose at 23 taxa?</h2>
+<p>Hold the number of taxa fixed. Read each line as a paired comparison on the same input. A smaller root gap can coexist with a longer proof of optimality. On Rana64 the parallel search finishes in under eleven seconds. On M43 it reaches the one-hour limit.</p>
+<div class="tw"><table class="paired" translate="no"><thead><tr><th>n = 23</th><th colspan="2">Gap (%)</th><th colspan="2">t (s)</th></tr><tr><th></th><th>UBT-BC</th><th>MP-BB</th><th>UBT-BC</th><th>MP-BB</th></tr></thead><tbody id="paired23"></tbody></table></div>
+<div class="experiment booklab">
+<div class="labrow"><label for="seconds">Time budget per instance</label><output id="limit"></output></div>
+<input id="seconds" type="range" min="0" max="3600" value="3600" step="1">
+<div class="race" translate="no"><label for="bcBar">UBT-BC</label><progress id="bcBar" max="51"></progress><output id="bcCount"></output>
+<label for="bbBar">MP-BB</label><progress id="bbBar" max="51"></progress><output id="bbCount"></output></div>
+<p>Count the published runs that finished within the selected budget. Each bar uses the same 51 instances. No time is imputed to an unfinished run.</p></div>
+<details><summary>How to read a timeout</summary>
+<p>If one solver finishes in 25.16 seconds and the other exceeds 3600, the observed speed ratio exceeds 143. Its exact value is unknown. Dropping every unfinished run would select the easier instances. Replacing every timeout by 3600 would understate the unknown completion times.</p></details>
+
 <h2 id="instances">Instances and code</h2>
 <p>Nine distance matrices serve as standard benchmarks for the BMEP. The
 number in the name is the number of taxa.</p>
@@ -1215,31 +1349,35 @@ the relaxation-guided heuristics <span class="citation"
 data-cites="Dehaybe2025">(<a href="#ref-Dehaybe2025"
 role="doc-biblioref">Catanzaro et al. 2025</a>)</span></li>
 </ul>
-<h2 id="open">Open questions</h2>
-<p>The first three questions come from the cited works. The remaining questions concern possible extensions.</p>
-<ul>
-<li>Can an algorithm based on minimum spanning trees beat the factor two
-on metric instances? <span class="citation"
-data-cites="Tutorial2022">(<a href="#ref-Tutorial2022"
-role="doc-biblioref">Catanzaro et al. 2022</a>)</span></li>
-<li>Are there general techniques for proving that an inequality defines
-a facet of the BME polytope? <span class="citation"
-data-cites="Tutorial2022">(<a href="#ref-Tutorial2022"
-role="doc-biblioref">Catanzaro et al. 2022</a>)</span></li>
-<li>Can path-length matrices be characterized by a smaller, possibly
-linear, set of conditions? <span class="citation"
-data-cites="CPSW2026">(<a href="#ref-CPSW2026"
-role="doc-biblioref">Catanzaro, Pesenti, Sapucaia, et al.
-2026</a>)</span></li>
-<li>For arbitrary n, do Kraft, strong triangles, the manifold and all tours on n−1 leaves characterize Θ<sub>n</sub> under the integer domain assumptions? The twelve-leaf result alone does not give an induction.</li>
-<li>Can statistics of D predict when tour separation will close more of the root gap than additional branching? The contrasting 23-leaf cases give a starting point for an experiment.</li>
-<li>How can the gap be closed between the few dozen taxa solvable to
-optimality and the thousands that occur in applications?</li>
-<li>How many sites does an optimal BME tree need to recover the true
-tree as
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
-grows, compared with maximum likelihood?</li>
-</ul>
+<h2 id="atlas">How the questions changed</h2>
+<p>My collaborators and I have approached the same problem from several directions. The connections below trace how a question about reconstructing trees became a question about the geometry and computation of an optimum. Each author list links to the original paper.</p>
+<div class="papers">
+<h3>From a candidate to a certificate</h3>
+<p>How much of the search can we avoid while retaining a proof? The first two papers develop exact methods. The third asks how to choose when the distances themselves are uncertain.</p>
+<ol translate="no"><li>2011 · <a href="#ref-Aringhieri2011">Aringhieri, Catanzaro &amp; Di Summa</a></li><li>2012 · <a href="#ref-Catanzaro2012">Catanzaro, Labbé, Pesenti &amp; Salazar-González</a></li><li>2013 · <a href="#ref-uncertain">Catanzaro, Labbé &amp; Pesenti</a></li></ol>
+<h3>Two uses of the same powers of two</h3>
+<p>Collect the weights in a vector and a tree becomes a point in a polytope. Read them one row at a time and they become probability distributions. The first view leads to vertices and facets. The second gives an information-theoretic lower bound.</p>
+<ol translate="no"><li>2019 · <a href="#ref-enum">Catanzaro &amp; Pesenti</a></li><li>2020 · <a href="#ref-CPW2020">Catanzaro, Pesenti &amp; Wolsey</a></li><li>2020 · <a href="#ref-CFP2020">Catanzaro, Frohn &amp; Pesenti</a></li><li>2022 · <a href="#ref-Tutorial2022">Catanzaro, Frohn, Gascuel &amp; Pesenti</a></li></ol>
+<h3>Finding good trees earlier</h3>
+<p>Parallel search distributes subproblems among processors. Evolution strategies explore competing candidates. Relaxation-guided search uses fractional solutions to decide which candidates deserve further work. Only an exhaustive argument or a matching lower bound certifies the answer.</p>
+<ol translate="no"><li>2023 · <a href="#ref-Catanzaro2023">Catanzaro, Frohn, Gascuel &amp; Pesenti</a></li><li>2023 · <a href="#ref-Gasparin2023">Gasparin, Camerota Verdù, Catanzaro &amp; Castelli</a></li><li>2025 · <a href="#ref-Dehaybe2025">Catanzaro, Dehaybe &amp; Pesenti</a></li></ol>
+<h3>Which part of the difficulty lies in feasibility?</h3>
+<p>Characterizing the matrices gives a language for integer programming. Linear objectives over these same matrices isolate the difficulty of the feasible set. Approximation bounds quantify what can be guaranteed when an exact search is too expensive.</p>
+<ol translate="no"><li>Math. Program. · <a href="#ref-CPSW2026">Catanzaro, Pesenti, Sapucaia &amp; Wolsey</a></li><li>Discrete Optim. · <a href="#ref-CPR">Catanzaro, Pesenti &amp; Ronco</a></li><li>Networks · <a href="#ref-hard">Catanzaro, Joret, Pierre &amp; Pisanu</a></li><li>Oper. Res. Lett. · <a href="#ref-Approx2026">Catanzaro, Pesenti &amp; Pisanu</a></li></ol>
+</div>
+
+<h2 id="notation">Notation</h2>
+<p>The same tree appears in several coordinate systems. Select a symbol to return to its definition. The factor of two matters whenever a table and a formula use different conventions.</p>
+<table class="symbols"><tbody>
+<tr><th><a href="#definition">dᵢⱼ</a></th><td>Estimated distance in the input</td></tr>
+<tr><th><a href="#anatomy">τᵢⱼ</a></th><td>Number of edges between two leaves</td></tr>
+<tr><th><a href="#entropy">σᵢⱼ</a></th><td translate="no">τᵢⱼ − 1</td></tr>
+<tr><th><a href="#lab">Wᵢⱼ</a></th><td translate="no">2<sup>−τᵢⱼ</sup> &nbsp; (i ≠ j)</td></tr>
+<tr><th><a href="#entropy">pᵢⱼ</a></th><td translate="no">2 Wᵢⱼ &nbsp; · &nbsp; ∑ⱼ pᵢⱼ = 1</td></tr>
+<tr><th><a href="#models">zᵢⱼ,ₖ</a></th><td translate="no">1[τᵢⱼ = k]</td></tr>
+<tr><th><a href="#definition">L(T)</a></th><td translate="no">∑<sub>i&lt;j</sub> pᵢⱼ dᵢⱼ = ∑<sub>i≠j</sub> Wᵢⱼ dᵢⱼ</td></tr>
+</tbody></table>
+
 <h2 id="references">References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent"
 role="list">
@@ -1318,12 +1456,10 @@ Problem.”</span> <em>Operations Research Letters</em> 67: 107438. <a
 href="https://doi.org/10.1016/j.orl.2026.107438">https://doi.org/10.1016/j.orl.2026.107438</a>.
 </div>
 <div id="ref-languages" class="csl-entry" role="listitem">Pompei, S., V. Loreto and F. Tria. 2011. <a href="https://doi.org/10.1371/journal.pone.0020109">On the Accuracy of Language Trees</a>. <em>PLoS ONE</em> 6(6), e20109.</div>
-<div id="ref-hrp" class="csl-entry" role="listitem">López de Prado, M. 2016. <a href="https://doi.org/10.3905/jpm.2016.42.4.059">Building Diversified Portfolios that Outperform Out of Sample</a>. <em>The Journal of Portfolio Management</em> 42(4), 59–69.</div>
 <div id="ref-enum" class="csl-entry" role="listitem">Catanzaro, D. and R. Pesenti. 2019. <a href="https://doi.org/10.1016/j.cor.2019.05.001">Enumerating vertices of the balanced minimum evolution polytope</a>. <em>Computers &amp; Operations Research</em> 109, 209–217.</div>
 <div id="ref-uncertain" class="csl-entry" role="listitem">Catanzaro, D., M. Labbé and R. Pesenti. 2013. <a href="https://doi.org/10.1016/j.dam.2013.03.012">The balanced minimum evolution problem under uncertain data</a>. <em>Discrete Applied Mathematics</em> 161, 1789–1804.</div>
 <div id="ref-hard" class="csl-entry" role="listitem">Catanzaro, D., G. Joret, B. Pierre and F. Pisanu. <a href="https://doi.org/10.1002/net.70069">Hardness of Linear Variants of the Balanced Minimum Evolution Problem</a>. <em>Networks</em> 89, 80–91 (2027 issue).</div>
 <div id="ref-CPR" class="csl-entry" role="listitem">Catanzaro, D., R. Pesenti and R. Ronco. <a href="https://doi.org/10.1016/j.disopt.2026.100974">A characterization of path-length matrices of unrooted binary trees</a>. <em>Discrete Optimization</em> 63, 100974 (2027 issue).</div>
-<div id="ref-spec" class="csl-entry" role="listitem">Catanzaro, D., R. Pesenti and R. Ronco. 2026. <a href="https://research.dial.uclouvain.be/entities/publication/123eebe9-3334-483a-b00b-2f8691ffc762">Spectral structure of path-length density matrices of unrooted binary trees</a>. Working paper.</div>
 <div id="ref-CPSW2026" class="csl-entry" role="listitem">
 Catanzaro, Daniele, Raffaele Pesenti, Allan Sapucaia, and Laurence
 Wolsey. 2026. <span>“Optimizing over Path-Length Matrices of Unrooted
@@ -1341,12 +1477,6 @@ Cavalli-Sforza, L. L., and A. W. F. Edwards. 1967. <span>“Phylogenetic
 Analysis: Models and Estimation Procedures.”</span> <em>Evolution</em>
 21 (3): 550–70. <a
 href="https://doi.org/10.2307/2406616">https://doi.org/10.2307/2406616</a>.
-</div>
-<div id="ref-Chindelevitch2026" class="csl-entry" role="listitem">
-Chindelevitch, L., M. Penn, and S. Bhatt. 2026. <span>“A Compact
-Weight-Space Integer Programming Formulation for Balanced Minimum
-Evolution.”</span> Preprint, arXiv:2610.23947. <a
-href="https://arxiv.org/abs/2610.23947">https://arxiv.org/abs/2610.23947</a>.
 </div>
 <div id="ref-ChorTuller2006" class="csl-entry" role="listitem">
 Chor, Benny, and Tamir Tuller. 2006. <span>“Finding a Maximum Likelihood
@@ -1467,12 +1597,6 @@ Kidd, K. K., and L. A. Sgaramella-Zonta. 1971. <span>“Phylogenetic
 Analysis: Concepts and Methods.”</span> <em>American Journal of Human
 Genetics</em> 23: 235–52.
 </div>
-<div id="ref-LeahySkums2026" class="csl-entry" role="listitem">
-Leahy, B., and P. Skums. 2026. <span>“A Compact Rooted-Tree ILP
-Formulation for the Balanced Minimum Evolution Problem.”</span>
-Preprint, arXiv:2612.04269. <a
-href="https://arxiv.org/abs/2612.04269">https://arxiv.org/abs/2612.04269</a>.
-</div>
 <div id="ref-Lefort2015" class="csl-entry" role="listitem">
 Lefort, Vincent, Richard Desper, and Olivier Gascuel. 2015.
 <span>“FastME 2.0: A Comprehensive, Accurate, and Fast Distance-Based
@@ -1556,13 +1680,13 @@ Modeled.”</span> <em>Molecular Biology and Evolution</em> 21 (9):
 href="https://doi.org/10.1093/molbev/msh159">https://doi.org/10.1093/molbev/msh159</a>.
 </div>
 </div>
-
 <footer>
 <p>The author of this page is a coauthor of several of the works cited here, including the articles on the entropic interpretation, on path-length matrices and on most of the exact algorithms.</p>
 <p>The text of this page is available under the <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International</a> license.</p>
 </footer>
 </main>
 </div>
+<script src="explore.js"></script>
 <script src="laboratory.js"></script>
 <script>
 (function(){

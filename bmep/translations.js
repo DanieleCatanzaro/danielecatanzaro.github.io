@@ -10,25 +10,10 @@ window.bmeTranslations = {
   "Daniele Catanzaro",
   "Daniele Catanzaro"
  ],
- "Menu ☰": [
-  "Menu ☰",
-  "Menu ☰",
-  "Menú ☰"
- ],
  "Overview": [
   "Panoramica",
   "Aperçu",
   "Inicio"
- ],
- "PDF": [
-  "PDF",
-  "PDF",
-  "PDF"
- ],
- "Combinatorics, geometry and algorithms": [
-  "Combinatoria, geometria e algoritmi",
-  "Combinatoire, géométrie et algorithmes",
-  "Combinatoria, geometría y algoritmos"
  ],
  "The Balanced Minimum Evolution Problem": [
   "Il problema della minima evoluzione bilanciata",
@@ -110,16 +95,6 @@ window.bmeTranslations = {
   "Choisissez une feuille de départ. Suivez les flèches en partageant la probabilité en deux à chaque bifurcation. Les fractions donnent le poids de chaque paire contenant cette feuille dans la formule de longueur.",
   "Elige una hoja de partida. Sigue las flechas y divide la probabilidad por igual en cada bifurcación. Las fracciones indican el peso de cada par que incluye esa hoja en la fórmula de la longitud."
  ],
- "Contents": [
-  "Indice",
-  "Sommaire",
-  "Índice"
- ],
- "I · Foundations": [
-  "I · Fondamenti",
-  "I · Fondements",
-  "I · Fundamentos"
- ],
  "Problem statement": [
   "Enunciato del problema",
   "Énoncé du problème",
@@ -150,11 +125,6 @@ window.bmeTranslations = {
   "Maximum de vraisemblance",
   "Máxima verosimilitud"
  ],
- "II · Tree metrics": [
-  "II · Metriche arboree",
-  "II · Métriques d’arbre",
-  "II · Métricas de árbol"
- ],
  "The entropic interpretation": [
   "L’interpretazione entropica",
   "L’interprétation entropique",
@@ -164,11 +134,6 @@ window.bmeTranslations = {
   "Contrazione e varietà",
   "Contraction et variété",
   "Contracción y variedad"
- ],
- "III · Geometry": [
-  "III · Geometria",
-  "III · Géométrie",
-  "III · Geometría"
  ],
  "Polyhedral combinatorics": [
   "Combinatoria poliedrale",
@@ -185,16 +150,6 @@ window.bmeTranslations = {
   "Formulation par indicatrices",
   "Formulación con indicadores"
  ],
- "Spectral structure": [
-  "Struttura spettrale",
-  "Structure spectrale",
-  "Estructura espectral"
- ],
- "IV · Complexity": [
-  "IV · Complessità",
-  "IV · Complexité",
-  "IV · Complejidad"
- ],
  "Hardness": [
   "Difficoltà computazionale",
   "Difficulté algorithmique",
@@ -204,11 +159,6 @@ window.bmeTranslations = {
   "Approssimazione",
   "Approximation",
   "Aproximación"
- ],
- "V · Algorithms": [
-  "V · Algoritmi",
-  "V · Algorithmes",
-  "V · Algoritmos"
  ],
  "Exact algorithms": [
   "Algoritmi esatti",
@@ -230,11 +180,6 @@ window.bmeTranslations = {
   "Distances incertaines",
   "Distancias inciertas"
  ],
- "VI · Laboratory": [
-  "VI · Laboratorio",
-  "VI · Laboratoire",
-  "VI · Laboratorio"
- ],
  "Five-leaf projection": [
   "Proiezione a cinque foglie",
   "Projection à cinq feuilles",
@@ -250,20 +195,10 @@ window.bmeTranslations = {
   "Instances et code",
   "Instancias y código"
  ],
- "Open questions": [
-  "Domande aperte",
-  "Questions ouvertes",
-  "Preguntas abiertas"
- ],
  "References": [
   "Bibliografia",
   "Bibliographie",
   "Bibliografía"
- ],
- "I / Foundations": [
-  "I / Fondamenti",
-  "I / Fondements",
-  "I / Fundamentos"
  ],
  "What the problem asks": [
   "Cosa chiede il problema",
@@ -555,26 +490,6 @@ window.bmeTranslations = {
   "ont estimé des distances lexicales à partir de listes de mots et comparé les arbres de langues reconstruits aux classifications d’experts. Ils ont inclus FastME, une heuristique pour l’évolution minimale équilibrée, aux côtés de Neighbor-Joining et de FastSBiX. C’est un usage documenté du critère en dehors de la biologie moléculaire. Un mot partagé peut aussi résulter d’un emprunt, si bien que même un arbre de score très bas mérite un examen linguistique.",
   "estimaron distancias léxicas a partir de listas de palabras y compararon los árboles de lenguas reconstruidos con las clasificaciones de los expertos. Incluyeron FastME, una heurística para la evolución mínima equilibrada, junto a Neighbor-Joining y FastSBiX. Es un uso documentado del criterio fuera de la biología molecular. Una palabra compartida también puede ser un préstamo, por lo que incluso un árbol de valor muy bajo merece un examen lingüístico."
  ],
- "Portfolio construction as a research question": [
-  "La costruzione di portafogli come problema di ricerca",
-  "La construction de portefeuilles comme question de recherche",
-  "La construcción de carteras como problema de investigación"
- ],
- "Could a minimum-length tree provide the groups used in a hierarchical allocation procedure?": [
-  "Un albero di lunghezza minima potrebbe fornire i gruppi usati in una procedura di allocazione gerarchica?",
-  "Un arbre de longueur minimale pourrait-il fournir les groupes utilisés dans une procédure d’allocation hiérarchique ?",
-  "¿Podría un árbol de longitud mínima proporcionar los grupos utilizados en un procedimiento de asignación jerárquica?"
- ],
- "Hierarchical Risk Parity": [
-  "Hierarchical Risk Parity",
-  "Hierarchical Risk Parity",
-  "Hierarchical Risk Parity"
- ],
- "motivates this question. The experiment below substitutes a BME tree for the grouping step. It is a proposed variant with synthetic inputs, separate from the published HRP algorithm.": [
-  "ha ispirato la domanda. Qui usiamo un albero BME per il raggruppamento. È una variante sperimentale su dati sintetici, distinta dall’algoritmo HRP pubblicato.",
-  "inspire cette question. Ici, un arbre BME sert au regroupement. Cette variante expérimentale sur données synthétiques est distincte de l’algorithme HRP publié.",
-  "inspira esta pregunta. Aquí se usa un árbol BME para agrupar los activos. Es una variante experimental con datos sintéticos, distinta del algoritmo HRP publicado."
- ],
  "Experiment / Four assets": [
   "Esperimento / Quattro attività finanziarie",
   "Expérience / Quatre actifs financiers",
@@ -609,21 +524,6 @@ window.bmeTranslations = {
   "La matrice di correlazione è definita positiva su tutto l’intervallo del cursore. I due contrasti interni alle coppie hanno autovalori 0.18 e 0.32. Sul sottospazio rimanente gli elementi diagonali sono 1.82 e 1.68 e quello fuori diagonale è 2r, quindi il determinante resta positivo anche per r = 0.85.",
   "La matrice de corrélation est définie positive sur toute la plage du curseur. Les deux contrastes internes aux paires ont pour valeurs propres 0.18 et 0.32. Sur le sous-espace restant, les coefficients diagonaux sont 1.82 et 1.68 et le coefficient hors diagonale est 2r, si bien que le déterminant reste positif même pour r = 0.85.",
   "La matriz de correlación es definida positiva en todo el rango del control deslizante. Los dos contrastes internos de los pares tienen autovalores 0.18 y 0.32. En el subespacio restante, las entradas diagonales son 1.82 y 1.68 y la entrada fuera de la diagonal es 2r, por lo que el determinante sigue siendo positivo incluso para r = 0.85."
- ],
- "To test the idea, estimate correlations in a rolling training window, root each candidate tree by a fixed rule and hold the allocation rule constant. Compare alternative groupings on subsequent data using realized risk, turnover and stability of splits. Minimizing BME length alone provides no guarantee about any of these quantities.": [
-  "Per mettere alla prova l’idea, si stimano le correlazioni su una finestra mobile di addestramento, si radica ogni albero candidato con una regola fissa e si mantiene costante la regola di allocazione. Si confrontano poi raggruppamenti alternativi sui dati successivi, in base al rischio realizzato, alla rotazione del portafoglio e alla stabilità delle bipartizioni. Minimizzare la lunghezza BME, da solo, non garantisce nulla su queste quantità.",
-  "Pour mettre l’idée à l’épreuve, on estime les corrélations sur une fenêtre d’apprentissage glissante, on enracine chaque arbre candidat selon une règle fixe et on garde la même règle d’allocation. On compare ensuite d’autres regroupements sur les données ultérieures selon le risque réalisé, la rotation du portefeuille et la stabilité des bipartitions. Minimiser la longueur BME ne garantit, à soi seul, rien sur ces quantités.",
-  "Para poner a prueba la idea, se estiman las correlaciones en una ventana móvil de entrenamiento, se enraíza cada árbol candidato con una regla fija y se mantiene constante la regla de asignación. Después se comparan agrupaciones alternativas en los datos posteriores según el riesgo realizado, la rotación de la cartera y la estabilidad de las biparticiones. Minimizar la longitud BME, por sí solo, no garantiza nada sobre estas cantidades."
- ],
- "Grouping services in a communication network": [
-  "Raggruppare servizi in una rete di comunicazione",
-  "Regrouper des services dans un réseau de communication",
-  "Agrupar servicios en una red de comunicación"
- ],
- "As a second modeling proposal, represent each service by its normalized traffic profile and compare profiles with a dissimilarity such as total variation distance. A low-scoring tree suggests groups of services with similar traffic patterns. One could then compare the groups against a conventional clustering method on held-out traffic. Capacity, latency and the physical cost of the network would still have to enter a separate design problem.": [
-  "Come seconda proposta di modellizzazione, rappresentiamo ogni servizio con il suo profilo di traffico normalizzato e confrontiamo i profili con una dissimilarità come la distanza in variazione totale. Un albero di valore basso suggerisce gruppi di servizi con andamenti di traffico simili. Si potrebbero poi confrontare i gruppi con quelli di un metodo di clustering convenzionale su dati di traffico tenuti da parte. Capacità, latenza e costo fisico della rete andrebbero comunque trattati in un problema di progettazione distinto.",
-  "Comme seconde proposition de modélisation, représentons chaque service par son profil de trafic normalisé et comparons les profils à l’aide d’une dissimilarité telle que la distance en variation totale. Un arbre de faible score suggère des groupes de services aux profils de trafic semblables. On pourrait ensuite comparer ces groupes à ceux d’une méthode de classification classique sur des données de trafic mises de côté. La capacité, la latence et le coût physique du réseau relèveraient toujours d’un problème de conception distinct.",
-  "Como segunda propuesta de modelización, representamos cada servicio por su perfil de tráfico normalizado y comparamos los perfiles con una disimilitud como la distancia de variación total. Un árbol de valor bajo sugiere grupos de servicios con patrones de tráfico similares. Después se podrían comparar los grupos con los de un método de agrupamiento convencional sobre datos de tráfico reservados. La capacidad, la latencia y el coste físico de la red tendrían que tratarse en un problema de diseño aparte."
  ],
  "From parsimony to minimum evolution": [
   "Dalla parsimonia alla minima evoluzione",
@@ -1290,11 +1190,6 @@ window.bmeTranslations = {
   "Avec un modèle correct et identifiable et des distances estimées de façon consistante, les deux critères convergent vers le même arbre. Sur des données finies, ils peuvent diverger, et ils classent en général différemment les arbres sous-optimaux.",
   "Con un modelo correcto e identificable y distancias estimadas de forma consistente, los dos criterios convergen al mismo árbol. Con datos finitos pueden discrepar, y en general ordenan de forma distinta los árboles subóptimos."
  ],
- "II / Tree metrics": [
-  "II / Metriche arboree",
-  "II / Métriques d’arbre",
-  "II / Métricas de árbol"
- ],
  "Paths as codes": [
   "I cammini come codici",
   "Les chemins comme codes",
@@ -1679,11 +1574,6 @@ window.bmeTranslations = {
   "Dopo aver contratto (1,2) in u, le distanze da 3 e da 5 sono 3 e 4, mentre la distanza tra 3 e 5 resta 6. La disuguaglianza richiesta sarebbe 3 + 4 ≥ 6 + 2, ed è violata di uno. Un certificato diverso è il ciclo (1, 3, 4, 7, 8, 11, 12, 9, 10, 5, 6), il cui costo è 38 anziché il minimo richiesto di 40.",
   "Après contraction de (1,2) en u, les distances à 3 et à 5 sont 3 et 4, tandis que la distance entre 3 et 5 reste 6. L’inégalité requise serait 3 + 4 ≥ 6 + 2 : elle est violée de un. Un autre certificat est le cycle (1, 3, 4, 7, 8, 11, 12, 9, 10, 5, 6), dont le coût est 38 au lieu du minimum requis de 40.",
   "Tras contraer (1,2) en u, las distancias a 3 y a 5 son 3 y 4, mientras que la distancia entre 3 y 5 sigue siendo 6. La desigualdad exigida sería 3 + 4 ≥ 6 + 2, y se incumple por uno. Otro certificado es el ciclo (1, 3, 4, 7, 8, 11, 12, 9, 10, 5, 6), cuyo coste es 38 en lugar del mínimo exigido de 40."
- ],
- "III / Geometry": [
-  "III / Geometria",
-  "III / Géométrie",
-  "III / Geometría"
  ],
  "Which matrices describe a tree?": [
   "Quali matrici descrivono un albero?",
@@ -2180,56 +2070,6 @@ window.bmeTranslations = {
   ", qui diffère en général de la valeur de cette fonction en la longueur moyenne. Pour n ≤ 11, cette contrainte peut, avec les trois autres familles, remplacer les exclusions de quartets. Pour n = 12, il faut aussi inclure toutes les inégalités de cycle sur onze feuilles. Pour des ordres plus grands, on conserve le modèle général avec quartets.",
   ", que en general difiere del valor de esa función en la longitud media. Para n ≤ 11, esta restricción puede sustituir, junto con las otras tres familias, a las exclusiones de cuartetos. Para n = 12 hay que incluir también todas las desigualdades de ciclo sobre once hojas. Para órdenes mayores se mantiene el modelo general con cuartetos."
  ],
- "Let W have zero diagonal and W": [
-  "Sia W la matrice con diagonale nulla e W",
-  "Soit W la matrice à diagonale nulle et W",
-  "Sea W la matriz con diagonal nula y W"
- ],
- "elsewhere. The matrix of transition probabilities in the opening experiment is 2W. Its normalization matters when comparing eigenvalues.": [
-  "altrove. La matrice delle probabilità di transizione nell’esperimento iniziale è 2W. La normalizzazione conta quando si confrontano gli autovalori.",
-  "ailleurs. La matrice des probabilités de transition de l’expérience d’ouverture est 2W. La normalisation compte lorsqu’on compare les valeurs propres.",
-  "en el resto. La matriz de probabilidades de transición del experimento inicial es 2W. La normalización importa al comparar autovalores."
- ],
- "4 · Cherries and the least eigenvalue": [
-  "4 · Le ciliegie e l’autovalore minimo",
-  "4 · Les cerises et la plus petite valeur propre",
-  "4 · Las cerezas y el autovalor mínimo"
- ],
- "Catanzaro, Pesenti & Ronco · preprint": [
-  "Catanzaro, Pesenti & Ronco · preprint",
-  "Catanzaro, Pesenti & Ronco · preprint",
-  "Catanzaro, Pesenti & Ronco · preprint"
- ],
- "For n ≥ 4 the smallest eigenvalue of W is −¼ and its multiplicity is the number of cherries. For n = 3 the three cherry contrasts span a space of dimension two.": [
-  "Per n ≥ 4 il minimo autovalore di W è −¼ e la sua molteplicità è il numero di ciliegie. Per n = 3 i tre contrasti generano uno spazio di dimensione due.",
-  "Pour n ≥ 4 la plus petite valeur propre de W est −¼ et sa multiplicité est le nombre de cerises. Pour n = 3 les trois contrastes engendrent un espace de dimension deux.",
-  "Para n ≥ 4 el menor autovalor de W es −¼ y su multiplicidad es el número de cerezas. Para n = 3 los tres contrastes generan un espacio de dimensión dos."
- ],
- "Construct an eigenvector for each cherry": [
-  "Costruire un autovettore per ogni ciliegia",
-  "Construire un vecteur propre pour chaque cerise",
-  "Construir un autovector para cada cereza"
- ],
- "The columns for twins i and j agree outside their own two positions. Hence W(e": [
-  "Le colonne delle gemelle i e j coincidono al di fuori delle loro due posizioni. Quindi W(e",
-  "Les colonnes des jumelles i et j coïncident en dehors de leurs deux positions. Donc W(e",
-  "Las columnas de las gemelas i y j coinciden fuera de sus dos posiciones. Por tanto, W(e"
- ],
- "). Disjoint cherries yield orthogonal contrasts. This proves a lower bound on multiplicity. Excluding further eigenvectors at or below −¼ requires the spectral theorem in the linked paper.": [
-  "). Ciliegie disgiunte danno contrasti ortogonali. Questo dimostra un limite inferiore sulla molteplicità. Per escludere altri autovettori con autovalore minore o uguale a −¼ serve il teorema spettrale dell’articolo collegato.",
-  "). Des cerises disjointes donnent des contrastes orthogonaux. Cela prouve une borne inférieure sur la multiplicité. Pour exclure d’autres vecteurs propres de valeur propre inférieure ou égale à −¼, il faut le théorème spectral de l’article cité en lien.",
-  "). Las cerezas disjuntas dan contrastes ortogonales. Esto demuestra una cota inferior de la multiplicidad. Para excluir otros autovectores con autovalor menor o igual que −¼ se necesita el teorema espectral del artículo enlazado."
- ],
- "Since W + I/4 is positive semidefinite and W is linear in z, any fixed vector v gives a valid linear inequality vᵀWv ≥ −‖v‖²/4. At a fractional solution a negative eigenvalue of W + I/4 supplies a separating vector. Passing this test is necessary for membership in the hull, with no claim of sufficiency.": [
-  "Poiché W + I/4 è semidefinita positiva e W è lineare in z, ogni vettore v dà la disuguaglianza valida vᵀWv ≥ −‖v‖²/4. In una soluzione frazionaria, un autovalore negativo di W + I/4 fornisce un autovettore separatore. La condizione è necessaria per appartenere all’inviluppo convesso. La sufficienza non è affermata.",
-  "Comme W + I/4 est semi-définie positive et W linéaire en z, tout vecteur v donne l’inégalité valide vᵀWv ≥ −‖v‖²/4. En une solution fractionnaire, une valeur propre négative de W + I/4 fournit un vecteur propre séparateur. Cette condition est nécessaire pour appartenir à l’enveloppe convexe. Sa suffisance n’est pas affirmée.",
-  "Como W + I/4 es semidefinida positiva y W es lineal en z, cada vector v da la desigualdad válida vᵀWv ≥ −‖v‖²/4. En una solución fraccionaria, un autovalor negativo de W + I/4 proporciona un autovector separador. La condición es necesaria para pertenecer a la envolvente convexa. No se afirma que sea suficiente."
- ],
- "IV / Complexity": [
-  "IV / Complessità",
-  "IV / Complexité",
-  "IV / Complejidad"
- ],
  "Computational complexity": [
   "Complessità computazionale",
   "Complexité algorithmique",
@@ -2395,11 +2235,6 @@ window.bmeTranslations = {
   "fois la longueur optimale. Le raffinement suivant utilise toute la matrice des distances",
   "veces la óptima. El refinamiento siguiente utiliza toda la matriz de distancias"
  ],
- "5 · A data-dependent ratio": [
-  "5 · Un rapporto che dipende dai dati",
-  "5 · Un rapport qui dépend des données",
-  "5 · Una razón que depende de los datos"
- ],
  "Propositions 8–9": [
   "Proposizioni 8 e 9",
   "Propositions 8 et 9",
@@ -2469,11 +2304,6 @@ window.bmeTranslations = {
   "della violazione, o con zero se non ce n’è nessuna. Per dati metrici si ritrova subito il fattore due. Nessuno dei due calcoli dà una garanzia di qualità per Neighbor-Joining stesso.",
   "de la violation, ou avec zéro s’il n’y en a pas. Pour des données métriques, on retrouve aussitôt le facteur deux. Aucun des deux calculs ne donne de garantie de performance pour Neighbor-Joining lui-même.",
   "de la violación, o con cero si no hay ninguna. Para datos métricos se recupera de inmediato el factor dos. Ninguno de los dos cálculos da una garantía de calidad para el propio Neighbor-Joining."
- ],
- "V / Algorithms": [
-  "V / Algoritmi",
-  "V / Algorithmes",
-  "V / Algoritmos"
  ],
  "Year": [
   "Anno",
@@ -2554,21 +2384,6 @@ window.bmeTranslations = {
   "I limiti riportati nei diversi articoli non sono direttamente confrontabili, perché le macchine sono diverse. In un confronto sulla stessa macchina, con un limite di un’ora, gli algoritmi del 2009 e del 2011 hanno risolto sistematicamente le istanze di riferimento fino a 15 taxa, quello del 2012 fino a 17 e quello del 2023 fino a 22. Il branch and cut ha risolto istanze fino a 30 taxa, anche se non tutte",
   "Les limites annoncées dans les différents articles ne sont pas directement comparables, car les machines diffèrent. Dans une comparaison sur une même machine, avec une limite d’une heure, les algorithmes de 2009 et de 2011 ont systématiquement résolu les instances de référence jusqu’à 15 taxons, celui de 2012 jusqu’à 17 et celui de 2023 jusqu’à 22. Le branch and cut a résolu des instances allant jusqu’à 30 taxons, mais pas toutes",
   "Los límites publicados en los distintos artículos no son directamente comparables, porque las máquinas difieren. En una comparación en la misma máquina, con un límite de una hora, los algoritmos de 2009 y 2011 resolvieron de forma sistemática las instancias de referencia de hasta 15 taxones, el de 2012 las de hasta 17 y el de 2023 las de hasta 22. El branch and cut resolvió instancias de hasta 30 taxones, aunque no todas"
- ],
- "Two preprints from 2026, not yet peer reviewed at the time of writing, propose more compact formulations. One encodes rooted trees with fewer variables and finds feasible solutions with 40 and 45 taxa, without certifying optimality": [
-  "Due preprint del 2026, non ancora sottoposti a revisione paritaria al momento della scrittura, propongono formulazioni più compatte. Uno codifica alberi radicati con meno variabili e trova soluzioni ammissibili con 40 e 45 taxa, senza certificarne l’ottimalità",
-  "Deux prépublications de 2026, pas encore évaluées par les pairs au moment de la rédaction, proposent des formulations plus compactes. L’une code des arbres enracinés avec moins de variables et trouve des solutions réalisables à 40 et 45 taxons, sans en certifier l’optimalité",
-  "Dos preprints de 2026, aún sin revisión por pares en el momento de escribir este texto, proponen formulaciones más compactas. Uno codifica árboles enraizados con menos variables y encuentra soluciones factibles con 40 y 45 taxones, sin certificar su optimalidad"
- ],
- ". The other works directly with the weights": [
-  ". L’altro lavora direttamente con i pesi",
-  ". L’autre travaille directement avec les poids",
-  ". El otro trabaja directamente con los pesos"
- ],
- "and certifies optimality on instances with up to 20 taxa": [
-  "e certifica l’ottimalità su istanze fino a 20 taxa",
-  "et certifie l’optimalité sur des instances allant jusqu’à 20 taxons",
-  "y certifica la optimalidad en instancias de hasta 20 taxones"
  ],
  "Agglomeration.": [
   "Agglomerazione.",
@@ -2905,11 +2720,6 @@ window.bmeTranslations = {
   "Remplaçons la différence par un maximum sur les arbres concurrents S. Pour T et S fixés, le coefficient de chaque distance est le double de la différence entre leurs poids dyadiques. On choisit l’extrémité supérieure si le coefficient est positif, l’extrémité inférieure s’il est négatif, l’une ou l’autre s’il est nul. Maximiser sur S reste un problème combinatoire. Avec des ensembles d’incertitude couplés, ces choix indépendants ne sont pas forcément permis.",
   "Sustituyamos la diferencia por un máximo sobre los árboles competidores S. Para T y S fijos, el coeficiente de cada distancia es el doble de la diferencia entre sus pesos diádicos. Se elige el extremo superior si el coeficiente es positivo, el inferior si es negativo y cualquiera de los dos si es nulo. Maximizar sobre S sigue siendo un problema combinatorio. Con conjuntos de incertidumbre acoplados, estas elecciones independientes pueden no estar permitidas."
  ],
- "VI / Laboratory": [
-  "VI / Laboratorio",
-  "VI / Laboratoire",
-  "VI / Laboratorio"
- ],
  "Each entry below is computed from the edges of the tree. The opening figure follows your selection. Switch shape or change the source leaf. Select any leaf to highlight its row. In the walk view this row gives a probability distribution. In an indicator view it identifies leaves at the chosen distance.": [
   "Ogni valore qui sotto è calcolato a partire dagli archi dell’albero. La figura iniziale segue la tua selezione. Cambia la forma o la foglia di partenza. Seleziona una foglia per evidenziarne la riga. Nella vista della passeggiata questa riga dà una distribuzione di probabilità. In una vista con indicatore individua le foglie alla distanza scelta.",
   "Chaque valeur ci-dessous est calculée à partir des arêtes de l’arbre. La figure d’ouverture suit votre sélection. Changez la forme ou la feuille de départ. Sélectionnez une feuille pour mettre sa ligne en évidence. Dans l’affichage de la marche, cette ligne donne une distribution de probabilité. Dans un affichage par indicatrice, elle désigne les feuilles à la distance choisie.",
@@ -2979,16 +2789,6 @@ window.bmeTranslations = {
   "Indicatore τ = 7",
   "Indicatrice τ = 7",
   "Indicador τ = 7"
- ],
- "Eigenvalues of W": [
-  "Autovalori di W",
-  "Valeurs propres de W",
-  "Autovalores de W"
- ],
- "Symmetric Jacobi rotations, rounded to six decimals. Repeated eigenvalues are grouped. Values shown are numerical checks.": [
-  "Rotazioni di Jacobi simmetriche, arrotondate a sei decimali. Gli autovalori ripetuti sono raggruppati. I valori mostrati sono verifiche numeriche.",
-  "Rotations de Jacobi symétriques, arrondies à six décimales. Les valeurs propres répétées sont regroupées. Les valeurs affichées sont des vérifications numériques.",
-  "Rotaciones de Jacobi simétricas, redondeadas a seis decimales. Los autovalores repetidos se agrupan. Los valores mostrados son comprobaciones numéricas."
  ],
  "Return to the opening figure ↑": [
   "Torna alla figura iniziale ↑",
@@ -3295,56 +3095,6 @@ window.bmeTranslations = {
   ", les heuristiques guidées par la relaxation",
   ", las heurísticas guiadas por la relajación"
  ],
- "The first three questions come from the cited works. The remaining questions concern possible extensions.": [
-  "Le prime tre domande vengono dai lavori citati. Le altre riguardano possibili estensioni.",
-  "Les trois premières questions viennent des travaux cités. Les autres portent sur des extensions possibles.",
-  "Las tres primeras preguntas proceden de los trabajos citados. Las demás se refieren a posibles extensiones."
- ],
- "Can an algorithm based on minimum spanning trees beat the factor two on metric instances?": [
-  "Un algoritmo basato sugli alberi di copertura minimi può fare meglio del fattore due sulle istanze metriche?",
-  "Un algorithme fondé sur les arbres couvrants minimaux peut-il faire mieux que le facteur deux sur les instances métriques ?",
-  "¿Puede un algoritmo basado en árboles de expansión mínima mejorar el factor dos en instancias métricas?"
- ],
- "Are there general techniques for proving that an inequality defines a facet of the BME polytope?": [
-  "Esistono tecniche generali per dimostrare che una disuguaglianza definisce una faccetta del politopo BME?",
-  "Existe-t-il des techniques générales pour prouver qu’une inégalité définit une facette du polytope BME ?",
-  "¿Existen técnicas generales para demostrar que una desigualdad define una faceta del politopo BME?"
- ],
- "Can path-length matrices be characterized by a smaller, possibly linear, set of conditions?": [
-  "Le matrici delle lunghezze dei cammini si possono caratterizzare con un insieme di condizioni più piccolo, magari lineari?",
-  "Peut-on caractériser les matrices des longueurs de chemins par un ensemble de conditions plus petit, éventuellement linéaires ?",
-  "¿Pueden caracterizarse las matrices de longitudes de caminos con un conjunto menor de condiciones, quizá lineales?"
- ],
- "For arbitrary n, do Kraft, strong triangles, the manifold and all tours on n−1 leaves characterize Θ": [
-  "Per ogni n, Kraft, le disuguaglianze triangolari forti, la varietà e tutti i cicli su n−1 foglie caratterizzano Θ",
-  "Pour tout n, Kraft, les inégalités triangulaires fortes, la variété et tous les cycles sur n−1 feuilles caractérisent-ils Θ",
-  "Para cualquier n, ¿caracterizan Kraft, las desigualdades triangulares fuertes, la variedad y todos los ciclos sobre n−1 hojas al conjunto Θ"
- ],
- "under the integer domain assumptions? The twelve-leaf result alone does not give an induction.": [
-  "sotto le ipotesi di interezza del dominio? Il risultato per dodici foglie, da solo, non fornisce un’induzione.",
-  "sous les hypothèses d’intégrité du domaine ? Le résultat à douze feuilles ne fournit pas à lui seul une récurrence.",
-  "bajo las hipótesis de dominio entero? El resultado para doce hojas no proporciona por sí solo una inducción."
- ],
- "Can statistics of D predict when tour separation will close more of the root gap than additional branching? The contrasting 23-leaf cases give a starting point for an experiment.": [
-  "Alcune statistiche di D possono prevedere quando la separazione dei cicli riduce il gap alla radice più di ulteriori ramificazioni? I casi opposti a 23 foglie sono un punto di partenza per un esperimento.",
-  "Des statistiques de D peuvent-elles prédire quand la séparation de cycles réduira davantage l’écart à la racine qu’un branchement supplémentaire ? Les cas opposés à 23 feuilles donnent un point de départ pour une expérience.",
-  "¿Pueden ciertas estadísticas de D predecir cuándo la separación de ciclos reducirá la brecha en la raíz más que una ramificación adicional? Los casos opuestos de 23 hojas ofrecen un punto de partida para un experimento."
- ],
- "How can the gap be closed between the few dozen taxa solvable to optimality and the thousands that occur in applications?": [
-  "Come si può colmare il divario tra le poche decine di taxa risolvibili all’ottimo e le migliaia che si incontrano nelle applicazioni?",
-  "Comment combler l’écart entre les quelques dizaines de taxons que l’on sait résoudre à l’optimum et les milliers que l’on rencontre dans les applications ?",
-  "¿Cómo salvar la distancia entre las pocas decenas de taxones que se resuelven hasta el óptimo y los miles que aparecen en las aplicaciones?"
- ],
- "How many sites does an optimal BME tree need to recover the true tree as": [
-  "Quanti siti servono a un albero BME ottimo per ricostruire l’albero vero quando",
-  "Combien de sites faut-il à un arbre BME optimal pour retrouver le vrai arbre quand",
-  "¿Cuántos sitios necesita un árbol BME óptimo para recuperar el árbol verdadero cuando"
- ],
- "grows, compared with maximum likelihood?": [
-  "cresce, rispetto alla massima verosimiglianza?",
-  "augmente, par rapport au maximum de vraisemblance ?",
-  "crece, en comparación con la máxima verosimilitud?"
- ],
  "The author of this page is a coauthor of several of the works cited here, including the articles on the entropic interpretation, on path-length matrices and on most of the exact algorithms.": [
   "L’autore di questa pagina è coautore di diversi dei lavori citati, compresi gli articoli sull’interpretazione entropica, sulle matrici delle lunghezze dei cammini e sulla maggior parte degli algoritmi esatti.",
   "L’auteur de cette page est coauteur de plusieurs des travaux cités ici, dont les articles sur l’interprétation entropique, sur les matrices des longueurs de chemins et sur la plupart des algorithmes exacts.",
@@ -3379,11 +3129,6 @@ window.bmeTranslations = {
   "Laboratorio",
   "Laboratoire",
   "Laboratorio"
- ],
- "Print or save PDF": [
-  "Stampa o salva PDF",
-  "Imprimer ou enregistrer en PDF",
-  "Imprimir o guardar PDF"
  ],
  "Switch color theme": [
   "Cambia tema",
@@ -3454,5 +3199,640 @@ window.bmeTranslations = {
   "Impossibile caricare la tabella. Usa il CSV qui sotto.",
   "Le tableau n’a pas pu être chargé. Utilisez le CSV ci-dessous.",
   "No se pudo cargar la tabla. Usa el CSV de abajo."
+ ],
+ "4 · A data-dependent ratio": [
+  "4 · Un rapporto che dipende dai dati",
+  "4 · Un rapport qui dépend des données",
+  "4 · Una razón que depende de los datos"
+ ],
+ "Chapter menu": [
+  "Menu dei capitoli",
+  "Menu des chapitres",
+  "Menú de capítulos"
+ ],
+ "Mathematical foundations, combinatorics and algorithms": [
+  "Fondamenti matematici, combinatoria e algoritmi",
+  "Fondements mathématiques, combinatoire et algorithmes",
+  "Fundamentos matemáticos, combinatoria y algoritmos"
+ ],
+ "Origins": [
+  "Origini",
+  "Origines",
+  "Orígenes"
+ ],
+ "Trees": [
+  "Alberi",
+  "Arbres",
+  "Árboles"
+ ],
+ "Criteria": [
+  "Criteri",
+  "Critères",
+  "Criterios"
+ ],
+ "Realization": [
+  "Realizzabilità",
+  "Réalisation",
+  "Realización"
+ ],
+ "Evidence": [
+  "Risultati",
+  "Résultats",
+  "Resultados"
+ ],
+ "Tree explorer": [
+  "Esplora gli alberi",
+  "Explorer les arbres",
+  "Explorar árboles"
+ ],
+ "Exact search": [
+  "Ricerca esatta",
+  "Recherche exacte",
+  "Búsqueda exacta"
+ ],
+ "Counting trees": [
+  "Contare gli alberi",
+  "Dénombrer les arbres",
+  "Contar árboles"
+ ],
+ "Splits and quartets": [
+  "Bipartizioni e quartetti",
+  "Bipartitions et quartets",
+  "Biparticiones y cuartetos"
+ ],
+ "Recognizing a tree": [
+  "Riconoscere un albero",
+  "Reconnaître un arbre",
+  "Reconocer un árbol"
+ ],
+ "A certificate in 105 trees": [
+  "Un certificato su 105 alberi",
+  "Un certificat sur 105 arbres",
+  "Un certificado sobre 105 árboles"
+ ],
+ "Paired benchmarks": [
+  "Confronto a parità di istanza",
+  "Comparaisons par instance",
+  "Comparaciones por instancia"
+ ],
+ "Research milestones": [
+  "Tappe della ricerca",
+  "Jalons de la recherche",
+  "Hitos de la investigación"
+ ],
+ "Notation": [
+  "Notazione",
+  "Notation",
+  "Notación"
+ ],
+ "How many trees are hidden in a distance matrix?": [
+  "Quanti alberi si nascondono in una matrice di distanze?",
+  "Combien d’arbres se cachent dans une matrice de distances ?",
+  "¿Cuántos árboles esconde una matriz de distancias?"
+ ],
+ "Six species give us fifteen measurements. There are 105 ways to connect the six labels by an unrooted binary tree. Yet if we erase the labels and ignore the drawing, only two shapes remain. This distinction between shape and topology matters every time we count solutions.": [
+  "Sei specie ci danno quindici misure. Esistono 105 modi di collegare le sei etichette con un albero binario non radicato. Cancellando le etichette e ignorando il disegno restano solo due forme. Questa distinzione tra forma e topologia è essenziale per contare le soluzioni.",
+  "Six espèces donnent quinze mesures. Il existe 105 façons de relier les six étiquettes par un arbre binaire non enraciné. Si on efface les étiquettes et fait abstraction du dessin, seules deux formes subsistent. Cette distinction entre forme et topologie est essentielle au dénombrement.",
+  "Seis especies dan quince medidas. Hay 105 maneras de conectar las seis etiquetas mediante un árbol binario no enraizado. Al borrar las etiquetas y prescindir del dibujo solo quedan dos formas. Esta distinción entre forma y topología es esencial para contar soluciones."
+ ],
+ "One more leaf": [
+  "Una foglia in più",
+  "Une feuille de plus",
+  "Una hoja más"
+ ],
+ "Let m count internal vertices. Counting degrees and using the edge count of a tree gives n + 3m = 2(n + m − 1). Hence there are n − 2 internal vertices, 2n − 3 edges and n − 3 internal edges. Subdivide one edge, then attach the new leaf at the subdivision vertex.": [
+  "Sia m il numero di vertici interni. Contando i gradi e gli archi di un albero si ottiene n + 3m = 2(n + m − 1). Si hanno dunque n − 2 vertici interni, 2n − 3 archi e n − 3 archi interni. Suddividiamo un arco e colleghiamo la nuova foglia al vertice introdotto.",
+  "Soit m le nombre de sommets internes. En comptant les degrés et les arêtes on obtient n + 3m = 2(n + m − 1). Il y a donc n − 2 sommets internes, 2n − 3 arêtes et n − 3 arêtes internes. Subdivisons une arête et attachons la nouvelle feuille au sommet créé.",
+  "Sea m el número de vértices internos. Al contar grados y aristas obtenemos n + 3m = 2(n + m − 1). Hay n − 2 vértices internos, 2n − 3 aristas y n − 3 aristas internas. Subdividimos una arista y conectamos la nueva hoja al vértice creado."
+ ],
+ "Why no topology appears twice": [
+  "Perché nessuna topologia compare due volte",
+  "Pourquoi aucune topologie n’apparaît deux fois",
+  "Por qué ninguna topología se repite"
+ ],
+ "Fix the insertion order. Remove the last leaf and its incident edge. Suppress the new degree-two vertex by joining its two neighbours. The recovered edge records the last choice. Repeating gives a unique history down to the three-leaf tree. The same argument proves that the branches of an exact search partition the feasible set.": [
+  "Fissiamo l’ordine di inserimento. Eliminiamo l’ultima foglia e l’arco incidente. Sopprimiamo il vertice di grado due collegando i due vicini. L’arco ricostruito identifica l’ultima scelta. Ripetendo si ottiene una storia unica fino all’albero con tre foglie. Lo stesso argomento prova che i rami della ricerca esatta partizionano l’insieme ammissibile.",
+  "Fixons l’ordre d’insertion. Retirons la dernière feuille et son arête. Supprimons le sommet de degré deux en reliant ses voisins. L’arête reconstituée révèle le dernier choix. En répétant, on retrouve une histoire unique jusqu’à l’arbre à trois feuilles. Le même argument établit que les branches de la recherche exacte partitionnent l’ensemble réalisable.",
+  "Fijamos el orden de inserción. Quitamos la última hoja y su arista. Suprimimos el vértice de grado dos uniendo a sus vecinos. La arista recuperada identifica la última elección. Al repetir obtenemos una historia única hasta el árbol de tres hojas. El mismo argumento prueba que las ramas de la búsqueda exacta particionan el conjunto factible."
+ ],
+ "Topology and path lengths": [
+  "Topologia e lunghezze dei cammini",
+  "Topologie et longueurs des chemins",
+  "Topología y longitudes de caminos"
+ ],
+ "Tree number": [
+  "Albero numero",
+  "Numéro de l’arbre",
+  "Número de árbol"
+ ],
+ "Two cherries": [
+  "Due ciliegie",
+  "Deux cerises",
+  "Dos cerezas"
+ ],
+ "Three cherries": [
+  "Tre ciliegie",
+  "Trois cerises",
+  "Tres cerezas"
+ ],
+ "From leaf 1 to": [
+  "Dalla foglia 1 a",
+  "De la feuille 1 à",
+  "De la hoja 1 a"
+ ],
+ "One side of each split": [
+  "Un lato di ogni bipartizione",
+  "Un côté de chaque bipartition",
+  "Un lado de cada bipartición"
+ ],
+ "Row entropies in bits": [
+  "Entropie delle righe in bit",
+  "Entropies des lignes en bits",
+  "Entropías de las filas en bits"
+ ],
+ "Follow the exact search ↓": [
+  "Segui la ricerca esatta ↓",
+  "Suivre la recherche exacte ↓",
+  "Seguir la búsqueda exacta ↓"
+ ],
+ "Why 15 and 90?": [
+  "Perché 15 e 90?",
+  "Pourquoi 15 et 90 ?",
+  "¿Por qué 15 y 90?"
+ ],
+ "The four internal vertices induce either a star or a path. In the star case, choose the partner of leaf 1 in five ways, then the partner of the smallest remaining label in three ways. The last pair is forced. The path accounts for the other 90 trees. Alternatively, order all six labels along the path and divide 6! by eight for the two end-pair swaps and reversal.": [
+  "I quattro vertici interni inducono una stella o un cammino. Nella stella ci sono cinque scelte per il compagno di 1 e tre per il compagno dell’etichetta minima rimasta. L’ultima coppia è obbligata. Restano 90 alberi a cammino. Equivalentemente, ordiniamo le sei etichette e dividiamo 6! per otto per i due scambi nelle coppie terminali e l’inversione del cammino.",
+  "Les quatre sommets internes induisent une étoile ou un chemin. Pour l’étoile, le partenaire de 1 se choisit de cinq façons et celui de la plus petite étiquette restante de trois façons. La dernière paire est imposée. Les 90 autres arbres correspondent au chemin. On peut aussi ordonner les six étiquettes et diviser 6! par huit pour les deux échanges aux extrémités et le renversement du chemin.",
+  "Los cuatro vértices internos inducen una estrella o un camino. En la estrella hay cinco opciones para la pareja de 1 y tres para la pareja de la menor etiqueta restante. El último par queda determinado. Los otros 90 árboles corresponden al camino. También podemos ordenar las seis etiquetas y dividir 6! por ocho por los intercambios en los dos pares extremos y la inversión del camino."
+ ],
+ "From trees to vertices": [
+  "Dagli alberi ai vertici",
+  "Des arbres aux sommets",
+  "De los árboles a los vértices"
+ ],
+ "What does a single internal edge tell us?": [
+  "Cosa rivela un solo arco interno?",
+  "Que révèle une seule arête interne ?",
+  "¿Qué revela una sola arista interna?"
+ ],
+ "Cut an internal edge. Its two components partition the leaves. On four leaves this split determines the entire topology. Write a, b, c and d for the pendant lengths and e for the internal length of 12|34. Sum the observed distances in the three possible pairings.": [
+  "Tagliando un arco interno, le due componenti partizionano le foglie. Su quattro foglie la bipartizione determina l’intera topologia. Siano a, b, c e d le lunghezze pendenti ed e la lunghezza interna di 12|34. Sommiamo le distanze osservate nei tre possibili accoppiamenti.",
+  "Coupons une arête interne. Les deux composantes partitionnent les feuilles. Sur quatre feuilles cette bipartition détermine toute la topologie. Notons a, b, c et d les longueurs pendantes et e la longueur interne de 12|34. Sommons les distances observées pour les trois appariements.",
+  "Al cortar una arista interna las dos componentes particionan las hojas. Con cuatro hojas la bipartición determina toda la topología. Sean a, b, c y d las longitudes colgantes y e la longitud interna de 12|34. Sumemos las distancias observadas en los tres emparejamientos."
+ ],
+ "Each sum uses every pendant edge once. Only the two cross-pairings traverse the internal edge twice. Thus the two largest sums coincide for additive data, and half the gap to the smallest recovers e. For arbitrary distances BME still ranks the three trees by their pairing sums.": [
+  "Ogni somma usa una volta ogni arco pendente. Solo gli accoppiamenti incrociati attraversano due volte l’arco interno. Per dati additivi le due somme maggiori coincidono e metà dello scarto dalla minima restituisce e. Con distanze arbitrarie BME ordina ancora i tre alberi secondo queste somme.",
+  "Chaque somme utilise une fois chaque arête pendante. Seuls les appariements croisés traversent deux fois l’arête interne. Pour des données additives les deux plus grandes sommes coïncident et la moitié de l’écart à la plus petite donne e. Avec des distances quelconques BME classe encore les arbres selon ces sommes.",
+  "Cada suma usa una vez cada arista colgante. Solo los emparejamientos cruzados atraviesan dos veces la arista interna. Con datos aditivos las dos sumas mayores coinciden y la mitad de la diferencia respecto a la menor da e. Con distancias arbitrarias BME sigue ordenando los árboles según estas sumas."
+ ],
+ "Increase one distance": [
+  "Aumenta una distanza",
+  "Augmenter une distance",
+  "Aumentar una distancia"
+ ],
+ "Δ measures the difference between the two largest sums. γ is the BME gap between first and second place. At x = 2 all three trees tie. Beyond that point two trees tie for first even though the four-point condition fails.": [
+  "Δ misura la differenza tra le due somme maggiori. γ è lo scarto BME tra il primo e il secondo posto. Per x = 2 i tre alberi sono a pari merito. Oltre quella soglia due alberi restano ottimi anche se la condizione dei quattro punti è violata.",
+  "Δ mesure la différence entre les deux plus grandes sommes. γ est l’écart BME entre les deux premiers. À x = 2 les trois arbres sont à égalité. Au-delà deux arbres restent optimaux bien que la condition des quatre points échoue.",
+  "Δ mide la diferencia entre las dos sumas mayores. γ es la diferencia BME entre el primer y el segundo puesto. En x = 2 empatan los tres árboles. Después dos árboles comparten el primer puesto aunque falla la condición de cuatro puntos."
+ ],
+ "Derive the score gap": [
+  "Derivare lo scarto",
+  "Calculer l’écart",
+  "Deducir la diferencia"
+ ],
+ "Give every distance weight ¼. The two pairs in the displayed split receive an additional ¼ each. The common term cancels in a comparison. In the additive case the advantage is therefore e/2.": [
+  "Assegniamo peso ¼ a ogni distanza. Le due coppie della bipartizione scelta ricevono ciascuna un ulteriore ¼. Il termine comune si cancella nel confronto. Nel caso additivo il vantaggio è quindi e/2.",
+  "Attribuons un poids de ¼ à chaque distance. Les deux paires de la bipartition considérée reçoivent chacune ¼ de plus. Le terme commun disparaît dans la comparaison. Dans le cas additif l’avantage vaut donc e/2.",
+  "Asignamos peso ¼ a cada distancia. Los dos pares de la bipartición elegida reciben ¼ adicional cada uno. El término común se cancela en la comparación. En el caso aditivo la ventaja es e/2."
+ ],
+ "Can these numbers come from one tree?": [
+  "Questi numeri provengono da un unico albero?",
+  "Ces nombres peuvent-ils provenir d’un même arbre ?",
+  "¿Pueden estos números proceder de un mismo árbol?"
+ ],
+ "The input D records estimates. The decision matrix τ counts edges. Confusing the two makes the realization problem disappear. An additive distance matrix may have arbitrary positive edge lengths. In τ every edge has length one and no internal vertex has degree two or four.": [
+  "D contiene stime, mentre la matrice decisionale τ conta archi. Confonderle fa sparire il problema della realizzabilità. Una matrice additiva può avere lunghezze positive arbitrarie. In τ ogni arco ha lunghezza uno e nessun vertice interno ha grado due o quattro.",
+  "D contient des estimations et la matrice de décision τ compte les arêtes. Les confondre fait disparaître le problème de réalisation. Une matrice additive peut admettre des longueurs positives quelconques. Dans τ chaque arête a longueur un et aucun sommet interne n’a degré deux ou quatre.",
+  "D contiene estimaciones y la matriz de decisión τ cuenta aristas. Confundirlas oculta el problema de realización. Una matriz aditiva admite longitudes positivas arbitrarias. En τ cada arista mide uno y ningún vértice interno tiene grado dos o cuatro."
+ ],
+ "Three tests on three different scales": [
+  "Tre verifiche su tre scale diverse",
+  "Trois tests à trois échelles",
+  "Tres pruebas a tres escalas"
+ ],
+ "Three leaves meet at a unique median vertex. The excess in the triangle inequality is twice the length of the arm from the middle label j to that median. A leaf has at least one edge on this arm.": [
+  "Tre foglie hanno un unico vertice mediano. Lo scarto nella disuguaglianza triangolare è il doppio della lunghezza del cammino dalla foglia j al mediano. Questo cammino contiene almeno un arco.",
+  "Trois feuilles ont un unique sommet médian. L’excès dans l’inégalité triangulaire est le double de la longueur du chemin de la feuille j au médian. Ce chemin contient au moins une arête.",
+  "Tres hojas tienen un único vértice mediano. El exceso en la desigualdad triangular es el doble de la longitud del camino de la hoja j al mediano. Dicho camino contiene al menos una arista."
+ ],
+ "Four distinct leaves span a subtree with two branching vertices. After suppressing degree-two vertices, each remaining edge represents a nonempty path. The two large quartet sums exceed the small sum by at least two. Which sum is small depends on the topology. This choice introduces a disjunction.": [
+  "Quattro foglie distinte generano un sottoalbero con due vertici di ramificazione. Sopprimendo i vertici di grado due, ogni arco residuo rappresenta un cammino non vuoto. Le due somme maggiori superano la minore di almeno due. La scelta della somma minima dipende dalla topologia e introduce una disgiunzione.",
+  "Quatre feuilles distinctes engendrent un sous-arbre avec deux sommets de branchement. Après suppression des sommets de degré deux, chaque arête représente un chemin non vide. Les deux grandes sommes dépassent la petite d’au moins deux. Le choix de la plus petite dépend de la topologie et introduit une disjonction.",
+  "Cuatro hojas distintas generan un subárbol con dos vértices de ramificación. Al suprimir los vértices de grado dos, cada arista representa un camino no vacío. Las dos sumas mayores superan a la pequeña en al menos dos. La elección de la menor depende de la topología e introduce una disyunción."
+ ],
+ "A full row tests how an entire tree looks from one leaf. To see the limitation of a row test, put 3 in every off-diagonal entry of a matrix of order five. Every row passes Kraft and every strong triangle holds. Yet every quartet has three equal sums. A binary tree with unit edges cannot realize this matrix.": [
+  "Una riga intera descrive l’albero visto da una foglia. Per capire il limite di questa verifica, mettiamo 3 fuori diagonale in una matrice di ordine cinque. Ogni riga soddisfa Kraft e ogni triangolare forte è valida. Eppure ogni quartetto ha tre somme uguali. Nessun albero binario con archi unitari realizza la matrice.",
+  "Une ligne décrit tout l’arbre vu depuis une feuille. Plaçons 3 hors diagonale dans une matrice d’ordre cinq. Chaque ligne vérifie Kraft et toutes les inégalités triangulaires fortes sont satisfaites. Pourtant chaque quartet présente trois sommes égales. Aucun arbre binaire à arêtes unitaires ne réalise cette matrice.",
+  "Una fila describe el árbol visto desde una hoja. Pongamos 3 fuera de la diagonal en una matriz de orden cinco. Cada fila cumple Kraft y se cumplen las desigualdades triangulares fuertes. Sin embargo cada cuarteto tiene tres sumas iguales. Ningún árbol binario con aristas unitarias realiza la matriz."
+ ],
+ "Check the arithmetic": [
+  "Verifica i calcoli",
+  "Vérifier les calculs",
+  "Comprobar los cálculos"
+ ],
+ "The global identity also rejects this matrix. The next example explains why one must still examine the range of a characterization.": [
+  "Anche l’identità globale esclude questa matrice. L’esempio successivo chiarisce perché occorre precisare il dominio di validità di una caratterizzazione.",
+  "L’identité globale exclut aussi cette matrice. L’exemple suivant explique pourquoi il faut préciser le domaine de validité d’une caractérisation.",
+  "La identidad global también excluye esta matriz. El siguiente ejemplo muestra por qué hay que precisar el dominio de validez de una caracterización."
+ ],
+ "Where did the entropy go?": [
+  "Dove è finita l’entropia?",
+  "Où est passée l’entropie ?",
+  "¿Adónde fue la entropía?"
+ ],
+ "On six leaves, a tree with three cherries gives the same sorted probabilities at every leaf. Each row contributes two bits. Break one cherry and the four end leaves contribute less. The two central leaves absorb exactly the difference.": [
+  "Con sei foglie, un albero con tre ciliegie dà le stesse probabilità ordinate per ogni foglia. Ogni riga contribuisce con due bit. Spezzando una ciliegia, le quattro foglie estreme contribuiscono meno. Le due foglie centrali assorbono esattamente la differenza.",
+  "Sur six feuilles, un arbre à trois cerises donne les mêmes probabilités triées à chaque feuille. Chaque ligne apporte deux bits. Si on défait une cerise, les quatre feuilles extrêmes contribuent moins. Les deux feuilles centrales absorbent exactement la différence.",
+  "Con seis hojas, un árbol con tres cerezas da las mismas probabilidades ordenadas en cada hoja. Cada fila aporta dos bits. Al deshacer una cereza las cuatro hojas extremas aportan menos. Las dos hojas centrales absorben exactamente la diferencia."
+ ],
+ "Check both shapes leaf by leaf ↑": [
+  "Verifica le due forme foglia per foglia ↑",
+  "Vérifier les deux formes feuille par feuille ↑",
+  "Comprobar ambas formas hoja por hoja ↑"
+ ],
+ "A change of coordinates can hide a distinction": [
+  "Quando un cambio di coordinate nasconde una differenza",
+  "Ce que peut masquer un changement de coordonnées",
+  "Lo que oculta un cambio de coordenadas"
+ ],
+ "Fix a pair on five leaves. Mix equally two trees in which its path has respectively two and four edges. Compare with a third tree in which it has three. The two descriptions have the same mean length for this pair.": [
+  "Fissiamo una coppia su cinque foglie. Mescoliamo in parti uguali due alberi in cui il cammino ha rispettivamente due e quattro archi. Confrontiamo con un terzo albero in cui ne ha tre. La lunghezza media per questa coppia coincide.",
+  "Fixons une paire sur cinq feuilles. Mélangeons à parts égales deux arbres où son chemin a deux et quatre arêtes. Comparons à un troisième arbre où il en a trois. La longueur moyenne de cette paire est identique.",
+  "Fijemos un par entre cinco hojas. Mezclemos a partes iguales dos árboles en los que su camino tiene dos y cuatro aristas. Comparemos con un tercer árbol donde tiene tres. La longitud media para ese par coincide."
+ ],
+ "An indicator vector records how the mean was formed. A single mean cannot recover the expected weight. This explains why one must specify the coordinates of a relaxation when comparing lower bounds. The calculation concerns one coordinate only.": [
+  "Un vettore di indicatori registra come si è formata la media. Dalla sola media non si ricava il peso atteso. Ecco perché occorre specificare le coordinate del rilassamento nel confrontare limiti inferiori. Il calcolo riguarda una sola coordinata.",
+  "Un vecteur d’indicatrices garde la composition de la moyenne. Celle-ci ne suffit pas pour retrouver le poids espéré. Il faut donc préciser les coordonnées de la relaxation pour comparer les bornes inférieures. Ce calcul concerne une seule coordonnée.",
+  "Un vector de indicadores registra cómo se formó la media. La media por sí sola no determina el peso esperado. Por ello hay que precisar las coordenadas de la relajación al comparar cotas inferiores. El cálculo concierne a una sola coordenada."
+ ],
+ "What survives a change of origin?": [
+  "Cosa resta cambiando l’origine?",
+  "Que préserve une translation ?",
+  "¿Qué conserva una traslación?"
+ ],
+ "Add a constant c to every off-diagonal entry. Each row of walk probabilities sums to one and unordered pairs divide the total by two. Every feasible score therefore increases by nc/2. All absolute gaps survive. Relative errors can shrink arbitrarily as c grows.": [
+  "Aggiungiamo una costante c fuori diagonale. Le probabilità di ogni riga sommano a uno e le coppie non ordinate dimezzano il totale. Ogni valore ammissibile aumenta di nc/2. Gli scarti assoluti restano invariati. Gli errori relativi possono diventare arbitrariamente piccoli al crescere di c.",
+  "Ajoutons une constante c hors diagonale. Chaque ligne de probabilités a somme un et les paires non ordonnées divisent le total par deux. Chaque valeur augmente donc de nc/2. Les écarts absolus sont conservés. Les erreurs relatives peuvent devenir arbitrairement petites lorsque c augmente.",
+  "Sumemos una constante c fuera de la diagonal. Cada fila de probabilidades suma uno y los pares no ordenados dividen el total por dos. Cada valor aumenta en nc/2. Se conservan las diferencias absolutas. Los errores relativos pueden hacerse arbitrariamente pequeños al crecer c."
+ ],
+ "This is why a transformation preserving the exact minimizers needs a separate analysis before it can transfer an approximation guarantee.": [
+  "Perciò una trasformazione che preserva gli ottimi esatti richiede un’analisi distinta per trasferire una garanzia di approssimazione.",
+  "Ainsi, une transformation qui conserve les optima exacts exige une analyse distincte pour transférer une garantie d’approximation.",
+  "Así, una transformación que preserva los óptimos exactos requiere un análisis aparte para transferir una garantía de aproximación."
+ ],
+ "How to rule out 104 alternatives": [
+  "Come escludere 104 alternative",
+  "Comment écarter 104 alternatives",
+  "Cómo descartar 104 alternativas"
+ ],
+ "A good tree supplies a number to beat. To certify it we need a second number for every unexplored branch. The following teaching example uses exactly the first six rows and columns of Primates12. It uses a simple relaxation so every pruning decision can be checked by hand.": [
+  "Un buon albero dà un valore da battere. Per certificarlo serve un secondo valore per ogni ramo inesplorato. L’esempio didattico usa le prime sei righe e colonne di Primates12. Un rilassamento semplice permette di verificare a mano ogni potatura.",
+  "Un bon arbre donne une valeur à battre. Pour le certifier il faut une seconde valeur pour chaque branche inexplorée. Cet exemple pédagogique utilise les six premières lignes et colonnes de Primates12. Une relaxation simple permet de vérifier chaque élagage à la main.",
+  "Un buen árbol da un valor que mejorar. Para certificarlo necesitamos un segundo valor para cada rama inexplorada. Este ejemplo didáctico usa las seis primeras filas y columnas de Primates12. Una relajación sencilla permite comprobar a mano cada poda."
+ ],
+ "A bound that fits on one row": [
+  "Un limite calcolato riga per riga",
+  "Une borne ligne par ligne",
+  "Una cota fila por fila"
+ ],
+ "In a six-leaf tree a path has two to five edges. In units of 1/16 each row of walk probabilities distributes 16 units among five destinations, at least one and at most eight each. Inserting a leaf never shortens an existing path. Its current probability therefore caps its final probability.": [
+  "In un albero a sei foglie un cammino ha da due a cinque archi. In unità di 1/16 ogni riga distribuisce 16 unità fra cinque destinazioni, da una a otto ciascuna. Inserire una foglia non accorcia i cammini esistenti. La probabilità attuale è quindi un limite superiore per quella finale.",
+  "Dans un arbre à six feuilles un chemin a de deux à cinq arêtes. En unités de 1/16 chaque ligne répartit 16 unités entre cinq destinations, une à huit par destination. Insérer une feuille ne raccourcit aucun chemin existant. Sa probabilité actuelle borne donc sa probabilité finale par le haut.",
+  "En un árbol de seis hojas un camino tiene de dos a cinco aristas. En unidades de 1/16 cada fila reparte 16 unidades entre cinco destinos, de una a ocho por destino. Insertar una hoja nunca acorta un camino existente. Su probabilidad actual acota por arriba la final."
+ ],
+ "Use cap eight for a pair that has yet to appear. Give every destination one unit. Allocate the remaining eleven in order of increasing distance, filling each capacity before moving on. Sum the six row minima and divide by 32 to obtain the node bound.": [
+  "Usa limite otto per le coppie non ancora presenti. Assegna un’unità a ogni destinazione. Distribuisci le undici rimanenti per distanza crescente, saturando ogni capacità prima di passare alla successiva. Somma i sei minimi e dividi per 32 per ottenere il limite del nodo.",
+  "Prenez huit comme plafond pour toute paire encore absente. Donnez une unité à chaque destination. Distribuez les onze restantes par distance croissante en saturant chaque capacité. Additionnez les six minima et divisez par 32 pour obtenir la borne du nœud.",
+  "Usa ocho como cota para pares aún ausentes. Asigna una unidad a cada destino. Distribuye las once restantes por distancia creciente, saturando cada capacidad. Suma los seis mínimos y divide por 32 para obtener la cota del nodo."
+ ],
+ "Why independent rows give a valid lower bound": [
+  "Perché righe indipendenti danno un limite inferiore valido",
+  "Pourquoi des lignes indépendantes donnent une borne inférieure valide",
+  "Por qué las filas independientes dan una cota inferior válida"
+ ],
+ "Every completion gives six feasible rows. Optimizing each separately drops symmetry and compatibility across rows, so the minimum can only decrease. If a costlier entry has surplus while a cheaper one has spare capacity, moving a unit to the cheaper entry improves the row. This exchange proves the greedy rule. The factor 32 accounts for the unit size and double counting.": [
+  "Ogni completamento fornisce sei righe ammissibili. Ottimizzarle separatamente elimina simmetria e compatibilità fra righe, quindi il minimo non può aumentare. Se una voce costosa ha un’eccedenza e una meno costosa ha capacità libera, trasferire un’unità migliora la riga. Questo scambio dimostra la regola greedy. Il fattore 32 corregge la scala e il doppio conteggio.",
+  "Chaque complétion fournit six lignes admissibles. Les optimiser séparément supprime la symétrie et la compatibilité entre lignes, donc le minimum ne peut augmenter. Transférer une unité excédentaire vers une entrée moins chère disposant de capacité améliore la ligne. Cet échange justifie la règle gloutonne. Le facteur 32 corrige l’échelle et le double comptage.",
+  "Cada extensión da seis filas factibles. Optimizarlas por separado elimina simetría y compatibilidad entre filas, por lo que el mínimo no puede aumentar. Transferir una unidad sobrante a una entrada más barata con capacidad libre mejora la fila. El intercambio demuestra la regla voraz. El factor 32 corrige la escala y el doble recuento."
+ ],
+ "Three equal pairs": [
+  "Tre coppie equivalenti",
+  "Trois paires équivalentes",
+  "Tres pares equivalentes"
+ ],
+ "Input distances": [
+  "Distanze di ingresso",
+  "Distances en entrée",
+  "Distancias de entrada"
+ ],
+ "Search step": [
+  "Passo della ricerca",
+  "Étape de recherche",
+  "Paso de búsqueda"
+ ],
+ "Start": [
+  "Inizio",
+  "Début",
+  "Inicio"
+ ],
+ "Back": [
+  "Indietro",
+  "Retour",
+  "Atrás"
+ ],
+ "Next": [
+  "Avanti",
+  "Suivant",
+  "Siguiente"
+ ],
+ "Finish": [
+  "Fine",
+  "Fin",
+  "Fin"
+ ],
+ "Branch on every edge": [
+  "Ramifica su ogni arco",
+  "Brancher sur chaque arête",
+  "Ramificar en cada arista"
+ ],
+ "A better complete tree": [
+  "Un albero completo migliore",
+  "Un meilleur arbre complet",
+  "Un árbol completo mejor"
+ ],
+ "Complete tree · no improvement": [
+  "Albero completo · nessun miglioramento",
+  "Arbre complet · aucune amélioration",
+  "Árbol completo · sin mejora"
+ ],
+ "Prune this subtree · bound ≥ incumbent": [
+  "Pota il sottoalbero · limite ≥ miglior valore",
+  "Élaguer ce sous-arbre · borne ≥ meilleure valeur",
+  "Podar el subárbol · cota ≥ mejor valor"
+ ],
+ "Completions at this node": [
+  "Completamenti del nodo",
+  "Complétions de ce nœud",
+  "Extensiones del nodo"
+ ],
+ "Node lower bound": [
+  "Limite inferiore del nodo",
+  "Borne inférieure du nœud",
+  "Cota inferior del nodo"
+ ],
+ "Best score before this step": [
+  "Miglior valore prima del passo",
+  "Meilleure valeur avant cette étape",
+  "Mejor valor antes del paso"
+ ],
+ "Best score now": [
+  "Miglior valore attuale",
+  "Meilleure valeur actuelle",
+  "Mejor valor actual"
+ ],
+ "Visited leaves of the search": [
+  "Foglie della ricerca visitate",
+  "Feuilles de recherche visitées",
+  "Hojas de búsqueda visitadas"
+ ],
+ "Completions pruned": [
+  "Completamenti esclusi",
+  "Complétions écartées",
+  "Extensiones descartadas"
+ ],
+ "Still to examine": [
+  "Ancora da esaminare",
+  "Restent à examiner",
+  "Pendientes"
+ ],
+ "Best splits": [
+  "Bipartizioni migliori",
+  "Meilleures bipartitions",
+  "Mejores biparticiones"
+ ],
+ "Certified. The bound or direct evaluation covers every topology. An independent exhaustive scan agrees.": [
+  "Certificato. Ogni topologia è coperta da un limite o da una valutazione diretta. La verifica esaustiva indipendente concorda.",
+  "Certifié. Chaque topologie est couverte par une borne ou une évaluation directe. Le balayage exhaustif indépendant le confirme.",
+  "Certificado. Cada topología queda cubierta por una cota o una evaluación directa. El barrido exhaustivo independiente lo confirma."
+ ],
+ "Inspect this topology ↑": [
+  "Esamina questa topologia ↑",
+  "Examiner cette topologie ↑",
+  "Examinar esta topología ↑"
+ ],
+ "The numbers above the slider identify successive edge choices in depth-first order. The initial upper bound comes from tree 1. Pruning at equality certifies the value but can skip other optimal trees. Decisions use the original decimals in integer units. The displayed scores are rounded. The exhaustive audit runs separately from pruning.": [
+  "I numeri sopra il cursore identificano le scelte successive degli archi nella ricerca in profondità. Il limite superiore iniziale viene dall’albero 1. Potare all’uguaglianza certifica il valore ma può saltare altri ottimi. Le decisioni usano i decimali originali in unità intere. I valori mostrati sono arrotondati. La verifica esaustiva è separata dalla potatura.",
+  "Les nombres au-dessus du curseur identifient les choix successifs des arêtes lors du parcours en profondeur. L’arbre 1 donne la borne supérieure initiale. Élaguer à égalité certifie la valeur mais peut ignorer d’autres optima. Les décisions utilisent les décimales originales en unités entières. Les valeurs affichées sont arrondies. La vérification exhaustive est distincte de l’élagage.",
+  "Los números sobre el control identifican las aristas elegidas en el recorrido en profundidad. El árbol 1 da la cota superior inicial. Podar en igualdad certifica el valor pero puede omitir otros óptimos. Se decide con los decimales originales en unidades enteras. Los valores mostrados se redondean. La comprobación exhaustiva se realiza aparte."
+ ],
+ "For the published parallel search and the integer programming approach, see": [
+  "Per la ricerca parallela pubblicata e la programmazione intera si vedano",
+  "Pour la recherche parallèle publiée et la programmation entière, voir",
+  "Para la búsqueda paralela publicada y la programación entera véanse"
+ ],
+ "Which algorithm would you choose at 23 taxa?": [
+  "Quale algoritmo sceglieresti con 23 taxa?",
+  "Quel algorithme choisir pour 23 taxons ?",
+  "¿Qué algoritmo elegirías con 23 taxones?"
+ ],
+ "Hold the number of taxa fixed. Read each line as a paired comparison on the same input. A smaller root gap can coexist with a longer proof of optimality. On Rana64 the parallel search finishes in under eleven seconds. On M43 it reaches the one-hour limit.": [
+  "Fissiamo il numero di taxa. Ogni riga confronta gli algoritmi sullo stesso input. Uno scarto minore alla radice può accompagnarsi a una prova di ottimalità più lunga. Su Rana64 la ricerca parallela termina in meno di undici secondi. Su M43 raggiunge il limite di un’ora.",
+  "Fixons le nombre de taxons. Chaque ligne compare les méthodes sur la même entrée. Un écart initial plus faible peut accompagner une preuve plus longue. Sur Rana64 la recherche parallèle termine en moins de onze secondes. Sur M43 elle atteint la limite d’une heure.",
+  "Fijemos el número de taxones. Cada fila compara los métodos en la misma entrada. Una brecha inicial menor puede acompañar una prueba más larga. En Rana64 la búsqueda paralela termina en menos de once segundos. En M43 alcanza el límite de una hora."
+ ],
+ "Time budget per instance": [
+  "Tempo per istanza",
+  "Temps par instance",
+  "Tiempo por instancia"
+ ],
+ "Count the published runs that finished within the selected budget. Each bar uses the same 51 instances. No time is imputed to an unfinished run.": [
+  "Contiamo le esecuzioni pubblicate concluse nel tempo scelto. Ogni barra usa le stesse 51 istanze. Non imputiamo tempi alle esecuzioni incompiute.",
+  "On compte les exécutions publiées terminées dans le temps choisi. Chaque barre utilise les mêmes 51 instances. Aucune durée n’est imputée aux exécutions inachevées.",
+  "Contamos las ejecuciones publicadas terminadas en el tiempo elegido. Cada barra usa las mismas 51 instancias. No se asigna un tiempo a las ejecuciones inconclusas."
+ ],
+ "How to read a timeout": [
+  "Come interpretare un limite di tempo",
+  "Interpréter une limite de temps",
+  "Interpretar un tiempo agotado"
+ ],
+ "If one solver finishes in 25.16 seconds and the other exceeds 3600, the observed speed ratio exceeds 143. Its exact value is unknown. Dropping every unfinished run would select the easier instances. Replacing every timeout by 3600 would understate the unknown completion times.": [
+  "Se un solutore termina in 25.16 secondi e l’altro supera 3600, il rapporto tra i tempi supera 143. Il valore esatto è ignoto. Scartare tutte le esecuzioni incompiute selezionerebbe le istanze più facili. Sostituire ogni tempo ignoto con 3600 lo sottostimerebbe.",
+  "Si un solveur termine en 25.16 secondes et l’autre dépasse 3600, le rapport des temps dépasse 143. Sa valeur exacte est inconnue. Écarter les exécutions inachevées sélectionnerait les instances faciles. Remplacer chaque durée inconnue par 3600 la sous-estimerait.",
+  "Si un método termina en 25.16 segundos y el otro supera 3600, el cociente de tiempos supera 143. Su valor exacto es desconocido. Descartar las ejecuciones inconclusas seleccionaría las instancias más fáciles. Sustituir cada tiempo desconocido por 3600 lo subestimaría."
+ ],
+ "How the questions changed": [
+  "Come sono cambiate le domande",
+  "Comment les questions ont évolué",
+  "Cómo cambiaron las preguntas"
+ ],
+ "My collaborators and I have approached the same problem from several directions. The connections below trace how a question about reconstructing trees became a question about the geometry and computation of an optimum. Each author list links to the original paper.": [
+  "Con i miei coautori ho affrontato lo stesso problema da più direzioni. I collegamenti mostrano come una domanda sulla ricostruzione degli alberi sia diventata una domanda sulla geometria e sul calcolo di un ottimo. Ogni elenco di autori rimanda all’articolo originale.",
+  "Avec mes coauteurs, j’ai abordé ce problème sous plusieurs angles. Ces liens montrent comment une question de reconstruction d’arbres est devenue une question de géométrie et de calcul d’un optimum. Chaque liste d’auteurs renvoie à l’article original.",
+  "Con mis coautores he abordado este problema desde varios ángulos. Estos enlaces muestran cómo una pregunta sobre la reconstrucción de árboles pasó a ser una cuestión de geometría y cálculo de un óptimo. Cada lista de autores remite al artículo original."
+ ],
+ "From a candidate to a certificate": [
+  "Da una soluzione a un certificato",
+  "D’une solution à un certificat",
+  "De una solución a un certificado"
+ ],
+ "How much of the search can we avoid while retaining a proof? The first two papers develop exact methods. The third asks how to choose when the distances themselves are uncertain.": [
+  "Quanta ricerca possiamo evitare conservando una prova? I primi due lavori sviluppano metodi esatti. Il terzo studia come scegliere quando le distanze stesse sono incerte.",
+  "Quelle part de la recherche peut-on éviter tout en conservant une preuve ? Les deux premiers travaux développent des méthodes exactes. Le troisième examine le choix lorsque les distances sont incertaines.",
+  "¿Qué parte de la búsqueda podemos evitar conservando una prueba? Los dos primeros artículos desarrollan métodos exactos. El tercero estudia la elección con distancias inciertas."
+ ],
+ "Two uses of the same powers of two": [
+  "Due usi delle stesse potenze di due",
+  "Deux usages des mêmes puissances de deux",
+  "Dos usos de las mismas potencias de dos"
+ ],
+ "Collect the weights in a vector and a tree becomes a point in a polytope. Read them one row at a time and they become probability distributions. The first view leads to vertices and facets. The second gives an information-theoretic lower bound.": [
+  "Raccogliendo i pesi in un vettore, l’albero diventa un punto di un politopo. Leggendoli riga per riga si ottengono distribuzioni di probabilità. La prima lettura porta a vertici e faccette. La seconda dà un limite inferiore basato sulla teoria dell’informazione.",
+  "Réunir les poids en un vecteur fait de l’arbre un point d’un polytope. Les lire ligne par ligne donne des distributions de probabilité. La première lecture mène aux sommets et aux facettes. La seconde fournit une borne inférieure issue de la théorie de l’information.",
+  "Al reunir los pesos en un vector el árbol se convierte en un punto de un politopo. Al leerlos por filas obtenemos distribuciones de probabilidad. La primera lectura lleva a vértices y facetas. La segunda da una cota inferior basada en la teoría de la información."
+ ],
+ "Finding good trees earlier": [
+  "Trovare prima buoni alberi",
+  "Trouver plus tôt de bons arbres",
+  "Encontrar antes buenos árboles"
+ ],
+ "Parallel search distributes subproblems among processors. Evolution strategies explore competing candidates. Relaxation-guided search uses fractional solutions to decide which candidates deserve further work. Only an exhaustive argument or a matching lower bound certifies the answer.": [
+  "La ricerca parallela distribuisce sottoproblemi fra processori. Le strategie evolutive esplorano candidati concorrenti. La ricerca guidata dal rilassamento usa soluzioni frazionarie per scegliere quali candidati approfondire. Una dimostrazione esaustiva o un limite inferiore coincidente certificano la risposta.",
+  "La recherche parallèle répartit les sous-problèmes entre processeurs. Les stratégies évolutives explorent des candidats concurrents. La recherche guidée par relaxation utilise des solutions fractionnaires pour choisir les candidats à approfondir. Une preuve exhaustive ou une borne inférieure atteinte certifie la réponse.",
+  "La búsqueda paralela distribuye subproblemas entre procesadores. Las estrategias evolutivas exploran candidatos rivales. La búsqueda guiada por relajación utiliza soluciones fraccionarias para priorizarlos. Una demostración exhaustiva o una cota inferior alcanzada certifican la respuesta."
+ ],
+ "Which part of the difficulty lies in feasibility?": [
+  "Quanta difficoltà risiede nell’ammissibilità?",
+  "Quelle difficulté vient de la réalisabilité ?",
+  "¿Qué dificultad proviene de la factibilidad?"
+ ],
+ "Characterizing the matrices gives a language for integer programming. Linear objectives over these same matrices isolate the difficulty of the feasible set. Approximation bounds quantify what can be guaranteed when an exact search is too expensive.": [
+  "La caratterizzazione delle matrici fornisce un linguaggio per la programmazione intera. Gli obiettivi lineari sulle stesse matrici isolano la difficoltà dell’insieme ammissibile. I limiti di approssimazione quantificano le garanzie disponibili quando la ricerca esatta è troppo costosa.",
+  "La caractérisation des matrices fournit un langage pour la programmation entière. Les objectifs linéaires sur ces mêmes matrices isolent la difficulté de l’ensemble réalisable. Les bornes d’approximation quantifient les garanties lorsque la recherche exacte coûte trop cher.",
+  "Caracterizar las matrices proporciona un lenguaje para la programación entera. Los objetivos lineales sobre ellas aíslan la dificultad del conjunto factible. Las cotas de aproximación cuantifican las garantías cuando la búsqueda exacta resulta demasiado costosa."
+ ],
+ "The same tree appears in several coordinate systems. Select a symbol to return to its definition. The factor of two matters whenever a table and a formula use different conventions.": [
+  "Lo stesso albero compare in diversi sistemi di coordinate. Seleziona un simbolo per tornare alla definizione. Il fattore due conta quando una tabella e una formula usano convenzioni diverse.",
+  "Un même arbre admet plusieurs systèmes de coordonnées. Sélectionnez un symbole pour retrouver sa définition. Le facteur deux importe lorsqu’un tableau et une formule suivent des conventions différentes.",
+  "Un mismo árbol aparece en varios sistemas de coordenadas. Elige un símbolo para volver a su definición. El factor dos importa cuando una tabla y una fórmula usan convenciones distintas."
+ ],
+ "Estimated distance in the input": [
+  "Distanza stimata in ingresso",
+  "Distance estimée en entrée",
+  "Distancia estimada de entrada"
+ ],
+ "Number of edges between two leaves": [
+  "Numero di archi fra due foglie",
+  "Nombre d’arêtes entre deux feuilles",
+  "Número de aristas entre dos hojas"
+ ],
+ "Why a fair coin appears in a tour": [
+  "Perché in un circuito compare una moneta equa",
+  "Pourquoi une pièce équilibrée intervient dans un circuit",
+  "Por qué aparece una moneda equilibrada en un circuito"
+ ],
+ "Fix a starting leaf and choose an orientation at each internal vertex independently. Follow the outer boundary from that leaf to its successor. At the first fork, which of the other two edges continues along the boundary? Exactly one of the two orientations chooses the correct edge towards a prescribed destination. The same choice recurs at every internal vertex of the path.": [
+  "Fissiamo la foglia di partenza e scegliamo indipendentemente un orientamento in ogni vertice interno. Seguiamo il contorno fino alla foglia successiva. Alla prima biforcazione, quale dei due archi segue il contorno? Uno solo dei due orientamenti seleziona l’arco verso una destinazione fissata. La stessa scelta si ripete in ogni vertice interno del cammino.",
+  "Fixons une feuille de départ et choisissons indépendamment une orientation en chaque sommet interne. Suivons le contour jusqu’à la feuille suivante. Au premier embranchement, laquelle des deux arêtes suit le contour ? Une seule des deux orientations choisit l’arête vers une destination donnée. Le choix se répète en chaque sommet interne du chemin.",
+  "Fijemos una hoja inicial y elijamos independientemente una orientación en cada vértice interno. Sigamos el contorno hasta la hoja siguiente. En la primera bifurcación, ¿cuál de las dos aristas sigue el contorno? Solo una orientación elige la arista hacia un destino dado. La elección se repite en cada vértice interno del camino."
+ ],
+ "Linearity of expectation now gives the tour interpretation, even though successor events for different starting leaves are dependent. The next experiment uses all sixteen orientations of the selected six-leaf tree. Reversals count separately.": [
+  "La linearità dell’attesa dà l’interpretazione mediante circuiti anche se gli eventi relativi alle diverse partenze sono dipendenti. L’esperimento usa tutti i sedici orientamenti dell’albero a sei foglie selezionato. I versi opposti sono distinti.",
+  "La linéarité de l’espérance donne l’interprétation par circuits même si les événements associés aux différentes feuilles de départ sont dépendants. L’expérience utilise les seize orientations de l’arbre sélectionné à six feuilles. Les sens opposés comptent séparément.",
+  "La linealidad de la esperanza da la interpretación mediante circuitos aunque los sucesos para distintas hojas iniciales sean dependientes. El experimento utiliza las dieciséis orientaciones del árbol elegido de seis hojas. Los sentidos opuestos se cuentan por separado."
+ ],
+ "The sixteen tours · Primates12": [
+  "I sedici circuiti · Primates12",
+  "Les seize circuits · Primates12",
+  "Los dieciséis circuitos · Primates12"
+ ],
+ "Circular order": [
+  "Ordine circolare",
+  "Ordre circulaire",
+  "Orden circular"
+ ],
+ "Cost of this tour": [
+  "Costo del circuito",
+  "Coût du circuit",
+  "Coste del circuito"
+ ],
+ "Mean cost of all tours": [
+  "Costo medio dei circuiti",
+  "Coût moyen des circuits",
+  "Coste medio de los circuitos"
+ ],
+ "Change the topology ↑": [
+  "Cambia topologia ↑",
+  "Changer de topologie ↑",
+  "Cambiar la topología ↑"
+ ],
+ "Why the generating tree minimizes the score on additive distances": [
+  "Perché l’albero generatore minimizza il valore per distanze additive",
+  "Pourquoi l’arbre générateur minimise le score sur des distances additives",
+  "Por qué el árbol generador minimiza el valor con distancias aditivas"
+ ],
+ "Assume nonnegative edge lengths. Replace each leg of any tour by the path between its endpoints on the generating tree. Removing any edge of that tree divides the leaves into two nonempty groups. A closed visit to all leaves must cross this cut at least twice. Summing over edges gives a lower bound of twice the total length for every tour.": [
+  "Supponiamo lunghezze non negative. Sostituiamo ogni tratto di un circuito con il cammino fra gli estremi sull’albero generatore. Rimuovere un arco divide le foglie in due gruppi non vuoti. Una visita chiusa a tutte le foglie attraversa questo taglio almeno due volte. Sommando sugli archi otteniamo per ogni circuito un limite inferiore pari al doppio della lunghezza totale.",
+  "Supposons les longueurs positives ou nulles. Remplaçons chaque étape d’un circuit par le chemin entre ses extrémités sur l’arbre générateur. Retirer une arête sépare les feuilles en deux groupes non vides. Une visite fermée de toutes les feuilles franchit cette coupe au moins deux fois. La somme donne pour tout circuit une borne inférieure égale au double de la longueur totale.",
+  "Supongamos longitudes no negativas. Sustituimos cada tramo del circuito por el camino entre sus extremos en el árbol generador. Retirar una arista divide las hojas en dos grupos no vacíos. Una visita cerrada a todas las hojas cruza ese corte al menos dos veces. La suma da para todo circuito una cota inferior del doble de la longitud total."
+ ],
+ "In a compatible order the leaves on each side form a single interval around the circle. Each edge is crossed exactly twice. Averaging proves optimality. If an internal edge has length zero, changing the resolution at that edge can leave all distances unchanged. This proof alone gives no uniqueness in that case.": [
+  "In un ordine compatibile le foglie di ogni lato formano un intervallo sulla circonferenza. Ogni arco viene attraversato esattamente due volte. La media dimostra l’ottimalità. Se un arco interno ha lunghezza nulla, cambiare la risoluzione in quel punto può lasciare invariate tutte le distanze. In tal caso la prova non dà unicità.",
+  "Dans un ordre compatible les feuilles de chaque côté forment un intervalle sur le cercle. Chaque arête est franchie exactement deux fois. La moyenne établit l’optimalité. Si une arête interne a longueur nulle, changer la résolution à cet endroit peut préserver les distances. Cette preuve ne donne alors aucune unicité.",
+  "En un orden compatible las hojas de cada lado forman un intervalo en el círculo. Cada arista se cruza exactamente dos veces. La media demuestra la optimalidad. Si una arista interna tiene longitud nula, cambiar la resolución en ese punto puede conservar todas las distancias. En ese caso la prueba no da unicidad."
+ ],
+ "Which pair would Neighbor-Joining choose first?": [
+  "Quale coppia sceglierebbe per prima Neighbor-Joining?",
+  "Quelle paire Neighbor-Joining choisirait-il en premier ?",
+  "¿Qué par elegiría primero Neighbor-Joining?"
+ ],
+ "The closest pair minimizes a single entry. Neighbor-Joining subtracts two row totals. In the first six taxa of Primates12 the distinction can be checked directly. Sort the same fifteen candidates by either rule. Bold entries mark the minima in the selected column.": [
+  "La coppia più vicina minimizza una sola entrata. Neighbor-Joining sottrae due somme di riga. Nei primi sei taxa di Primates12 si può verificare direttamente la distinzione. Ordina gli stessi quindici candidati con le due regole. Il grassetto indica i minimi nella colonna scelta.",
+  "La paire la plus proche minimise un coefficient. Neighbor-Joining soustrait deux sommes de lignes. Les six premiers taxons de Primates12 permettent de vérifier la distinction. Triez les quinze candidats selon chaque règle. Les minima de la colonne choisie sont en gras.",
+  "El par más cercano minimiza una entrada. Neighbor-Joining resta dos sumas de fila. Con los primeros seis taxones de Primates12 se puede comprobar la diferencia. Ordena los quince candidatos por ambas reglas. La negrita indica los mínimos de la columna elegida."
+ ],
+ "Rank by": [
+  "Ordina per",
+  "Trier par",
+  "Ordenar por"
+ ],
+ "What happens after joining i and j?": [
+  "Cosa succede dopo aver unito i e j?",
+  "Que se passe-t-il après la réunion de i et j ?",
+  "¿Qué ocurre tras unir i y j?"
+ ],
+ "If i and j form a cherry in an additive tree, both paths to k pass through their common neighbour u. Subtracting dᵢⱼ removes both pendant edges. The remaining distance from u to k has been counted twice. On noisy data this reduction is an estimate, and rebuilding the tree cannot undo an early pairing.": [
+  "Se i e j formano una ciliegia in un albero additivo, entrambi i cammini verso k attraversano il vicino comune u. Sottrarre dᵢⱼ elimina i due archi pendenti. La distanza residua da u a k è contata due volte. Con dati rumorosi la riduzione è una stima e la ricostruzione non può annullare una scelta iniziale.",
+  "Si i et j forment une cerise dans un arbre additif, les deux chemins vers k passent par leur voisin commun u. Soustraire dᵢⱼ élimine les deux arêtes pendantes. La distance restante de u à k a été comptée deux fois. Avec des données bruitées cette réduction est une estimation et la reconstruction ne peut annuler un premier choix.",
+  "Si i y j forman una cereza en un árbol aditivo, ambos caminos a k pasan por su vecino común u. Restar dᵢⱼ elimina las dos aristas colgantes. La distancia restante de u a k se ha contado dos veces. Con ruido la reducción es una estimación y la reconstrucción no puede deshacer una elección inicial."
+ ],
+ "Why the same bound can prune nothing": [
+  "Perché lo stesso limite può non escludere nulla",
+  "Pourquoi la même borne peut ne rien élaguer",
+  "Por qué la misma cota puede no descartar nada"
+ ],
+ "On the synthetic matrix each of the three designated pairs has distance two and every other distance is four. Each row wants to put half its mass on its partner. One tree achieves this simultaneously for all six leaves. The search skips 84 complete trees. On Primates12 the independent rows give enough freedom that no internal search node is pruned with this rule and visit order. All 105 scores are needed in this run.": [
+  "Nella matrice sintetica le tre coppie designate hanno distanza due e tutte le altre distanza quattro. Ogni riga vuole assegnare metà della massa al proprio compagno. Un albero lo realizza simultaneamente per tutte le foglie. La ricerca salta 84 alberi completi. Su Primates12 le righe indipendenti lasciano tanta libertà che con questa regola e quest’ordine non si pota alcun nodo interno. In questa esecuzione si valutano tutti i 105 alberi.",
+  "Dans la matrice synthétique les trois paires désignées sont à distance deux, toutes les autres à distance quatre. Chaque ligne veut donner la moitié de sa masse à son partenaire. Un arbre le réalise simultanément pour les six feuilles. La recherche évite 84 arbres complets. Sur Primates12 les lignes indépendantes laissent assez de liberté pour que cette règle et cet ordre ne coupent aucun nœud interne. Cette exécution évalue les 105 arbres.",
+  "En la matriz sintética los tres pares designados tienen distancia dos y los demás cuatro. Cada fila quiere asignar la mitad de su masa a su pareja. Un árbol lo consigue simultáneamente para las seis hojas. La búsqueda evita 84 árboles completos. En Primates12 las filas independientes dejan tanta libertad que esta regla y este orden no podan ningún nodo interno. En esta ejecución se evalúan los 105 árboles."
+ ],
+ "A quartet built from correlations": [
+  "Un quartetto costruito dalle correlazioni",
+  "Un quartet construit à partir de corrélations",
+  "Un cuarteto construido con correlaciones"
+ ],
+ "Here four assets supply a synthetic distance matrix. The tree groups assets. Allocating capital would require a separate rule.": [
+  "Quattro attività finanziarie forniscono una matrice sintetica. L’albero raggruppa le attività. L’allocazione del capitale richiederebbe una regola distinta.",
+  "Quatre actifs fournissent une matrice synthétique. L’arbre regroupe les actifs. L’allocation du capital demanderait une règle distincte.",
+  "Cuatro activos proporcionan una matriz sintética. El árbol agrupa los activos. Asignar capital requeriría una regla adicional."
  ]
 };
