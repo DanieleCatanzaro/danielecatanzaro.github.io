@@ -145,25 +145,26 @@ footer{border-top:2px solid var(--water);margin-top:4rem;padding-top:1rem;font-s
 <p class="eyebrow">Mathematical foundations, combinatorics and algorithms</p>
 <h1>The Balanced Minimum Evolution Problem</h1>
 <p class="lede">How can we reconstruct the evolutionary relationships among a set of molecular sequences?</p>
+<p>A <strong>phylogeny</strong> is a hypothesis about how organisms or molecular sequences are related through common ancestry. We represent a phylogeny as a branching diagram. Each leaf represents an observed sequence, each fork an inferred branching event, and each branch a lineage along which evolutionary change has occurred. The length of a branch measures the amount of that change.</p>
 <p>Suppose we have aligned the same gene from eight species. At one site, two species share a nucleotide that differs from the one found in the other six. Did they inherit it from a common ancestor, or did the same change occur independently in both lineages?</p>
-<p>A single site rarely settles the question. Other sites may suggest different relationships. To reconstruct a phylogeny, we need a criterion for comparing how well each candidate tree explains the alignment as a whole.</p>
-<p><em>Maximum parsimony</em> selects a tree that requires the fewest evolutionary changes across all sites. <em>Maximum likelihood</em> selects a tree that, together with the fitted parameters of an evolutionary model, makes the observed alignment most probable. <em>Distance methods</em> reconstruct a tree from estimates of the evolutionary distances between pairs of sequences.</p>
+<p>A single site rarely settles the question. Other sites may suggest different relationships. How can we compare candidate phylogenies using the entire alignment?</p>
+<p><em>Maximum parsimony</em> favors the phylogeny that requires the fewest evolutionary changes across all sites. <em>Maximum likelihood</em> favors the phylogeny under which the observed alignment is most probable after fitting the parameters of an evolutionary model. <em>Distance methods</em> infer a phylogeny from estimates of the evolutionary distances between pairs of sequences.</p>
 <p>Let us follow the distance approach for our eight sequences. For each pair, we use the alignment and a model of sequence evolution to estimate the number of substitutions per site since the two sequences diverged. We arrange the 28 estimates in a symmetric distance matrix.</p>
-<p>How do we choose a tree from this matrix? One criterion, <em>minimum evolution</em>, favors the tree with the smallest estimated total branch length. To apply it, we need a way to estimate that length for each candidate tree.</p>
+<p>How do we choose a phylogeny from this matrix? The <em>minimum evolution</em> criterion favors the phylogeny with the smallest estimated total branch length. To apply it, we must estimate that sum for each candidate.</p>
 <p>Each entry in the matrix estimates the length of a path between two leaves. A branch separating three leaves from the other five lies on 3 × 5 = 15 such paths. Simply adding the 28 distances would therefore count that branch fifteen times. How should we weight the distances so that each branch contributes just once?</p>
-<p>The <strong>Balanced Minimum Evolution</strong> (BME) criterion derives these weights from the branching pattern of the tree. Starting at a leaf, we divide the weight equally at every fork, however many leaves lie beyond each branch. The weight that reaches each other leaf determines the contribution of that pair’s distance to the estimated tree length.</p>
-<p>How reliable is this choice as we observe more sites? Suppose the sequences evolved on a binary tree with positive branch lengths and our estimates converge in probability to the true evolutionary distances. Then the probability that BME recovers the correct branching pattern tends to one. This property is called <em>statistical consistency</em>.</p>
-<p>Statistical consistency tells us what to expect from an optimal tree. How do we find one? For our eight sequences alone, there are 10,395 possible unrooted binary trees. Finding one that minimizes the BME estimate is the <strong>Balanced Minimum Evolution Problem</strong> (BMEP).</p>
-<p>We trace the <a href="#history">origins of the criterion</a>, examine its <a href="#statistics">statistical properties</a> and show how the same branching rule connects <a href="#readings">tree combinatorics</a> with <a href="#entropy">information theory</a>. We then turn to the <a href="#polyhedra">geometry of the feasible trees</a> and the algorithms that <a href="#certificate">certify optimality</a>.</p>
+<p>The <strong>Balanced Minimum Evolution</strong> (BME) criterion derives these weights from the branching pattern, or <em>topology</em>, of each candidate phylogeny. Starting at a leaf, we divide the weight equally at every fork, however many leaves lie beyond each branch. The weight that reaches each other leaf determines the contribution of that pair’s distance to the estimated length of the phylogeny.</p>
+<p>How reliable is this choice as we observe more sites? Suppose the true phylogeny is binary, meaning that three branches meet at each fork, and all branches have positive length. If the estimated distances converge in probability to the true evolutionary distances, the probability that BME recovers the correct topology tends to one. This property is called <em>statistical consistency</em>.</p>
+<p>How do we find an optimal phylogeny for the alignment we have? Even when we leave the position of the common ancestor unspecified, our eight sequences admit 10,395 distinct binary topologies. Finding a topology that minimizes the estimated length of the phylogeny under BME is the <strong>Balanced Minimum Evolution Problem</strong> (BMEP).</p>
+<p>We trace the <a href="#history">origins of the criterion</a>, examine its <a href="#statistics">statistical properties</a> and show how the same branching rule connects <a href="#readings">the combinatorics of phylogenies</a> with <a href="#entropy">information theory</a>. We then turn to the <a href="#polyhedra">geometry of the feasible topologies</a> and the algorithms that <a href="#certificate">certify optimality</a>.</p>
 <p class="by"><a href="../index.html">Daniele Catanzaro</a> · CORE, UCLouvain · December 2026</p>
-<p class="jump"><a href="#applications">Phylogenies ↓</a> <a href="#definition">Problem</a> <a href="#history">History</a> <a href="#anatomy">Tree explorer</a> <a href="#search">Exact search</a></p>
+<p class="jump"><a href="#applications">Phylogenies ↓</a> <a href="#definition">Problem</a> <a href="#history">History</a> <a href="#anatomy">Explore topologies</a> <a href="#search">Exact search</a></p>
 </div>
 <div class="walk" id="walk">
-<p class="plate">Figure 1 &nbsp; / &nbsp; How a tree weights a distance</p><div class="switch" role="group" aria-label="Tree shape">
-<button type="button" data-shape="balanced" aria-pressed="true">Balanced tree</button>
+<p class="plate">Figure 1 &nbsp; / &nbsp; How a phylogeny assigns weights to distances</p><div class="switch" role="group" aria-label="Shape of the phylogeny">
+<button type="button" data-shape="balanced" aria-pressed="true">Balanced</button>
 <button type="button" data-shape="caterpillar" aria-pressed="false">Caterpillar</button>
 </div>
-<svg viewBox="0 0 640 420" role="group" aria-label="Tree with eight taxa. Choose a taxon to start the walk from it."></svg>
+<svg viewBox="0 0 640 420" role="group" aria-label="Phylogeny of eight sequences. Choose a leaf to begin."></svg>
 <p class="hint">Choose a starting leaf. Follow the arrows, splitting the probability equally at each fork. The fractions give the weight of each pair with that leaf in the length formula.</p>
 <p class="readout" aria-live="polite"></p>
 </div>
@@ -172,12 +173,13 @@ footer{border-top:2px solid var(--water);margin-top:4rem;padding-top:1rem;font-s
 <main>
 <div class="part"><span translate="no">I / </span><span>Origins</span></div>
 <h2 id="applications">From molecular sequences to phylogenies</h2>
-<p>A phylogeny expresses a hypothesis about evolutionary relationships in the form of a tree. In systematics, we might ask which species share a more recent common ancestor. In evolutionary biology, we might ask how a trait changed along the branches of a lineage. Both questions require a tree, and the direction of change also requires a root.</p>
-<p>In the distance approach developed here, we first infer an unrooted tree. Following <a href="#ref-Tutorial2022">Catanzaro, Frohn, Gascuel &amp; Pesenti (2022)</a>, we describe a phylogeny by a triple <em>T = (U, φ, w)</em>. The tree <em>U</em> specifies how the branches meet, the bijection <em>φ</em> assigns each observed sequence to one leaf, and <em>w</em> gives the length of each branch. The internal vertices represent inferred branching events. The tree alone leaves the position of the common ancestor of all the sequences undetermined.</p>
+<p>The phylogeny in Figure 1 is <em>unrooted</em>. It shows which branches connect the eight sequences, but leaves the position of their most recent common ancestor unspecified. To infer the direction of evolutionary change, we would also need to locate the root.</p>
+<p>Following <a href="#ref-Tutorial2022">Catanzaro, Frohn, Gascuel &amp; Pesenti (2022)</a>, we describe a phylogeny by a triple <em>T = (U, φ, w)</em>. Here <em>U</em> specifies how the branches meet, the bijection <em>φ</em> assigns each sequence to a distinct leaf, and <em>w</em> records the branch lengths.</p>
+<p>Changing the branch lengths alters the amount of evolution inferred along each lineage while leaving the labeled topology <em>(U, φ)</em> unchanged. BME lets us compare these topologies without first estimating every branch length.</p>
 <h3>What does a distance measure?</h3>
 <p>Consider two aligned sequences that differ at ten of a hundred sites. We observe a proportion of differences of 0.10. A site may have changed several times, even returning to its original nucleotide. A model of sequence evolution allows us to estimate the number of substitutions per site along the path connecting the two sequences.</p>
-<p>Suppose that path contains three branches of lengths 0.02, 0.05 and 0.04 substitutions per site. The evolutionary distance implied by the tree is 0.11 substitutions per site. The same path has a topological length of three. The first quantity measures evolutionary change. The second determines how much weight the BME criterion assigns to the estimated distance between these leaves.</p>
-<p>With finite sequences, the estimated distances need not agree exactly with the path distances of any one tree. The distinction between the two kinds of distance is central to the formula below. The alignment supplies the evolutionary distances. Each candidate topology supplies the path lengths that determine their weights.</p>
+<p>Suppose that path contains three branches of lengths 0.02, 0.05 and 0.04 substitutions per site. The evolutionary distance implied by the phylogeny is 0.11 substitutions per site. The same path has a topological length of three. The first quantity measures evolutionary change. The second determines how much weight the BME criterion assigns to the estimated distance between these leaves.</p>
+<p>With finite sequences, the estimated distances need not agree exactly with the path distances of any one phylogeny. The distinction between the two kinds of distance is central to the formula below. The alignment supplies the evolutionary distances. Each candidate topology supplies the path lengths that determine their weights.</p>
 <h2 id="definition">What the problem asks</h2>
 <p>Let
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Γ</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\Gamma=\{1,\dots,n\}</annotation></semantics></math>,
@@ -187,7 +189,7 @@ be a set of distinct aligned molecular sequences, called <em>taxa</em>, and
 let
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">D=\{d_{ij}\}</annotation></semantics></math>
 be a symmetric matrix of estimated evolutionary distances, nonnegative
-and with zero diagonal. An <em>unrooted binary tree</em> on
+and with zero diagonal. An <em>unrooted binary phylogeny</em> on
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Γ</mi><annotation encoding="application/x-tex">\Gamma</annotation></semantics></math>
 has the taxa as leaves and all its internal vertices of degree three. It
 has
@@ -195,7 +197,7 @@ has
 internal vertices and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2n-3</annotation></semantics></math>
 edges.</p>
-<p>For a tree
+<p>For a phylogeny
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>,
 let
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">\tau_{ij}</annotation></semantics></math>
@@ -203,7 +205,7 @@ be the number of edges on the path between leaves
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>.
-The <em>Balanced Minimum Evolution Problem</em> (BMEP) asks for the tree
+The <em>Balanced Minimum Evolution Problem</em> (BMEP) asks for the phylogeny
 that solves</p>
 <p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">min</mi><mi>T</mi></munder><mspace width="0.278em"></mspace><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi mathvariant="normal">Γ</mi></mrow></munder><mspace width="0.278em"></mspace><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi mathvariant="normal">Γ</mi><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mi>i</mi><mo stretchy="false" form="postfix">}</mo></mrow></munder><mfrac><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mn>2</mn><msub><mi>τ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\min_T\; L(T)=\sum_{i\in\Gamma}\;\sum_{j\in\Gamma\setminus\{i\}}\frac{d_{ij}}{2^{\tau_{ij}}}.</annotation></semantics></math></span></p>
 <p>Each pair appears twice in the sum. Some authors count it once with
@@ -211,10 +213,10 @@ weight
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mn>1</mn><mo>−</mo><msub><mi>τ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></msup><annotation encoding="application/x-tex">2^{1-\tau_{ij}}</annotation></semantics></math>,
 which gives the same value. Others use
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mn>2</mn><mo>−</mo><msub><mi>τ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></msup><annotation encoding="application/x-tex">2^{2-\tau_{ij}}</annotation></semantics></math>,
-which doubles the objective and leaves the optimal trees unchanged.</p>
+which doubles the objective and leaves the optimal topologies unchanged.</p>
 <p>There are
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo>−</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mi>!</mi><mi>!</mi><mo>=</mo><mn>1</mn><mo>⋅</mo><mn>3</mn><mo>⋅</mo><mn>5</mn><mi>⋯</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo>−</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2n-5)!!=1\cdot3\cdot5\cdots(2n-5)</annotation></semantics></math>
-feasible trees: 15 for
+feasible topologies: 15 for
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">n=5</annotation></semantics></math>,
 about two million for
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">n=10</annotation></semantics></math>,
@@ -228,7 +230,7 @@ two groups of taxa is computed. When a group splits into two subgroups,
 each receives weight one half, however many taxa it contains. Under
 ordinary least squares, subgroups weigh in proportion to their size.</p>
 <h3 id="four-taxa">Four taxa</h3>
-<p>Four taxa admit three trees. In the tree
+<p>Four taxa admit three unrooted binary topologies. In the topology
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo stretchy="false" form="prefix">|</mo><mn>34</mn></mrow><annotation encoding="application/x-tex">12|34</annotation></semantics></math>
 the pairs
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{1,2\}</annotation></semantics></math>
@@ -240,28 +242,28 @@ are two edges apart and every other pair is three edges apart, so</p>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13</mn><mo stretchy="false" form="prefix">|</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">13|24</annotation></semantics></math>
 and almost everything cancels:</p>
 <p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mn>12</mn><mo stretchy="false" form="prefix">|</mo><mn>34</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mn>13</mn><mo stretchy="false" form="prefix">|</mo><mn>24</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><mrow><mo stretchy="true" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>d</mi><mn>12</mn></msub><mo>+</mo><msub><mi>d</mi><mn>34</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>d</mi><mn>13</mn></msub><mo>+</mo><msub><mi>d</mi><mn>24</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">L(12|34)-L(13|24)=\tfrac14\left[(d_{12}+d_{34})-(d_{13}+d_{24})\right].</annotation></semantics></math></span></p>
-<p>The best tree is the one whose two cherries have the smallest total
+<p>The optimal topology is the one whose two cherries have the smallest total
 distance. This is the comparison made by Buneman’s four-point condition,
-which characterizes the distances that fit a tree exactly <span
+which characterizes the distances that fit a phylogeny exactly <span
 class="citation" data-cites="Buneman1971">(<a href="#ref-Buneman1971"
 role="doc-biblioref">Buneman 1971</a>)</span>. With more taxa the
 problem has to reconcile many such comparisons, and noisy distances make
 them contradict each other.</p>
-<h3>Why evaluating a tree is easier than choosing one</h3>
-<p>Root a traversal temporarily at each leaf in turn. Each traversal visits O(n) vertices and gives one row of path lengths, so a given tree can be scored in O(n²) time. Searching for the minimizer is <a href="#complexity">NP-hard even for metric data</a>. The count of trees alone would not prove this.</p>
-<p>The four-leaf comparison explains the difficulty. Different subsets of four species can favor splits that cannot coexist in one tree. Even the choice between two close relatives can depend on their distances to all the other species. A greedy procedure such as <a href="#heuristics">Neighbor-Joining</a> commits to a sequence of choices. An <a href="#certificate">exact algorithm</a> must also exclude every better alternative, often by bounding entire families of trees at once.</p>
-<p>Two features of the criterion recur throughout this monograph. First, the integer path lengths must describe one common tree. Second, their exponential weights have fixed row sums. My collaborators and I have used the first observation to <a href="#structure">characterize feasible matrices</a> and the second to derive <a href="#entropy">information-theoretic bounds</a>. Both enter the <a href="#models">integer programming formulation</a>.</p>
+<h3>Why evaluating a phylogeny is easier than choosing one</h3>
+<p>Root a traversal temporarily at each leaf in turn. Each traversal visits O(n) vertices and gives one row of path lengths, so a given phylogeny can be scored in O(n²) time. Searching for the minimizer is <a href="#complexity">NP-hard even for metric data</a>. The number of topologies alone would not prove this.</p>
+<p>The four-leaf comparison explains the difficulty. Different subsets of four species can favor splits that cannot coexist in one phylogeny. Even the choice between two close relatives can depend on their distances to all the other species. A greedy procedure such as <a href="#heuristics">Neighbor-Joining</a> commits to a sequence of choices. An <a href="#certificate">exact algorithm</a> must also exclude every better alternative, often by bounding entire families of topologies at once.</p>
+<p>Two features of the criterion recur throughout this monograph. First, the integer path lengths must describe a single topology. Second, their exponential weights have fixed row sums. My collaborators and I have used the first observation to <a href="#structure">characterize feasible matrices</a> and the second to derive <a href="#entropy">information-theoretic bounds</a>. Both enter the <a href="#models">integer programming formulation</a>.</p>
 <h2 id="history">A brief history of the BMEP</h2>
 <p>What should the length of a phylogeny measure? Three answers to this question trace the development of the BMEP. We follow <a href="../SitoWebMedia/Articles/1-s2.0-S0377221721006718-main.pdf#page=4">Sections 2.1–2.3 of our tutorial</a>.</p>
 <h3 id="from-parsimony-to-minimum-evolution">The parsimony criterion</h3>
-<p>Consider one site in an alignment of four sequences. The first two carry A and the other two carry G. On the tree 12 | 34, assigning A to the internal vertex next to leaves 1 and 2 and G to the other explains the observations with a single substitution. Either alternative tree requires at least two substitutions at that site.</p>
-<p>This is the reasoning behind maximum parsimony. For a fixed topology, we assign states to the unobserved internal vertices so as to minimize the number of changes along the branches. We sum these minima over the sites and seek a tree with the smallest total. <a href="#ref-Farris1970">Farris (1970)</a> and <a href="#ref-Fitch1971">Fitch (1971)</a> laid the foundations of this approach.</p>
+<p>Consider one site in an alignment of four sequences. The first two carry A and the other two carry G. On the topology 12 | 34, assigning A to the internal vertex next to leaves 1 and 2 and G to the other explains the observations with a single substitution. Either alternative topology requires at least two substitutions at that site.</p>
+<p>This is the reasoning behind maximum parsimony. For a fixed topology, we assign states to the unobserved internal vertices so as to minimize the number of changes along the branches. We sum these minima over the sites and seek a phylogeny with the smallest total. <a href="#ref-Farris1970">Farris (1970)</a> and <a href="#ref-Fitch1971">Fitch (1971)</a> laid the foundations of this approach.</p>
 <p>Two lineages can acquire the same nucleotide independently. When this happens repeatedly on two long branches, parsimony can group them together even if they are distantly related. <a href="#ref-Felsenstein1978">Felsenstein (1978)</a> showed that under certain evolutionary conditions the probability of choosing the wrong topology can approach one as the sequence length increases.</p>
 <h3 id="minimum-evolution">The minimum evolution criterion</h3>
 <p>A second approach begins with pairwise evolutionary distances. For a fixed topology, each pair of leaves gives an equation. The sum of the lengths of the branches on their path should equal the estimated distance between them. The same branch occurs in many paths, so the equations must be fitted jointly.</p>
 <p>In the ordinary least squares approach of <a href="#ref-CavalliEdwards1967">Cavalli-Sforza and Edwards (1967)</a>, the path incidence matrix <em>Y</em> has one row per unordered pair of leaves and one column per branch. An entry is one if the path uses that branch and zero otherwise. Writing <em>d</em> for the vector of observed distances, we obtain the branch lengths by solving</p>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><munder><mi>min</mi><mi>w</mi></munder><msubsup><mrow><mo>‖</mo><mi>Y</mi><mi>w</mi><mo>−</mo><mi>d</mi><mo>‖</mo></mrow><mn>2</mn><mn>2</mn></msubsup><mo>.</mo></math>
-<p>There are two distinct decisions here. Least squares estimates the branch lengths on each candidate tree. Minimum evolution then selects the tree with the smallest sum of those estimates. A tree with the smallest residual sum of squares need not win this second comparison.</p>
+<p>There are two distinct decisions here. Least squares estimates the branch lengths on each candidate phylogeny. Minimum evolution then selects the phylogeny with the smallest sum of those estimates. A phylogeny with the smallest residual sum of squares need not win this second comparison.</p>
 <p><a href="#ref-Kidd1971">Kidd and Sgaramella-Zonta (1971)</a> conjectured that the true phylogeny would be shortest in expectation. <a href="#ref-RzhetskyNei1993">Rzhetsky and Nei (1993)</a> established the result for ordinary least squares with unbiased distance estimates and positive true branch lengths. This guarantee concerns an average over data sets. On a given alignment, unconstrained least squares can even yield negative estimates for individual branches. The choice of estimator also matters for consistency (<a href="#ref-Gascuel2001">Gascuel et al. 2001</a>).</p>
 <h3 id="pauplins-formula">The balanced minimum evolution criterion</h3>
 <p>To see what <a href="#ref-Pauplin2000">Pauplin (2000)</a> changed, consider a branch leading to a group of four taxa. At the next fork one lineage leads to a single taxon and the other to three. How should we average their distances to a taxon outside the group?</p>
@@ -269,12 +271,13 @@ them contradict each other.</p>
 <p class="plate">¼ × 0.12 + ¾ × 0.04 = 0.06</p>
 <p>Pauplin gave equal weight to the two lineages at each fork. Applying this rule recursively within each lineage gives the balanced average.</p>
 <p class="plate">½ × 0.12 + ½ × 0.04 = 0.08</p>
-<p>The word <em>balanced</em> refers to this averaging rule. The two subtrees can differ greatly in size. Each internal vertex on a path contributes a factor of one half. A path of τ edges contains τ − 1 internal vertices, giving the coefficient 2<sup>1−τ</sup> for an unordered pair. Pauplin’s direct calculation formula thus gives the total estimated length from the distances and the topology alone.</p>
+<p>The word <em>balanced</em> refers to this averaging rule. The two lineages can differ greatly in size. Each internal vertex on a path contributes a factor of one half. A path of τ edges contains τ − 1 internal vertices, giving the coefficient 2<sup>1−τ</sup> for an unordered pair. Pauplin’s direct calculation formula thus gives the total estimated length from the distances and the topology alone.</p>
 <h3 id="the-criterion-and-the-problem">From a length formula to an optimization problem</h3>
-<p><a href="#ref-DesperGascuel2002">Desper and Gascuel (2002)</a> used this estimate to compare phylogenies and developed algorithms for balanced minimum evolution. In <a href="#ref-DesperGascuel2004">2004</a> they established the connection with weighted least squares and proved statistical consistency under the corresponding assumptions. The <a href="#definition">BMEP</a> asks for a global minimum of this length over all unrooted binary trees on the given taxa.</p>
-<p>This development also clarified an older method. <a href="#ref-SaitouNei1987">Saitou and Nei (1987)</a> had introduced Neighbor-Joining as a successive approximation to minimum evolution. <a href="#ref-DesperGascuel2005">Desper and Gascuel (2005)</a> showed how its choice of a pair at each step implements a greedy decision for balanced minimum evolution. Once a pair is joined, subsequent steps retain that choice. Finding a globally shortest tree can require reconsidering it. For a detailed interpretation of the algorithm, see <a href="#ref-GascuelSteel2006">Gascuel and Steel (2006)</a>.</p>
+<p><a href="#ref-DesperGascuel2002">Desper and Gascuel (2002)</a> used this estimate to compare phylogenies and developed algorithms for balanced minimum evolution. In <a href="#ref-DesperGascuel2004">2004</a> they established the connection with weighted least squares and proved statistical consistency under the corresponding assumptions. The <a href="#definition">BMEP</a> asks for a global minimum of this length over all unrooted binary topologies on the given taxa.</p>
+<p>This development also clarified an older method. <a href="#ref-SaitouNei1987">Saitou and Nei (1987)</a> had introduced Neighbor-Joining as a successive approximation to minimum evolution. <a href="#ref-DesperGascuel2005">Desper and Gascuel (2005)</a> showed how its choice of a pair at each step implements a greedy decision for balanced minimum evolution. Once a pair is joined, subsequent steps retain that choice. Finding a globally shortest phylogeny can require reconsidering it. For a detailed interpretation of the algorithm, see <a href="#ref-GascuelSteel2006">Gascuel and Steel (2006)</a>.</p>
 <div class="part"><span translate="no">II / </span><span>Trees</span></div>
-<h2 id="anatomy">How many trees are hidden in a distance matrix?</h2>
+<h2 id="anatomy">How many topologies can a phylogeny have?</h2>
+<p>To count topologies, we set the branch lengths aside. The remaining structure <em>U</em> is called an <em>unrooted binary tree</em> in graph theory. Together with the leaf labels <em>φ</em>, it determines the topology of the phylogeny. In the combinatorial arguments that follow, we count these labeled trees.</p>
 <p>Six species give us fifteen measurements. There are 105 ways to connect the six labels by an unrooted binary tree. Yet if we erase the labels and ignore the drawing, only two shapes remain. This distinction between shape and topology matters every time we count solutions.</p>
 <h3>One more leaf</h3>
 <p>Let m count internal vertices. Counting degrees and using the edge count of a tree gives n + 3m = 2(n + m − 1). Hence there are n − 2 internal vertices, 2n − 3 edges and n − 3 internal edges. Subdivide one edge, then attach the new leaf at the subdivision vertex.</p>
