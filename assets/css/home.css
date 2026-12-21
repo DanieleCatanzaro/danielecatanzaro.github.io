@@ -165,3 +165,7 @@ body {font-size:16px}
 #main section li li {font-size:1em}
 #banner .research-question {font-size:16px}
 @media(max-width:979px){:root {--fs-small:15.5px} body, #main section p, #main section li, #banner .content p, #banner .research-question {font-size:15.5px}}
+
+/* Subtitles in a soft coral, a warm partner to the slate and sky blue. */
+#main h4, #main h4 .text-danger, #main .fold > summary, #main .fold > summary h3, #main .fold > summary:hover h3, #main .pub-head h3 {color:var(--c)}
+#main .fold > summary .fold-count {color:var(--muted)}
