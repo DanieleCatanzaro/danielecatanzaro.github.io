@@ -1,0 +1,12 @@
+/* Shared palette and typography for the homepage and BMEP. */
+:root {
+  --bg:#101820; --fg:#e9edf0; --muted:#b4c3ce; --line:#364956;
+  --wash:#172731; --a:#87d8cf; --b:#f6bb79;
+  --reading-serif:Georgia,serif; --reading-ui:system-ui,sans-serif;
+  color-scheme:dark;
+}
+:root.light, :root[data-theme="light"] {
+  --bg:#fffdf9; --fg:#142b39; --muted:#425968; --line:#becfcd;
+  --wash:#eff5f4; --a:#00685f; --b:#964218;
+  color-scheme:light;
+}

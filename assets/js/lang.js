@@ -82,6 +82,28 @@
     }
   }
 
+  // Highlight years in running list text without changing translation keys or markup.
+  function highlightDates() {
+    if (!window.CSS?.highlights || !window.Highlight) return;
+    const dates = new Highlight();
+    for (const item of document.querySelectorAll('section li')) {
+      if (item.querySelector('.pub-year')) continue;
+      const nodes = document.createTreeWalker(item, NodeFilter.SHOW_TEXT);
+      while (nodes.nextNode()) {
+        const node = nodes.currentNode;
+        if (node.parentElement.closest('li') !== item || node.parentElement.closest('a, strong, code')) continue;
+        for (const match of node.data.matchAll(/(?<![\w-])(?:19|20)\d{2}(?:\s*[-–/]\s*(?:(?:19|20)\d{2}|present))?(?!\w|-\d)/g)) {
+          const range = new Range();
+          range.setStart(node, match.index);
+          range.setEnd(node, match.index + match[0].length);
+          dates.add(range);
+        }
+      }
+    }
+    CSS.highlights.set('calendar-years', dates);
+  }
+  highlightDates();
+
   function apply(lang, pack) {
     // Keep the reader at the same point of the page
     const anchor = window.scrollY > 0 && Array.from(document.querySelectorAll('section h2, section h3, section h4, section p, section li')).find(function (e) {
@@ -99,6 +121,7 @@
       translate(document.body, pack);
     }
     root.lang = lang;
+    highlightDates();
     try { localStorage.setItem('bmep-language', lang); } catch (error) { /* the guide in bmep/ opens in the same language */ }
     code.textContent = lang.toUpperCase();
     button.setAttribute('aria-label', (pack ? pack.language : 'Language') + ': ' + lang.toUpperCase());

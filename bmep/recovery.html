@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First the topology, then the branch lengths · Daniele Catanzaro</title><meta name="description" content="Pauplin’s formula lets us compare topologies without computing a separate vector of branch lengths for every candidate. What can we recover after we have chosen one?">
+<link rel="stylesheet" href="reader.css"><script defer src="reader.js"></script>
+<script data-goatcounter="https://danielecatanzaro.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head>
+<body><a class="skip" href="#main">Skip to text</a><nav><div><a class="author" href="../index.html">Daniele Catanzaro</a><a class="brand" href="./">BMEP</a>
+<span class="here">Branch lengths</span><button id="theme" aria-label="Toggle color theme">◐</button><details id="chapters"><summary aria-label="Chapters"><svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M2 4H22 M2 11H22 M2 18H22"/></svg></summary><div><a href="./"><small>01</small>Inference</a><a href="applications.html"><small>02</small>Applications</a><a href="criteria.html"><small>03</small>Criteria</a><a href="distances.html"><small>04</small>Distances</a><a href="compression.html"><small>05</small>Compression</a><a href="additivity.html"><small>06</small>Additivity</a><a href="fitting.html"><small>07</small>Fitting</a><a href="history.html"><small>08</small>History</a><a href="problem.html"><small>09</small>The BMEP</a><a href="statistics.html"><small>10</small>Statistics</a><a href="recovery.html" aria-current="page"><small>11</small>Branch lengths</a><a href="interpretations.html"><small>12</small>Interpretations</a><a href="entropy.html"><small>13</small>Entropy</a><a href="scaling.html"><small>14</small>Symmetric scaling</a><a href="likelihood.html"><small>15</small>Likelihood</a></div></details></div><div class="progress" style="width:73.333%"></div></nav>
+<main id="main"><header><div class="tag">Balanced minimum evolution &nbsp; / &nbsp; 11 of 15</div>
+<h1>First the topology, then the branch lengths</h1><p class="lead">Pauplin’s formula lets us compare topologies without computing a separate vector of branch lengths for every candidate. What can we recover after we have chosen one?</p></header>
+<article>
+<h2>Eliminating the continuous parameters</h2>
+<p>Fix a labeled topology T. The weighted least squares model associated with BME uses a diagonal variance matrix V whose entry for pair ij is proportional to 2<sup>τᵢⱼ</sup>. The unconstrained estimate solves the normal equations</p>
+<div class="eq">(Y<sub>T</sub>ᵀ V⁻¹ Y<sub>T</sub>) ŵ = Y<sub>T</sub>ᵀ V⁻¹ d̂.</div>
+<p>The sum of these estimates is exactly the BME score. Thus we can evaluate the total directly during the search and solve for individual lengths only on the chosen topology. The link concerns a particular weighting scheme. Arbitrary weighted least squares estimators do not inherit all the properties of BME.</p>
+<h2>Recovering a quartet</h2>
+<p>On AB | CD write a, b, c and d for the terminal lengths and x for the internal length. In exact data the difference d<sub>AC</sub> − d<sub>BC</sub> cancels the shared path and leaves a − b. The same is true with D in place of C. Average the two contrasts and combine with a + b = d<sub>AB</sub>.</p>
+<div class="eq">â = d̂<sub>AB</sub>/2 + (d̂<sub>AC</sub> − d̂<sub>BC</sub> + d̂<sub>AD</sub> − d̂<sub>BD</sub>)/4.</div>
+<p>By symmetry the other three terminal estimates follow. The average of the four crossing distances contains the central length once and each terminal length one half of the time. Subtract half the sum of the two within-pair distances to obtain x̂.</p>
+<figure id="branches"></figure>
+<h2>Why a shift can help</h2>
+<p>A finite dissimilarity matrix can violate the triangle inequality. Add the same positive constant c to every off-diagonal entry. Taking c at least as large as the maximum entry of a nonnegative matrix is sufficient for the shifted matrix to be metric. Each side of a triangle gains c, while a two-edge detour gains 2c.</p>
+<p>Every row of BME weights sums to one. In the ordered-pair formula the shift therefore changes every candidate score by the same amount.</p>
+<div class="eq">L<sub>D̂′</sub>(T) = L<sub>D̂</sub>(T) + nc/2.</div>
+<p>The ranking is unchanged. Geometrically, each path uses two terminal branches, so adding c/2 to every terminal length implements the shift. Internal branches stay unchanged. For metric input, the balanced estimates at a BME optimum are nonnegative. Metricity alone does not ensure nonnegativity on every arbitrary topology.</p>
+<h2>Returning to the original scale</h2>
+<p>A shift changes the interpretation of the lengths. After selecting a topology, fit the original distances or undo the terminal increment in the unconstrained estimator. A negative estimate deserves investigation. With finite data it can reflect sampling noise. Persistent negative limits are incompatible with exact nonnegative additivity on the selected topology under a correctly calibrated estimator. They do not identify a unique cause.</p>
+<p>This separates the discrete choice from the continuous estimation problem. We can now return to the same score and ask why it also appears in several apparently unrelated calculations.</p>
+</article>
+<aside><h2>Reading</h2><p><a href="../SitoWebMedia/Articles/1-s2.0-S0377221721006718-main.pdf#page=8">Catanzaro, Frohn, Gascuel &amp; Pesenti (2022), §2.3</a><br><em>A tutorial on the balanced minimum evolution problem</em><br>European Journal of Operational Research 300 (1), 1–19.</p>
+<ul><li>D. Catanzaro. <em>Distance Methods Revisited. Separating structure identification from parameter estimation.</em> Lorentz Center, Leiden, 2026. Slides 16–19.</li><li>
+Pauplin, Yves. 2000. <span>“Direct Calculation of a Tree Length Using a
+Distance Matrix.”</span> <em>Journal of Molecular Evolution</em> 51 (1):
+41–47. <a href="https://doi.org/10.1007/s002390010065">https://doi.org/10.1007/s002390010065</a>.
+</li><li>
+Desper, Richard, and Olivier Gascuel. 2004. <span>“Theoretical
+Foundation of the Balanced Minimum Evolution Method of Phylogenetic
+Inference and Its Relationship to Weighted Least-Squares Tree
+Fitting.”</span> <em>Molecular Biology and Evolution</em> 21 (3):
+587–98. <a href="https://doi.org/10.1093/molbev/msh049">https://doi.org/10.1093/molbev/msh049</a>.
+</li></ul></aside>
+<footer><a href="statistics.html">← Statistics</a><a href="interpretations.html">Next · Interpretations →</a></footer>
+<details class="contents"><summary>All chapters</summary><div><a href="./"><small>01</small>Inference</a><a href="applications.html"><small>02</small>Applications</a><a href="criteria.html"><small>03</small>Criteria</a><a href="distances.html"><small>04</small>Distances</a><a href="compression.html"><small>05</small>Compression</a><a href="additivity.html"><small>06</small>Additivity</a><a href="fitting.html"><small>07</small>Fitting</a><a href="history.html"><small>08</small>History</a><a href="problem.html"><small>09</small>The BMEP</a><a href="statistics.html"><small>10</small>Statistics</a><a href="recovery.html" aria-current="page"><small>11</small>Branch lengths</a><a href="interpretations.html"><small>12</small>Interpretations</a><a href="entropy.html"><small>13</small>Entropy</a><a href="scaling.html"><small>14</small>Symmetric scaling</a><a href="likelihood.html"><small>15</small>Likelihood</a></div></details></main></body></html>

@@ -6,8 +6,9 @@
     </title>
     <script>
       (function () {
-      // Il sito viene sempre caricato in modalità scura.
-      document.documentElement.setAttribute("data-theme", "dark");
+      let theme = "dark";
+      try { if (localStorage.getItem("bmep-light") === "yes") theme = "light"; } catch {}
+      document.documentElement.setAttribute("data-theme", theme);
       })();
     </script>
     <script data-goatcounter="https://danielecatanzaro.goatcounter.com/count"
@@ -496,6 +497,8 @@
         scroll-margin-top: 4.2em;
       }
     </style>
+    <link href="assets/css/reading.css" rel="stylesheet"/>
+    <link href="assets/css/home.css" rel="stylesheet"/>
   </head>
   <body class="is-preload">
     <!-- Wrapper -->
@@ -1711,7 +1714,7 @@
       const toggle = document.getElementById('theme-toggle');
       const icon = toggle.querySelector('i');
 
-      // Nessun ripristino del tema salvato: ogni caricamento parte in modalità scura.
+
 
       function updateIcon() {
         const isDark = root.getAttribute('data-theme') === 'dark';
@@ -1726,7 +1729,7 @@
         const isDark = root.getAttribute('data-theme') === 'dark';
         const next = isDark ? 'light' : 'dark';
         root.setAttribute('data-theme', next);
-        localStorage.setItem('theme', next);
+        try { localStorage.setItem('bmep-light', next === 'light' ? 'yes' : 'no'); } catch {}
         updateIcon();
       });
     })();

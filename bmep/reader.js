@@ -83,3 +83,48 @@ $('theme').onclick=()=>{
  try{localStorage.setItem('bmep-light',light?'yes':'no')}catch{}
 };
 render();
+
+// Illustrations for Distance Methods Revisited.
+pick('compression','Two alignments · four sites',['Singletons','Splits and a constant site'],k=>{
+ const rows=k?['AAAA','AGGA','GAGA','GGAA']:['GAAA','AGAA','AAGA','AAAG'];
+ return table(['Taxon','Sites',...tax],rows.map((r,i)=>[tax[i],'<code>'+r+'</code>',...rows.map(s=>[...s].filter((x,j)=>x!==r[j]).length)]))+out('All six mismatch fractions are ½');
+});
+slider('fourpoint','Central length x · terminal lengths 1',0,40,12,n=>{
+ const x=n/10;
+ return tree(0,{},'ABCD',n>0)+out('x = '+x.toFixed(1)+' · S₁ = 4 · S₂ = S₃ = '+(4+2*x).toFixed(1)+'<br>'+(n?'AB | CD · internal length = '+x.toFixed(1):'Unresolved · the central branch contracts'));
+});
+slider('logdet','Second segment · normalized determinant',1,1000,500,n=>{
+ const x=n/1000;
+ return table(['Segment','Ratio r','−ln r'],[['i to v','0.800',f(-Math.log(.8))],['v to j',x.toFixed(3),f(-Math.log(x))],['i to j',f(.8*x),f(-Math.log(.8*x))]])+out('Sum of segment lengths = '+f(-Math.log(.8)-Math.log(x)));
+});
+slider('fit','Change d̂ AB relative to the decision boundary',-450,75,-300,n=>{
+ const c=2*D[0][2], b=c+.05, a=c+n/1000;
+ const decision=n<0?'AB | CD wins':n>0?'AD | BC wins':'Tie between AB | CD and AD | BC';
+ return table(['Pair sum','Observed value'],[['AB + CD',f(a)],['AC + BD',f(b)],['AD + BC',f(c)]])+out('d̂ AB = '+f(a-D[0][1])+' · '+decision+'<br>Boundary at d̂ AB = '+f(c-D[0][1]));
+});
+slider('branches','Add c to every off-diagonal entry',0,100,30,n=>{
+ const c=n/100,a=D[0][1]/2,x=D[0][2]-2*a;
+ return table(['Length','Original','Shifted'],[['Each terminal',f(a),f(a+c/2)],['Internal',f(x),f(x)],['Total',f(L(0)),f(L(0)+2*c)]])+out('c = '+c.toFixed(2)+' · score increases by '+f(2*c));
+});
+function balance(d){
+ const A=d.map((r,i)=>r.map((v,j)=>i===j?0:2**(-v)));
+ const pi=tax.map(()=>1);
+ for(let k=0;k<500;k++){
+   const sums=A.map((row,i)=>sum(row.map((v,j)=>pi[i]*v*pi[j])));
+   if(Math.max(...sums.map(x=>Math.abs(x-1)))<1e-13)break;
+   sums.forEach((v,i)=>{pi[i]/=Math.sqrt(v)});
+ }
+ const q=A.map((r,i)=>r.map((v,j)=>pi[i]*v*pi[j]));
+ const K=sum(pi.map(Math.log2));
+ const log=orders.map((_,t)=>sum(tax.map((_,i)=>each(i,(a,b)=>g(t,a,b)*Math.log2(q[a][b])))));
+ return {q,K,log,rows:A.map(r=>r.map(v=>v/sum(r)))};
+}
+slider('scaling','Increase d̂ AB by the amount shown',0,200,75,n=>{
+ const d=D.map(r=>r.slice());d[0][1]=d[1][0]+=n/100;
+ const {q,rows}=balance(d);
+ return table(['Weights','A → C','C → A'],[['By row',f(rows[0][2]),f(rows[2][0])],['Symmetric',f(q[0][2]),f(q[2][0])]])+out('Increase = '+(n/100).toFixed(2)+' · each scaled row sums to 1');
+});
+if($('products')){
+ const {K,log}=balance(D);
+ $('products').innerHTML='<figcaption>Original quartet · all candidates</figcaption>'+table(['Split','Product','−½ log₂ ℒ + K','L(T)'],names.map((x,t)=>[x,(2**log[t]).toFixed(6),f(K-log[t]/2),f(L(t))]))+out('K = '+f(K)+' · AB | CD maximizes the product');
+}

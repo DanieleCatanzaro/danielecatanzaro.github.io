@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The likelihood inside BME · Daniele Catanzaro</title><meta name="description" content="The entropy identity compares a distribution supplied by the topology with a distribution supplied by the distances. Can both distributions respect the symmetry of an undirected path?">
+<link rel="stylesheet" href="reader.css"><script defer src="reader.js"></script>
+<script data-goatcounter="https://danielecatanzaro.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head>
+<body><a class="skip" href="#main">Skip to text</a><nav><div><a class="author" href="../index.html">Daniele Catanzaro</a><a class="brand" href="./">BMEP</a>
+<span class="here">Symmetric scaling</span><button id="theme" aria-label="Toggle color theme">◐</button><details id="chapters"><summary aria-label="Chapters"><svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M2 4H22 M2 11H22 M2 18H22"/></svg></summary><div><a href="./"><small>01</small>Inference</a><a href="applications.html"><small>02</small>Applications</a><a href="criteria.html"><small>03</small>Criteria</a><a href="distances.html"><small>04</small>Distances</a><a href="compression.html"><small>05</small>Compression</a><a href="additivity.html"><small>06</small>Additivity</a><a href="fitting.html"><small>07</small>Fitting</a><a href="history.html"><small>08</small>History</a><a href="problem.html"><small>09</small>The BMEP</a><a href="statistics.html"><small>10</small>Statistics</a><a href="recovery.html"><small>11</small>Branch lengths</a><a href="interpretations.html"><small>12</small>Interpretations</a><a href="entropy.html"><small>13</small>Entropy</a><a href="scaling.html" aria-current="page"><small>14</small>Symmetric scaling</a><a href="likelihood.html"><small>15</small>Likelihood</a></div></details></div><div class="progress" style="width:93.333%"></div></nav>
+<main id="main"><header><div class="tag">Balanced minimum evolution &nbsp; / &nbsp; 14 of 15</div>
+<h1>The likelihood inside BME</h1><p class="lead">The entropy identity compares a distribution supplied by the topology with a distribution supplied by the distances. Can both distributions respect the symmetry of an undirected path?</p></header>
+<article>
+<h2>The asymmetry created by normalization</h2>
+<p>Write pᵀᵢⱼ = γᵢⱼ = 2<sup>1−τᵢⱼ</sup>. Kraft’s equality makes each row a distribution, and path symmetry makes each column sum to one too. The data matrix A has entries Aᵢⱼ = 2<sup>−d̂ᵢⱼ</sup> for distinct leaves and zeros on its diagonal. The exponential is applied entry by entry.</p>
+<p>In the previous chapter we divided each row of A by its sum Zᵢ. This is sufficient for the entropy identity. But if Zᵢ and Zⱼ differ, then δᵢⱼ and δⱼᵢ differ even though the observed distance is symmetric. Our original quartet conceals this problem because all four row sums coincide.</p>
+<h2>One multiplier per taxon</h2>
+<p>For n ≥ 3 and finite symmetric distances, A is positive off its diagonal. The symmetric Sinkhorn–Brualdi scaling gives a unique positive diagonal matrix Π with entries πᵢ such that</p>
+<div class="eq">Q = Π A Π, &nbsp; Q1 = 1.</div>
+<p>Here Q denotes a matrix. We use K below for the additive offset. By symmetry Q is doubly stochastic. Its entries satisfy qᵢⱼ = πᵢ Aᵢⱼ πⱼ. Change the observed distance between A and B below to break the original symmetry of the row sums.</p>
+<figure id="scaling"></figure>
+<details><summary>Why does the scaling exist and why is it unique here?</summary><p>Set uᵢ = ln πᵢ. Minimize ∑<sub>i&lt;j</sub> Aᵢⱼ exp(uᵢ + uⱼ) − ∑ᵢ uᵢ. Its gradient is the vector of scaled row sums minus one. Its second derivative in direction v is a positive weighted sum of (vᵢ + vⱼ)². On a complete graph with at least three vertices these sums can all vanish only for v = 0.</p><p>Write ∑ᵢ uᵢ as ∑<sub>i&lt;j</sub> (uᵢ + uⱼ)/(n − 1). Each summand of the resulting objective is bounded below and grows without bound in either tail of its pair sum. Bounded pair sums imply bounded coordinates by considering triples. A minimum therefore exists, and strict convexity gives uniqueness.</p></details>
+<h2>Why the optimum is unaffected</h2>
+<p>For i ≠ j, put sᵢⱼ = −log₂ qᵢⱼ. In distance coordinates scaling subtracts a term at each endpoint.</p>
+<div class="eq">sᵢⱼ = d̂ᵢⱼ − log₂ πᵢ − log₂ πⱼ.</div>
+<p>This generalizes the <a href="recovery.html">terminal shift</a>. Since every row and column of pᵀ sums to one, each log multiplier contributes exactly once to the difference between the two scores.</p>
+<div class="eq">K = ∑ᵢ log₂ πᵢ</div>
+<div class="eq">L(T) = ½ ∑ᵢ H(pᵀᵢ, qᵢ) + K.</div>
+<h2>From a sum to a product</h2>
+<p>Using the definition of cross-entropy, collect the logarithms into one product over ordered pairs.</p>
+<div class="eq">ℒ<sub>D̂</sub>(T) = ∏ᵢ ∏<sub>j≠i</sub> qᵢⱼ<sup>pᵀᵢⱼ</sup></div>
+<div class="eq">L(T) = −½ log₂ ℒ<sub>D̂</sub>(T) + K.</div>
+<p>The maximizing topology for this weighted product is exactly the minimizing topology for BME. The relative score of two candidates is especially simple. A length difference Δ gives a product ratio 2<sup>−2Δ</sup> on the chosen distance scale.</p>
+<figure id="products"></figure>
+<h2>What the word likelihood means here</h2>
+<p>The lecture calls this a maximum-likelihood reading of BME on distances. The product has the form of a likelihood with fractional counts. The exponents vary with the proposed topology, while the factors qᵢⱼ are fixed by the data. The algebra establishes an exact equivalence of optimization criteria.</p>
+<p>To interpret this product as a sampling density for D̂ given T one must additionally specify an observation model and account for its normalization. To interpret it as a probability of T given D̂ would require a distribution over topologies. Neither assertion follows from the product alone. This is where comparison with the conventional likelihood of an alignment becomes illuminating.</p>
+</article>
+<aside><h2>Reading</h2><p><a href="../SitoWebMedia/Articles/1-s2.0-S0377221721006718-main.pdf#page=16">Catanzaro, Frohn, Gascuel &amp; Pesenti (2022), §5</a><br><em>A tutorial on the balanced minimum evolution problem</em><br>European Journal of Operational Research 300 (1), 1–19.</p>
+<ul><li>D. Catanzaro. <em>Distance Methods Revisited. Separating structure identification from parameter estimation.</em> Lorentz Center, Leiden, 2026. Slides 20–21.</li><li>
+Catanzaro, Daniele, Martin Frohn, and Raffaele Pesenti. 2020. <span>“An
+Information Theory Perspective on the Balanced Minimum Evolution
+Problem.”</span> <em>Operations Research Letters</em> 48: 362–67. <a href="https://doi.org/10.1016/j.orl.2020.04.010">https://doi.org/10.1016/j.orl.2020.04.010</a>.
+</li></ul></aside>
+<footer><a href="entropy.html">← Entropy</a><a href="likelihood.html">Next · Likelihood →</a></footer>
+<details class="contents"><summary>All chapters</summary><div><a href="./"><small>01</small>Inference</a><a href="applications.html"><small>02</small>Applications</a><a href="criteria.html"><small>03</small>Criteria</a><a href="distances.html"><small>04</small>Distances</a><a href="compression.html"><small>05</small>Compression</a><a href="additivity.html"><small>06</small>Additivity</a><a href="fitting.html"><small>07</small>Fitting</a><a href="history.html"><small>08</small>History</a><a href="problem.html"><small>09</small>The BMEP</a><a href="statistics.html"><small>10</small>Statistics</a><a href="recovery.html"><small>11</small>Branch lengths</a><a href="interpretations.html"><small>12</small>Interpretations</a><a href="entropy.html"><small>13</small>Entropy</a><a href="scaling.html" aria-current="page"><small>14</small>Symmetric scaling</a><a href="likelihood.html"><small>15</small>Likelihood</a></div></details></main></body></html>

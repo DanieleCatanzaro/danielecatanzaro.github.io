@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What if no phylogeny fits exactly? · Daniele Catanzaro</title><meta name="description" content="Even if the population matrix is additive, six estimated distances from a finite alignment rarely satisfy an exact equality. We now need a rule for choosing among imperfect explanations.">
+<link rel="stylesheet" href="reader.css"><script defer src="reader.js"></script>
+<script data-goatcounter="https://danielecatanzaro.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head>
+<body><a class="skip" href="#main">Skip to text</a><nav><div><a class="author" href="../index.html">Daniele Catanzaro</a><a class="brand" href="./">BMEP</a>
+<span class="here">Fitting</span><button id="theme" aria-label="Toggle color theme">◐</button><details id="chapters"><summary aria-label="Chapters"><svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M2 4H22 M2 11H22 M2 18H22"/></svg></summary><div><a href="./"><small>01</small>Inference</a><a href="applications.html"><small>02</small>Applications</a><a href="criteria.html"><small>03</small>Criteria</a><a href="distances.html"><small>04</small>Distances</a><a href="compression.html"><small>05</small>Compression</a><a href="additivity.html"><small>06</small>Additivity</a><a href="fitting.html" aria-current="page"><small>07</small>Fitting</a><a href="history.html"><small>08</small>History</a><a href="problem.html"><small>09</small>The BMEP</a><a href="statistics.html"><small>10</small>Statistics</a><a href="recovery.html"><small>11</small>Branch lengths</a><a href="interpretations.html"><small>12</small>Interpretations</a><a href="entropy.html"><small>13</small>Entropy</a><a href="scaling.html"><small>14</small>Symmetric scaling</a><a href="likelihood.html"><small>15</small>Likelihood</a></div></details></div><div class="progress" style="width:46.667%"></div></nav>
+<main id="main"><header><div class="tag">Balanced minimum evolution &nbsp; / &nbsp; 07 of 15</div>
+<h1>What if no phylogeny fits exactly?</h1><p class="lead">Even if the population matrix is additive, six estimated distances from a finite alignment rarely satisfy an exact equality. We now need a rule for choosing among imperfect explanations.</p></header>
+<article>
+<h2>From a matrix to a decision</h2>
+<p>Return to the four sequences in the <a href="distances.html">distance experiment</a>. Their symmetry happened to give equal crossing sums. Increase the estimate for A and C by 0.05, as a simple model of sampling error. Now vary the distance between A and B. The two crossing sums remain fixed and unequal. Watch what happens to the four-point condition and to the smallest pair sum.</p>
+<figure id="fit"></figure>
+<p>Breaking an exact equality need not change which split has the smallest sum. There is a whole region of matrices for which the same choice wins. At the boundary, AB | CD and AD | BC tie. Just beyond it, AD | BC wins.</p>
+<h2>Where the two decisions enter</h2>
+<p>For a fixed topology T, each branch contributes its length to every path crossing it. Write Y<sub>T</sub> for the matrix of zeros and ones that records those incidences. As the vector w ranges over nonnegative branch lengths, the attainable distance vectors form a cone.</p>
+<div class="eq">C<sub>T</sub> = { Y<sub>T</sub>w &nbsp; | &nbsp; w ≥ 0 }.</div>
+<p>A fitting rule takes a point D̂ in the space of dissimilarities and returns a topology together with estimates of its branch lengths. To keep the geometry clear, distinguish the cone of exact fits from the larger region of observations for which a rule selects T. On a tie boundary we must specify how to choose among minimizers.</p>
+<h2>Two ways to compare candidates</h2>
+<strong>Least squares.</strong> Project the observed distance vector onto each cone in the ordinary Euclidean metric. Compare the squared residuals. The closest cone supplies the selected topology and the projection gives its fitted distances.
+<strong>Minimum evolution.</strong> Specify a branch-length estimator for each topology. Add the estimated lengths and compare the totals. A least squares estimator may be used in the first step even though the final comparison concerns total length. Constraints on branch lengths can alter the estimate.
+<h2>Three conditions for reliable inference</h2>
+<ol><li><strong>Identifiability.</strong> The population distances encode the true topology. Additivity with positive internal lengths is sufficient.</li><li><strong>Consistent estimation.</strong> With more sites, the estimated matrix approaches those distances in probability.</li><li><strong>Stability.</strong> Every matrix in some neighborhood of the population distances leads the rule to select the true topology.</li></ol>
+<p>The second condition eventually puts the observations inside the neighborhood of the third with probability approaching one. The topology then stabilizes, while the numerical branch estimates can still vary. They converge if the estimator on that topology is continuous at the population distances and returns the correct lengths there.</p>
+<p>This distinction explains why a method can be statistically reliable without estimating every evolutionary parameter before choosing a topology. We can now ask how minimum evolution acquired a length estimator with exactly this advantage.</p>
+</article>
+<aside><h2>Reading</h2><p><a href="../SitoWebMedia/Articles/1-s2.0-S0377221721006718-main.pdf#page=6">Catanzaro, Frohn, Gascuel &amp; Pesenti (2022), §2.2</a><br><em>A tutorial on the balanced minimum evolution problem</em><br>European Journal of Operational Research 300 (1), 1–19.</p>
+<ul><li>D. Catanzaro. <em>Distance Methods Revisited. Separating structure identification from parameter estimation.</em> Lorentz Center, Leiden, 2026. Slides 11–15.</li><li>
+Cavalli-Sforza, L. L., and A. W. F. Edwards. 1967. <span>“Phylogenetic
+Analysis: Models and Estimation Procedures.”</span> <em>Evolution</em>
+21 (3): 550–70. <a href="https://doi.org/10.2307/2406616">https://doi.org/10.2307/2406616</a>.
+</li><li>
+Rzhetsky, Andrey, and Masatoshi Nei. 1993. <span>“Theoretical Foundation
+of the Minimum-Evolution Method of Phylogenetic Inference.”</span>
+<em>Molecular Biology and Evolution</em> 10: 1073–95. <a href="https://doi.org/10.1093/oxfordjournals.molbev.a040056">https://doi.org/10.1093/oxfordjournals.molbev.a040056</a>.
+</li></ul></aside>
+<footer><a href="additivity.html">← Additivity</a><a href="history.html">Next · History →</a></footer>
+<details class="contents"><summary>All chapters</summary><div><a href="./"><small>01</small>Inference</a><a href="applications.html"><small>02</small>Applications</a><a href="criteria.html"><small>03</small>Criteria</a><a href="distances.html"><small>04</small>Distances</a><a href="compression.html"><small>05</small>Compression</a><a href="additivity.html"><small>06</small>Additivity</a><a href="fitting.html" aria-current="page"><small>07</small>Fitting</a><a href="history.html"><small>08</small>History</a><a href="problem.html"><small>09</small>The BMEP</a><a href="statistics.html"><small>10</small>Statistics</a><a href="recovery.html"><small>11</small>Branch lengths</a><a href="interpretations.html"><small>12</small>Interpretations</a><a href="entropy.html"><small>13</small>Entropy</a><a href="scaling.html"><small>14</small>Symmetric scaling</a><a href="likelihood.html"><small>15</small>Likelihood</a></div></details></main></body></html>

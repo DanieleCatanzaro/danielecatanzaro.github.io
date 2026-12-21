@@ -1,0 +1,41 @@
+:root[data-theme] {
+  --font-serif:var(--reading-serif);
+  --font-sans:var(--reading-ui);
+  --c-bg:var(--bg); --c-surface:var(--wash); --c-bg-alt:var(--wash);
+  --c-heading:var(--fg); --c-text:var(--fg); --c-text-muted:var(--muted);
+  --c-nav:var(--a); --c-accent:var(--a); --c-accent-hover:var(--b);
+  --border-strong:var(--line); --border-soft:var(--line);
+  --c-code-bg:var(--wash); --c-code-border:var(--line);
+}
+body {font:18px/1.68 var(--reading-serif)}
+#main>.inner {max-width:1220px;margin:auto}
+#header {border-color:var(--line);border-width:1px}
+.top-nav, .top-nav .nav-links a, .lang-button, .lang-button:hover,
+.fold>summary, .pub-year, .talk-date, .page-footer, .pub-note {
+  font-family:var(--reading-ui);
+}
+.top-nav {font-size:15px;min-height:64px}
+.top-nav .nav-links a, .lang-button {font-weight:500}
+html[data-theme] .top-nav .nav-links a[aria-current] {color:var(--b);box-shadow:none}
+#banner h1 {letter-spacing:-.035em;line-height:1.08}
+#banner h3 {line-height:1.45;color:var(--muted)}
+#banner .research-question {border-color:var(--b);font-style:normal;font-size:1.21em;line-height:1.45}
+h2,h3 {letter-spacing:-.014em;text-wrap:balance}
+header.major> :last-child {border-bottom:1px solid var(--line)}
+#main section p {margin-bottom:1.2em}
+#main .pub-list p {margin:0}
+#main a:not(.button,.icon,.pub-title,.image) {border-bottom:0}
+#main article a:not(.button,.icon), #main section p a:not(.button,.icon) {text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.pub-title {color:var(--a)}
+.pub-year,.talk-date {color:var(--b);font-size:.92em;font-weight:600;font-variant-numeric:tabular-nums}
+.pub-note {font-size:15px}
+::highlight(calendar-years) {color:var(--b)}
+@media(max-width:979px){
+  body {font-size:17px}
+  .top-nav {min-height:0}
+  .top-nav .nav-links a {font-size:16px}
+}
+@media(min-width:980px) and (max-width:1150px){
+  .top-nav {gap:.9em;font-size:14px}
+  .top-nav .nav-links {gap:1em}
+}
