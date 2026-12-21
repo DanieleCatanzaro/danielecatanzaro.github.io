@@ -6,7 +6,7 @@
   color-scheme:dark;
 }
 :root.light, :root[data-theme="light"] {
-  --bg:#e3e8ec; --fg:#1f2d38; --muted:#465764; --line:#bccad4;
-  --wash:#d8dfe5; --panel:#e9edf0; --c:#ad5c2c; --a:#285d76; --b:#a9592a;
+  --bg:#ebe6dc; --fg:#1f2d38; --muted:#465764; --line:#d0c7b7;
+  --wash:#e3ddd1; --panel:#f3efe7; --c:#ad5c2c; --a:#285d76; --b:#a9592a;
   color-scheme:light;
 }
