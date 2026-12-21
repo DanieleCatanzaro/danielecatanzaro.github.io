@@ -1,4 +1,7 @@
 @import url("../assets/css/reading.css");
+@font-face{font-family:"Guide Serif";src:url(fonts/guide-serif-roman.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Guide Serif";src:url(fonts/guide-serif-italic.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+:root,:root.light,:root[data-theme="light"]{--reading-serif:"Guide Serif",Georgia,serif}
 *{box-sizing:border-box}
 :root{scroll-padding-top:6rem}
 body{margin:0;color:var(--fg);background:var(--bg);font:18px/1.68 var(--reading-serif)}
@@ -29,7 +32,7 @@ button:hover,button[aria-pressed=true]{border-color:var(--a);color:var(--a)}
 .controls,footer{display:flex;flex-wrap:wrap;gap:.45em;justify-content:space-between;align-items:center}
 .controls{justify-content:center;margin:.6rem 0}
 svg{display:block;margin:auto;max-width:100%}figure svg{width:min(100%,480px)}svg text{fill:var(--fg);text-anchor:middle;font:bold 17px system-ui}
-.eq{font:1.15em/1.6 Georgia;text-align:center;padding:8px;color:var(--a);overflow:auto}
+.eq{font:1.15em/1.6 var(--reading-serif);text-align:center;padding:8px;color:var(--a);overflow:auto}
 aside,footer,.contents,article details{border-top:1px solid var(--line);padding:1.25rem 0;margin-top:1.4rem}
 aside{color:var(--muted);overflow-wrap:anywhere}aside h2{margin:0}aside li{margin:.65em 0}aside ul{padding-left:1.2em}
 .contents div{display:grid;grid-template-columns:1fr 1fr}
@@ -40,3 +43,5 @@ output{color:var(--b);display:block;text-align:center;margin-top:1em;font-weight
 @media(max-width:600px){body{font-size:17px}.here{display:none}.brand{margin-right:auto;padding-left:9px}nav>div:first-child{gap:7px}.author{font-size:16px}figure{font-size:13px;margin-inline:-2vw}.contents div{display:block}td button{padding:.35em .1em}.dna{letter-spacing:0}.eq{font-size:1.05em}footer{font-size:13px}}
 @media print{nav,footer,.contents{display:none}figure{break-inside:avoid}}
 @media(max-width:390px){.dna{font-size:clamp(13px,4.4vw,16px)}td{padding:4px 1px}#matrix td button{font-size:11px}}
+
+article,.eq{font-variant-numeric:lining-nums}
