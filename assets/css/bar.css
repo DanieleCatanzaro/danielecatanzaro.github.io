@@ -33,3 +33,8 @@
 /* On iPhone, Safari lets the page scroll under the status bar, above this bar:
    carry the bar's background upward so no text shows there. Width is unchanged. */
 .site-bar::before {content:"";position:absolute;left:0;right:0;bottom:100%;height:160px;background:var(--bg);pointer-events:none}
+/* The page runs under the iPhone status bar (viewport-fit=cover): the bar starts at the very
+   top edge and pads itself below the status bar, so no text can show above it. */
+.site-bar {padding-top:env(safe-area-inset-top,0px)}
+.site-bar .progress {top:calc(62px + env(safe-area-inset-top,0px))}
+body {padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
