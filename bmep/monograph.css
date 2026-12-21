@@ -1,0 +1,85 @@
+:root{--accent:#ae4534}
+html[data-theme=dark]{--water:#82c3dc;--start:#f2a490;--accent:#f2a490}
+.bar{gap:1.4rem}
+.bar a{margin-right:auto}
+.bar button{font-size:.87rem}
+.hero{border-bottom:1px solid var(--line);padding-bottom:2.4rem}
+.eyebrow,.part,.page nav h3{font:600 .76rem/1.5 var(--sans);text-transform:uppercase;letter-spacing:.11em;color:var(--water)}
+.eyebrow{margin-bottom:1rem}
+.lede{color:var(--accent);font-family:var(--slab)}
+.hint,.by,.experiment p{font-size:.9rem;line-height:1.6}
+.walk .hint{max-width:48ch;margin:0 auto 1rem;text-align:center}
+.jump,.tools{display:flex;flex-wrap:wrap;gap:.8rem 1.3rem;font-size:.95rem;align-items:center}
+.page{grid-template-columns:15rem minmax(0,46rem);gap:clamp(2rem,6vw,6rem)}
+.page nav{font-size:.9rem;scrollbar-width:thin;padding-right:.7rem}
+.page nav h3{margin:1.1rem 0 .45rem}
+.page nav a{display:block;border-left:2px solid transparent;padding:.1rem 0 .1rem .7rem}
+.page nav li{margin:0 0 .25rem}
+.page nav a[aria-current]{border-color:var(--start);color:var(--head);font-weight:bold;background:var(--hero)}
+.part{margin-top:4.2rem;border-top:2px solid var(--water);padding-top:1.15rem}
+.part:first-child{margin:0}
+.part+h2{margin-top:.6rem;scroll-margin-top:4rem}
+.resultbox,.experiment{margin:1.6rem 0;background:var(--hero);padding:1.3rem 1.45rem;border-left:3px solid var(--water)}
+.resultbox{border-color:var(--accent)}
+.resultbox>b{display:block;color:var(--accent);font:700 1.1rem var(--slab)}
+.resultbox>a{font-size:.87rem}
+.resultbox p,.experiment p,details p{margin:1rem 0 0}
+.formula{text-align:center;overflow:auto;padding:.45rem 0;font:1.25rem/1.7 "Cambria Math",serif;color:var(--head)}
+details{padding:.8rem 0;border-block:1px solid var(--line);margin:1rem 0 1.6rem}
+summary{font-weight:600;cursor:pointer;color:var(--water)}
+pre{white-space:pre-wrap;font-size:.91rem}
+.experiment select{display:block;padding:.42rem;border:1px solid var(--line);background:var(--bg);max-width:100%}
+.experiment label{font-size:.88rem}
+.experiment svg{display:block;width:100%;margin:1rem auto;max-width:34rem}
+.experiment .matrix{min-width:0;font: .9rem/1.4 ui-monospace,monospace}
+.matrix :is(th,td){text-align:center;padding:.45rem .3rem}
+.matrix th{color:var(--water)}
+.source{background:var(--soft)}
+.matrix .diag{color:var(--accent)}
+#eigs,#chart{font-variant-numeric:tabular-nums}
+#chart table{table-layout:fixed;margin:1rem 0;font-size:.9rem}
+#chart :is(td,th):first-child{width:3.3rem}
+.barPlot{height:.42rem;background:var(--water);margin-top:.25rem}
+.barPlot.bb{background:var(--start)}
+#slope{width:100%;accent-color:var(--water)}
+@media(max-width:60rem){
+ .page{grid-template-columns:minmax(0,1fr)}
+ .page nav{padding:0}
+ .page nav li{break-inside:avoid}
+}
+@media(max-width:36rem){
+ .bar{gap:.7rem;font-size:.85rem}
+ .bar button{font-size:.74rem}
+ .hero h1{font-size:1.85rem}
+ .experiment,.resultbox{padding:1rem .75rem}
+ .experiment .matrix{font-size:.72rem}
+ .matrix :is(th,td){padding:.4rem .1rem}
+ #chart :is(td,th){padding-right:.3rem;overflow-wrap:anywhere}
+ .page nav ul{columns:1}
+}
+@page{size:A4;margin:16mm}
+@media print{
+ html[data-theme]{--bg:white;--ink:#17232a;--head:#10151a;--hero:white;--water:#266478;--accent:#a43b25;--start:#a43b25;--line:#adb7be;color-scheme:light}
+ html body{font-size:10pt;line-height:1.45}
+ .hero,.page{display:block;padding:0}
+ .bar,.jump,.tools,.hint,#slope,.experiment label,nav,.skip{display:none!important}
+ .hero h1{font-size:28pt}
+ .hero svg,.experiment svg{max-height:60mm}
+ h2,h3,summary,.part{break-after:avoid}
+ h2,h3,.resultbox,.formula,.csl-entry,tr,.matrix,svg{break-inside:avoid}
+ .part{break-before:page;margin-top:0}
+ .tw,.eq{overflow:visible}
+ .tw table,#chart table,.matrix{min-width:0!important;font-size:8pt!important}
+ td,th{padding:.25rem}
+ a{color:inherit;text-decoration:none}
+}
+@media(min-width:61rem){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hero h1{font-size:clamp(2rem,3.55vw,3rem)}
+}
+@media print{
+  .page .solver{display:block;background:white;padding:0}
+  .solver .rank,.solver .grid,.solver label,.bar{display:none}
+  .solver .result{display:block}
+  #tree5{max-height:48mm}
+}
