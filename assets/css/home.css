@@ -210,3 +210,4 @@ html[data-theme="dark"] #banner > .content > header h1 {color:#f0ede6}
 #banner .content .research-question {font-size:20px;line-height:1.42;margin:1.1em 0 1.3em}
 @media(max-width:979px){#banner .content .research-question {font-size:19px}}
 @media(max-width:480px){#banner .content .research-question {font-size:18px}}
+.dani-pic picture {display:contents}
