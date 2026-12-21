@@ -211,3 +211,9 @@ html[data-theme="dark"] #banner > .content > header h1 {color:#f0ede6}
 @media(max-width:979px){#banner .content .research-question {font-size:19px}}
 @media(max-width:480px){#banner .content .research-question {font-size:18px}}
 .dani-pic picture {display:contents}
+/* Phone: tighter opening, so the guiding question comes up sooner. */
+@media(max-width:736px){
+  #banner > .image.dani-pic {margin-bottom:20px}
+  #banner > .content > header h1 {margin-bottom:0}
+  #banner > .content > header h3 {margin-top:10px}
+}
