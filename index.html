@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="en">
   <head>
     <title>
       Daniele Catanzaro's Webpage
@@ -65,6 +65,16 @@
           -webkit-transform: none !important;
         }
 
+        .top-nav::before {
+          content: "";
+          position: absolute;
+          inset: -0.5em -0.7em;
+          z-index: -1;
+          border-radius: var(--radius);
+          background: var(--c-bg);
+          opacity: 0.94;
+        }
+
         .top-nav .nav-links {
           position: absolute;
           top: calc(100% + 0.45em);
@@ -124,14 +134,19 @@
           display: none;
         }
 
-        .top-nav .theme-toggle {
+        .top-nav .lang-menu {
           order: 2;
+          margin-left: auto;
+        }
+
+        .top-nav .theme-toggle {
+          order: 3;
         }
 
         .top-nav .nav-links {
           display: flex;
           align-items: center;
-          gap: clamp(1.1em, 2.4vw, 2.3em);
+          gap: clamp(1.1em, 4vw - 1.4em, 2.3em);
         }
 
         .top-nav .nav-links > a,
@@ -181,7 +196,9 @@
       }
 
       .sub-toggle,
-      .sub-toggle:hover {
+      .sub-toggle:hover,
+      .lang-button,
+      .lang-button:hover {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -198,6 +215,7 @@
       }
 
       .sub-toggle::before,
+      .lang-button::before,
       .fold > summary::before {
         content: "";
         flex: none;
@@ -209,12 +227,69 @@
         transition: transform 0.2s ease;
       }
 
-      .sub-toggle::before {
+      .sub-toggle::before,
+      .lang-button::before {
         margin-top: -0.25em;
+      }
+
+      /* Language menu */
+      .lang-menu {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .lang-button,
+      .lang-button:hover {
+        gap: 0.55em;
+        width: auto;
+        padding: 0 0.2em;
+        font-family: var(--font-serif);
+        font-size: 1em;
+        font-weight: var(--fw-heading);
+        letter-spacing: 0;
+        color: var(--c-heading) !important;
+      }
+
+      .lang-button::before {
+        order: 2;
+      }
+
+      .lang-list {
+        position: absolute;
+        top: calc(100% + 0.6em);
+        right: 0;
+        display: none;
+        padding: 0.5em 0;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        background: var(--c-bg-alt);
+        box-shadow: 0 0.9em 2.2em rgba(0, 0, 0, 0.35);
+      }
+
+      .lang-menu.open .lang-list {
+        display: block;
+      }
+
+      .top-nav .lang-list a {
+        display: block;
+        padding: 0.35em 1.3em;
+        font-weight: var(--fw-strong);
+        white-space: nowrap;
+      }
+
+      .top-nav .lang-list a[aria-current] {
+        color: var(--c-accent);
+      }
+
+      .top-nav .lang-list a:hover,
+      .top-nav .lang-list a:focus-visible {
+        background: var(--c-bg);
       }
 
       .top-nav a:focus-visible,
       .sub-toggle:focus-visible,
+      .lang-button:focus-visible,
       .fold-all:focus-visible,
       .fold > summary:focus-visible {
         outline: 2px solid var(--c-accent);
@@ -323,6 +398,11 @@
         gap: 1.5em;
       }
 
+      .fold-all[aria-expanded="true"] .when-closed,
+      .fold-all[aria-expanded="false"] .when-open {
+        display: none;
+      }
+
       .fold-all,
       .fold-all:hover {
         flex: none;
@@ -426,6 +506,15 @@
           <!-- Header -->
           <header id="header">
             <nav class="top-nav" aria-label="Main navigation">
+              <div class="lang-menu" id="lang-menu" translate="no">
+                <button type="button" class="lang-button" aria-label="Language: EN" aria-expanded="false" aria-controls="lang-list"><span>EN</span></button>
+                <div class="lang-list" id="lang-list">
+                  <a href="?lang=en" lang="en" hreflang="en" aria-current="true">English</a>
+                  <a href="?lang=fr" lang="fr" hreflang="fr">Français</a>
+                  <a href="?lang=it" lang="it" hreflang="it">Italiano</a>
+                  <a href="?lang=es" lang="es" hreflang="es">Español</a>
+                </div>
+              </div>
               <a class="theme-toggle" href="#" id="theme-toggle" aria-label="Toggle dark mode">
                 <i class="icon solid fa-moon"></i>
               </a>
@@ -640,7 +729,7 @@
                       <span class="pub-year">2022</span>
                       <div>
                         <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/cd47e044845972d1fb235853734a22e8563df1a7/SitoWebMedia/Articles/1-s2.0-S0377221721006718-main.pdf">A Tutorial on the Balanced Minimum Evolution Problem</a>
-                        <p class="pub-ref">D. Catanzaro, M. Frohn, O. Gascuel, and R. Pesenti. <em>European Journal of Operational Research</em>, 300(1), 1-19. (Invited article)</p>
+                        <p class="pub-ref">D. Catanzaro, M. Frohn, O. Gascuel, and R. Pesenti. <em>European Journal of Operational Research</em>, 300(1), 1-19. <span>(Invited article)</span></p>
                         <p class="pub-note">Introduces the BMEP and presents the state of the art, the main results achieved so far, and the challenges that remain open.</p>
                       </div>
                     </li>
@@ -692,7 +781,7 @@
                 <h3>
                   Publications by Research Area
                 </h3>
-                <button type="button" class="fold-all" aria-expanded="true" hidden>Hide all</button>
+                <button type="button" class="fold-all" aria-expanded="true" hidden><span class="when-open">Hide all</span><span class="when-closed">Show all</span></button>
               </div>
               <div class="fold-group">
               <details class="fold" id="trees-and-networks" open>
@@ -752,7 +841,7 @@
                       <span class="pub-year">2022</span>
                       <div>
                         <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/cd47e044845972d1fb235853734a22e8563df1a7/SitoWebMedia/Articles/1-s2.0-S0377221721006718-main.pdf">A Tutorial on the Balanced Minimum Evolution Problem</a>
-                        <p class="pub-ref">D. Catanzaro, M. Frohn, O. Gascuel, and R. Pesenti. <em>European Journal of Operational Research</em>, 300(1): 1–19. (Invited article)</p>
+                        <p class="pub-ref">D. Catanzaro, M. Frohn, O. Gascuel, and R. Pesenti. <em>European Journal of Operational Research</em>, 300(1): 1–19. <span>(Invited article)</span></p>
                       </div>
                     </li>
                     <li>
@@ -1164,7 +1253,7 @@
                   <li><span class="pub-year">2026</span> <div>24th Conference of the International Federation of Operational Research Societies (IFORS 2026), Vienna, Austria, <span class="talk-date">July 12-17</span>.</div></li>
                   <li><span class="pub-year">2026</span> <div>Phylogenetics Workshop, Lorentz Centre, University of Leiden, the Netherlands, <span class="talk-date">June 29 - July 3</span>.</div></li>
                   <li><span class="pub-year">2025</span> <div>Mixed Integer Programming Workshop (MIP 2025), University of Minnesota, Minneapolis, <span class="talk-date">June 2-6</span>.</div></li>
-                  <li><span class="pub-year">2024</span> <div>Algorithmic Advances and Implementation Challenges: Developing Practical Tools for Phylogenetic Inference, ICERM, Brown University, Rhode Island, <span class="talk-date">November 18-22</span> (video).</div></li>
+                  <li><span class="pub-year">2024</span> <div>Algorithmic Advances and Implementation Challenges: Developing Practical Tools for Phylogenetic Inference, ICERM, Brown University, Rhode Island, <span class="talk-date">November 18-22</span> <span>(video)</span>.</div></li>
                   <li><span class="pub-year">2024</span> <div>25th International Symposium on Mathematical Programming (ISMP 2024), Montreal, Canada, <span class="talk-date">July 21-26</span>.</div></li>
                   <li><span class="pub-year">2024</span> <div>International Symposium on Combinatorial Optimization (ISCO 2024), Tenerife, <span class="talk-date">May 22-24</span>.</div></li>
                   <li><span class="pub-year">2023</span> <div>Sumner Workshop 2023 on Phylogenomics and Evolutionary Networks, Christchurch, New Zealand, <span class="talk-date">February 13-16</span>.</div></li>
@@ -1172,7 +1261,7 @@
                   <li><span class="pub-year">2022</span> <div>Cargese Workshop on Combinatorial Optimization, Cargese, France, <span class="talk-date">September 19-23</span>.</div></li>
                   <li><span class="pub-year">2022</span> <div>32nd European Conference on Operations Research (EURO 2022), Espoo, Finland, <span class="talk-date">July 3-6</span>.</div></li>
                   <li><span class="pub-year">2022</span> <div>Mathematical and Computational Evolutionary Biology (MCEB 2022), Chateau d’Oex, Switzerland, <span class="talk-date">June 26-30</span>.</div></li>
-                  <li><span class="pub-year">2022</span> <div>International Symposium on Combinatorial Optimization (ISCO 2022), held online, <span class="talk-date">May 18-20</span>.</div></li>
+                  <li><span class="pub-year">2022</span> <div>International Symposium on Combinatorial Optimization (ISCO 2022), <span>held online</span>, <span class="talk-date">May 18-20</span>.</div></li>
                 </ul>
                 <details class="fold" open>
                   <summary><h4>Earlier conferences and workshops, 2005-2019 <span class="fold-count">(23)</span></h4></summary>
@@ -1184,13 +1273,13 @@
                   <li><span class="pub-year">2016</span> <div>30th Annual Conference of the Belgian Operations Research Society, Louvain la Neuve, Belgium, <span class="talk-date">January 28-29</span>.</div></li>
                   <li><span class="pub-year">2015</span> <div>22nd International Symposium on Mathematical Programming (ISMP 2015), Pittsburgh, PA, <span class="talk-date">July 12-17</span>.</div></li>
                   <li><span class="pub-year">2013</span> <div>26th European Conference on Operational Research (EURO) 2013, Rome, Italy, <span class="talk-date">July 1-4</span>.</div></li>
-                  <li><span class="pub-year">2012</span> <div>Journées Graphes et Algorithmes 2012 (JGA), Clermont-Ferrand, France, <span class="talk-date">November 14-16</span>. Invited Talk.</div></li>
-                  <li><span class="pub-year">2012</span> <div>2nd Bio-Optimization Workshop: Optimization techniques applied to biology, Lisbon, Portugal, <span class="talk-date">September 22</span>. Plenary Talk.</div></li>
+                  <li><span class="pub-year">2012</span> <div>Journées Graphes et Algorithmes 2012 (JGA), Clermont-Ferrand, France, <span class="talk-date">November 14-16</span>. <span>Invited Talk.</span></div></li>
+                  <li><span class="pub-year">2012</span> <div>2nd Bio-Optimization Workshop: Optimization techniques applied to biology, Lisbon, Portugal, <span class="talk-date">September 22</span>. <span>Plenary Talk.</span></div></li>
                   <li><span class="pub-year">2012</span> <div>Computational Biology, Bioinformatics and Medicine (EURO-CBBM), University of Nottingham, Nottingham, United Kingdom, <span class="talk-date">September 13-15</span>.</div></li>
                   <li><span class="pub-year">2012</span> <div>21st International Symposium on Mathematical Programming (ISMP 2012), Berlin, Germany, <span class="talk-date">August 19-24</span>.</div></li>
                   <li><span class="pub-year">2012</span> <div>International Symposium on Bioinformatics Research and Applications (ISBRA 2012), Dallas, Texas, <span class="talk-date">May 21-23</span>.</div></li>
                   <li><span class="pub-year">2012</span> <div>26th Annual Conference of the Belgian Operations Research Society, Brussels, <span class="talk-date">February 2-3</span>.</div></li>
-                  <li><span class="pub-year">2011</span> <div>Bio-Optimization Workshop: Optimization techniques applied to biology, Coimbra, Portugal, <span class="talk-date">June 25</span>. Plenary Talk.</div></li>
+                  <li><span class="pub-year">2011</span> <div>Bio-Optimization Workshop: Optimization techniques applied to biology, Coimbra, Portugal, <span class="talk-date">June 25</span>. <span>Plenary Talk.</span></div></li>
                   <li><span class="pub-year">2010</span> <div>24th European Conference on Operations Research (EURO XXIV), Lisbon, Portugal, <span class="talk-date">July 11-14</span>.</div></li>
                   <li><span class="pub-year">2010</span> <div>International Workshop on Combinatorial Optimization (Aussois 2010), Aussois, France, <span class="talk-date">January 3-9</span>.</div></li>
                   <li><span class="pub-year">2009</span> <div>20th International Symposium on Mathematical Programming (ISMP 2009), Chicago, Illinois, <span class="talk-date">August 23-28</span>.</div></li>
@@ -1213,7 +1302,7 @@
                   <li><span class="pub-year">2023</span> <div>Department of Electrical, Electronic, and Information Engineering, University of Bologna, <span class="talk-date">April 11</span>.</div></li>
                   <li><span class="pub-year">2023</span> <div>Business School, University of Edinburgh, <span class="talk-date">April 26</span>.</div></li>
                   <li><span class="pub-year">2022</span> <div>Computer Science Department, Université libre de Bruxelles, <span class="talk-date">February 8</span>.</div></li>
-                  <li><span class="pub-year">2021</span> <div>1ère journée ROADEF et ORBEL, joint annual meeting of ROADEF and ORBEL, <span class="talk-date">February 1</span>. Workshop held online due to COVID-19 restrictions. Co-Organizer.</div></li>
+                  <li><span class="pub-year">2021</span> <div>1ère journée ROADEF et ORBEL, joint annual meeting of ROADEF and ORBEL, <span class="talk-date">February 1</span>. <span>Workshop held online due to COVID-19 restrictions. Co-Organizer.</span></div></li>
                   <li><span class="pub-year">2020</span> <div>Istituto di Analisi dei Sistemi ed Informatica “Antonio Ruberti” (IASI-CNR), Roma, Italy, <span class="talk-date">February 26</span>.</div></li>
                 </ul>
                 <details class="fold" open>
@@ -1535,23 +1624,23 @@
               I have been a member of the following doctoral defense committees:
             </p>
             <ul class="pub-list talk-list">
-              <li><span class="pub-year">2026</span> <div><strong>Ylenia Galluzzo.</strong> Data representation at scale: Extracting meaningful knowledge from massive datasets. Department of Engineering, University of Palermo, Italy, October. Role: Examiner.</div></li>
-              <li><span class="pub-year">2026</span> <div><strong>Giovanni Buzzega.</strong> Graphs for sequences, sequences for graphs: From intractable instances to optimal enumeration. Department of Computer Science, University of Pisa, Italy. Role: Examiner.</div></li>
-              <li><span class="pub-year">2026</span> <div><strong>Andrea Eusebi.</strong> Hybrid models of operations research and artificial intelligence for integrated operating room scheduling and perioperative patient pathways. Department of Electrical, Electronic, and Information Engineering, University of Bologna, Italy, March. Role: Examiner.</div></li>
-              <li><span class="pub-year">2026</span> <div><strong>Federico Michelotto.</strong> Models and algorithms for routing and network optimization problems. Department of Electrical, Electronic, and Information Engineering, University of Bologna, Italy, March. Role: Examiner.</div></li>
-              <li><span class="pub-year">2026</span> <div><strong>Luca Zattoni.</strong> A discrete event simulation and deep reinforcement learning framework for queue management and patient prioritization in an emergency department. Department of Electrical, Electronic, and Information Engineering, University of Bologna, Italy, March. Role: Examiner.</div></li>
-              <li><span class="pub-year">2024</span> <div><strong>Jehum Cho.</strong> Optimization Under Uncertainty with Power System Applications. Center for Operations Research and Econometrics, Université catholique de Louvain, January. Role: Examiner and Co-Supervisor.</div></li>
-              <li><span class="pub-year">2023</span> <div><strong>Francesco Pisanu.</strong> On box-total dual integrality and total equimodularity. Laboratoire d’Informatique de Paris Nord (LIPN), Université Sorbonne Paris Nord, December. Role: Examiner.</div></li>
-              <li><span class="pub-year">2023</span> <div><strong>Andrea Gasparin.</strong> PHYLOES Un approccio mediante Strategie Evolutive per l’inferenza filogenetica basata sul Balanced Minimum Evolution Criterion. Department of Information and Industrial Engineering, University of Trieste, Italy, December. Role: Co-Advisor.</div></li>
-              <li><span class="pub-year">2023</span> <div><strong>Daniel Felipe Avila Girardot.</strong> Optimization under uncertainty in power systems supported by parallel computing. Center for Operations Research and Econometrics, Université catholique de Louvain, September. Role: Examiner.</div></li>
-              <li><span class="pub-year">2022</span> <div><strong>Xavier Gillard.</strong> Discrete optimization with decision diagrams: Design of a generic solver, improved bounding techniques, and discovery of good feasible solutions with large neighborhood search. Institute of Information and Communication Technologies, Electronics and Applied Mathematics, Louvain School of Engineering, Université catholique de Louvain, October. Role: Examiner.</div></li>
-              <li><span class="pub-year">2022</span> <div><strong>Julien Dewez.</strong> Computational approaches for lower bounds on the nonnegative rank. Institute for Information and Communication Technologies, Electronics and Applied Mathematics, Université catholique de Louvain, January. Role: Examiner and Secretary of the Evaluation Committee.</div></li>
-              <li><span class="pub-year">2021</span> <div><strong>Martin Frohn.</strong> Models and methods for computational phylogenetics under minimum evolution. Center for Operations Research and Econometrics, Université catholique de Louvain, October. Role: Advisor.</div></li>
-              <li><span class="pub-year">2021</span> <div><strong>Nikita Doikov.</strong> New second-order and tensor methods in convex optimization. Institute of Information and Communication Technologies, Electronics and Applied Mathematics, Louvain School of Engineering, Université catholique de Louvain, September. Role: Examiner and Secretary of the Evaluation Committee.</div></li>
-              <li><span class="pub-year">2020</span> <div><strong>José Miguel Quesada Pérez.</strong> Express shipment service network design: Challenges, advances and robustness. Louvain School of Management, Université catholique de Louvain, June 17. Role: Chairman of the Evaluation Committee.</div></li>
-              <li><span class="pub-year">2018</span> <div><strong>Luciano Porretta.</strong> Models and methods for genome-wide association studies. Graphs and Mathematical Optimization Unit, Computer Science Department, Université libre de Bruxelles, January. Role: Examiner.</div></li>
-              <li><span class="pub-year">2016</span> <div><strong>Cyrille Dejemeppe.</strong> Constraint programming algorithms and models for scheduling applications. Institute of Information and Communication Technologies, Electronics and Applied Mathematics, Louvain School of Engineering, Université catholique de Louvain, September. Role: Examiner.</div></li>
-              <li><span class="pub-year">2016</span> <div><strong>Veronica Dal Sasso.</strong> Branch-and-price approaches for pure-parsimony haplotyping. Department of Mathematics, University of Padua, Italy, December. Role: Examiner.</div></li>
+              <li><span class="pub-year">2026</span> <div><strong>Ylenia Galluzzo.</strong> Data representation at scale: Extracting meaningful knowledge from massive datasets. Department of Engineering, University of Palermo, Italy, <span class="talk-date">October</span>. <span>Role: Examiner.</span></div></li>
+              <li><span class="pub-year">2026</span> <div><strong>Giovanni Buzzega.</strong> Graphs for sequences, sequences for graphs: From intractable instances to optimal enumeration. Department of Computer Science, University of Pisa, Italy. <span>Role: Examiner.</span></div></li>
+              <li><span class="pub-year">2026</span> <div><strong>Andrea Eusebi.</strong> Hybrid models of operations research and artificial intelligence for integrated operating room scheduling and perioperative patient pathways. Department of Electrical, Electronic, and Information Engineering, University of Bologna, Italy, <span class="talk-date">March</span>. <span>Role: Examiner.</span></div></li>
+              <li><span class="pub-year">2026</span> <div><strong>Federico Michelotto.</strong> Models and algorithms for routing and network optimization problems. Department of Electrical, Electronic, and Information Engineering, University of Bologna, Italy, <span class="talk-date">March</span>. <span>Role: Examiner.</span></div></li>
+              <li><span class="pub-year">2026</span> <div><strong>Luca Zattoni.</strong> A discrete event simulation and deep reinforcement learning framework for queue management and patient prioritization in an emergency department. Department of Electrical, Electronic, and Information Engineering, University of Bologna, Italy, <span class="talk-date">March</span>. <span>Role: Examiner.</span></div></li>
+              <li><span class="pub-year">2024</span> <div><strong>Jehum Cho.</strong> Optimization Under Uncertainty with Power System Applications. Center for Operations Research and Econometrics, Université catholique de Louvain, <span class="talk-date">January</span>. <span>Role: Examiner and Co-Supervisor.</span></div></li>
+              <li><span class="pub-year">2023</span> <div><strong>Francesco Pisanu.</strong> On box-total dual integrality and total equimodularity. Laboratoire d’Informatique de Paris Nord (LIPN), Université Sorbonne Paris Nord, <span class="talk-date">December</span>. <span>Role: Examiner.</span></div></li>
+              <li><span class="pub-year">2023</span> <div><strong>Andrea Gasparin.</strong> PHYLOES Un approccio mediante Strategie Evolutive per l’inferenza filogenetica basata sul Balanced Minimum Evolution Criterion. Department of Information and Industrial Engineering, University of Trieste, Italy, <span class="talk-date">December</span>. <span>Role: Co-Advisor.</span></div></li>
+              <li><span class="pub-year">2023</span> <div><strong>Daniel Felipe Avila Girardot.</strong> Optimization under uncertainty in power systems supported by parallel computing. Center for Operations Research and Econometrics, Université catholique de Louvain, <span class="talk-date">September</span>. <span>Role: Examiner.</span></div></li>
+              <li><span class="pub-year">2022</span> <div><strong>Xavier Gillard.</strong> Discrete optimization with decision diagrams: Design of a generic solver, improved bounding techniques, and discovery of good feasible solutions with large neighborhood search. Institute of Information and Communication Technologies, Electronics and Applied Mathematics, Louvain School of Engineering, Université catholique de Louvain, <span class="talk-date">October</span>. <span>Role: Examiner.</span></div></li>
+              <li><span class="pub-year">2022</span> <div><strong>Julien Dewez.</strong> Computational approaches for lower bounds on the nonnegative rank. Institute for Information and Communication Technologies, Electronics and Applied Mathematics, Université catholique de Louvain, <span class="talk-date">January</span>. <span>Role: Examiner and Secretary of the Evaluation Committee.</span></div></li>
+              <li><span class="pub-year">2021</span> <div><strong>Martin Frohn.</strong> Models and methods for computational phylogenetics under minimum evolution. Center for Operations Research and Econometrics, Université catholique de Louvain, <span class="talk-date">October</span>. <span>Role: Advisor.</span></div></li>
+              <li><span class="pub-year">2021</span> <div><strong>Nikita Doikov.</strong> New second-order and tensor methods in convex optimization. Institute of Information and Communication Technologies, Electronics and Applied Mathematics, Louvain School of Engineering, Université catholique de Louvain, <span class="talk-date">September</span>. <span>Role: Examiner and Secretary of the Evaluation Committee.</span></div></li>
+              <li><span class="pub-year">2020</span> <div><strong>José Miguel Quesada Pérez.</strong> Express shipment service network design: Challenges, advances and robustness. Louvain School of Management, Université catholique de Louvain, <span class="talk-date">June 17</span>. <span>Role: Chairman of the Evaluation Committee.</span></div></li>
+              <li><span class="pub-year">2018</span> <div><strong>Luciano Porretta.</strong> Models and methods for genome-wide association studies. Graphs and Mathematical Optimization Unit, Computer Science Department, Université libre de Bruxelles, <span class="talk-date">January</span>. <span>Role: Examiner.</span></div></li>
+              <li><span class="pub-year">2016</span> <div><strong>Cyrille Dejemeppe.</strong> Constraint programming algorithms and models for scheduling applications. Institute of Information and Communication Technologies, Electronics and Applied Mathematics, Louvain School of Engineering, Université catholique de Louvain, <span class="talk-date">September</span>. <span>Role: Examiner.</span></div></li>
+              <li><span class="pub-year">2016</span> <div><strong>Veronica Dal Sasso.</strong> Branch-and-price approaches for pure-parsimony haplotyping. Department of Mathematics, University of Padua, Italy, <span class="talk-date">December</span>. <span>Role: Examiner.</span></div></li>
             </ul>
             </div>
           </details>
@@ -1734,7 +1823,6 @@
 
         function labelButton() {
           const every = groups.every(function (d) { return d.open; });
-          allButton.textContent = every ? 'Hide all' : 'Show all';
           allButton.setAttribute('aria-expanded', every ? 'true' : 'false');
         }
 
@@ -1785,6 +1873,7 @@
         });
       })();
     </script>
+    <script src="assets/js/lang.js"></script>
 
   </body>
 </html>
