@@ -220,6 +220,44 @@
         outline-offset: 3px;
       }
 
+      /* Opening */
+      .research-question {
+        margin: 0 0 1.6em 0;
+        padding: 0.1em 0 0.1em 1.2em;
+        border-left: 2px solid var(--c-accent);
+        text-wrap: balance;
+      }
+
+      @media screen and (min-width: 980px) {
+        #banner {
+          display: grid;
+          grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+          align-items: center;
+          gap: 4em;
+          padding: 3em 0 4em 0;
+        }
+
+        #banner > .image.dani-pic {
+          justify-self: end;
+          width: 100%;
+          max-width: 30em;
+          margin: 0;
+          aspect-ratio: 4 / 5;
+        }
+
+        #banner > .image.dani-pic img {
+          object-position: 70% 50%;
+        }
+
+        #banner h1 {
+          font-size: clamp(2.4em, 4vw, 3.5em);
+        }
+
+        #banner .content > :last-child {
+          margin-bottom: 0;
+        }
+      }
+
       /* Collapsible lists */
       .fold {
         margin: 0 0 2em 0;
@@ -333,15 +371,17 @@
               </header>
               <p>
                 I am a <strong>computer scientist</strong> and an <strong>applied mathematician</strong> working at the intersection of combinatorial 
-                optimization, discrete mathematics, and theoretical computer science. My research is driven by a fundamental question: 
-                <em>how does the mathematical structure of a discrete optimization problem determine our ability to solve it?</em>
+                optimization, discrete mathematics, and theoretical computer science. My research is driven by a fundamental question:
               </p>
+              <blockquote class="research-question">
+                How does the mathematical structure of a discrete optimization problem determine our ability to solve it?
+              </blockquote>
               <p>
                 Much of my recent work concerns <strong>optimization over trees and networks</strong>, with particular emphasis on discrete tree metrics and 
                 the mathematical foundations of <strong>computational phylogenetics</strong>.
               </p>
               <p>
-                <a href="https://www.uclouvain.be/fr/people/daniele.catanzaro">UCLouvain</a> | <a href="https://scholar.google.com/citations?user=TUO_ID&amp;user=YUHMFMMAAAAJ">Google Scholar</a> | <a href="https://www.scopus.com/authid/detail.uri?authorId=36019847100">Scopus</a> | <a href="https://orcid.org/0000-0001-9427-1562">ORCID</a> | <a href="https://github.com/DanieleCatanzaro">GitHub</a> | <a href="https://www.linkedin.com/in/danielecatanzaro/">LinkedIn</a>
+                <a href="https://www.uclouvain.be/fr/people/daniele.catanzaro">UCLouvain</a> | <a href="https://scholar.google.com/citations?user=YUHMFMMAAAAJ">Google Scholar</a> | <a href="https://www.scopus.com/authid/detail.uri?authorId=36019847100">Scopus</a> | <a href="https://orcid.org/0000-0001-9427-1562">ORCID</a> | <a href="https://github.com/DanieleCatanzaro">GitHub</a> | <a href="https://www.linkedin.com/in/danielecatanzaro/">LinkedIn</a>
               </p>
             </div>
             <span class="image object dani-pic">
@@ -400,8 +440,8 @@
             </h3>
             <p>
               One of the main directions of my research concerns the mathematics of evolutionary tree inference. Its central problems are the 
-              <strong><a href="https://en.wikipedia.org/wiki/Minimum_evolution">Minimum Evolution Problem (MEP)</a></strong> and the 
-              <strong><a href="https://www.sciencedirect.com/science/article/pii/S0377221721006718">Balanced Minimum Evolution Problem (BMEP)</a></strong>, which originate in 
+              <strong><a href="bmep/">Minimum Evolution Problem (MEP)</a></strong> and the 
+              <strong><a href="bmep/">Balanced Minimum Evolution Problem (BMEP)</a></strong>, which originate in 
               phylogenetics as distance-based criteria for inferring evolutionary trees from molecular data. I study them as optimization problems over the path-length matrices 
               of unrooted binary trees and their dyadic representations. Some of the questions that guide this work are:
             </p>
@@ -814,7 +854,7 @@
               </h3>
               <ul>
                 <li>Scopus author profile: <a class="uri" href="https://www.scopus.com/authid/detail.uri?authorId=36019847100">Scopus</a></li>
-                <li>Google Scholar profile: <a class="uri" href="https://scholar.google.com/citations?user=TUO_ID&amp;user=YUHMFMMAAAAJ">Google Scholar</a></li>
+                <li>Google Scholar profile: <a class="uri" href="https://scholar.google.com/citations?user=YUHMFMMAAAAJ">Google Scholar</a></li>
                 <li>ORCID: <a class="uri" href="https://orcid.org/0000-0001-9427-1562">https://orcid.org/0000-0001-9427-1562</a> </li>
               </ul>
             </div>
