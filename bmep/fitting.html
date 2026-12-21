@@ -14,7 +14,7 @@
 <p>Breaking an exact equality need not change which split has the smallest sum. There is a whole region of matrices for which the same choice wins. At the boundary, AB | CD and AD | BC tie. Just beyond it, AD | BC wins.</p>
 <h2>Where the two decisions enter</h2>
 <p>For a fixed topology T, each branch contributes its length to every path crossing it. Write Y<sub>T</sub> for the matrix of zeros and ones that records those incidences. As the vector w ranges over nonnegative branch lengths, the attainable distance vectors form a cone.</p>
-<div class="eq">C<sub>T</sub> = { Y<sub>T</sub>w &nbsp; | &nbsp; w ≥ 0 }.</div>
+<div class="eq"><math display="block"><mrow><msub><mi>C</mi><mi>T</mi></msub><mo>=</mo><mo>{</mo><msub><mi>Y</mi><mi>T</mi></msub><mi>w</mi><mo lspace="0.6em" rspace="0.6em">|</mo><mi>w</mi><mo>≥</mo><mn>0</mn><mo>}</mo><mo>.</mo></mrow></math></div>
 <p>A fitting rule takes a point D̂ in the space of dissimilarities and returns a topology together with estimates of its branch lengths. To keep the geometry clear, distinguish the cone of exact fits from the larger region of observations for which a rule selects T. On a tie boundary we must specify how to choose among minimizers.</p>
 <h2>Two ways to compare candidates</h2>
 <p><strong>Least squares.</strong> Project the observed distance vector onto each cone in the ordinary Euclidean metric. Compare the squared residuals. The closest cone supplies the selected topology and the projection gives its fitted distances.</p>

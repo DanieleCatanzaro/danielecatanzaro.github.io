@@ -30,12 +30,12 @@ button,select{background:var(--panel);border:1px solid var(--line);padding:.5em 
 button:hover,button[aria-pressed=true]{border-color:var(--a);color:var(--a)}
 .controls{display:flex;flex-wrap:wrap;gap:.45em;justify-content:center;align-items:center;margin:.6rem 0}
 svg{display:block;margin:auto;max-width:100%}figure svg{width:min(100%,480px)}svg text{fill:var(--fg);text-anchor:middle;font:bold 17px system-ui}
-/* Displayed formulas in a serif made for reading mathematics, variables in italic. */
-.eq{font-family:"Guide Serif","STIX Two Math","Cambria Math",Georgia,serif;font-size:1.3em;line-height:1.7;text-align:center;padding:.4em 8px;color:var(--fg);overflow:auto;font-variant-numeric:lining-nums}
-.eq i{font-style:italic;padding-right:.04em}
+/* Displayed formulas are MathML, set by the browser in a mathematical font. */
+.eq{margin:1.1em 0;padding:.2em 8px;overflow-x:auto;overflow-y:hidden;color:var(--fg)}
+math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math","Noto Sans Math",math;font-size:1.22em}
+.eq math{margin:0}
 sub,sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline}
 sub{bottom:-.3em}sup{top:-.45em}
-.eq sub,.eq sup{font-size:.68em}
 aside{margin-top:2em;padding:1.1em 1.3em;background:var(--wash);border-radius:8px;color:var(--muted);font-size:15px;overflow-wrap:anywhere}
 aside h2{margin:0 0 .4em;font-size:16px;color:var(--c)}aside p{margin:.4em 0}aside li{margin:.65em 0}aside ul{padding-left:1.2em}
 footer{display:flex;flex-wrap:wrap;gap:.45em;justify-content:space-between;align-items:center;margin-top:1.6em;font-size:15px}
@@ -51,8 +51,12 @@ input[type=range]{width:100%;accent-color:var(--a)}table{width:100%;border-colla
 output{color:var(--b);display:block;text-align:center;margin-top:1em;font-weight:600}mark{background:var(--b);color:var(--bg)}
 .dna{font:bold clamp(15px,4vw,21px)/1.8 monospace;letter-spacing:.08em;text-align:center;white-space:pre}
 .skip{position:absolute;left:-200vw}.skip:focus{left:0;z-index:2100;background:var(--bg)}
-@media(max-width:600px){body{font-size:15.5px}figure{font-size:13px;margin-inline:-.6em;padding:12px}td button{padding:.35em .1em}.dna{letter-spacing:0}.eq{font-size:1.15em}footer{font-size:13px}}
+@media(max-width:600px){body{font-size:15.5px}figure{font-size:13px;margin-inline:-.6em;padding:12px}td button{padding:.35em .1em}.dna{letter-spacing:0}.eq math{font-size:1.08em}footer{font-size:13px}}
 @media print{.site-bar,footer,.contents{display:none}figure{break-inside:avoid}main{background:none;padding:0}}
 @media(max-width:390px){.dna{font-size:clamp(13px,4.4vw,16px)}td{padding:4px 1px}#matrix td button{font-size:11px}}
 article{font-variant-numeric:lining-nums}
-.eq .op{font-size:1.3em;line-height:0;vertical-align:-.08em;padding-right:.08em}
+/* Long formulas break between their parts on narrow screens. */
+.eq.split{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:1.2em;row-gap:.4em}
+.eq.split math{font-size:1.22em}
+@media(max-width:600px){.eq math,.eq.split math{font-size:1.02em}}
+.eq.split.cont{column-gap:.3em}

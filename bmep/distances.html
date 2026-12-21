@@ -13,10 +13,10 @@
 <h2>How many changes have we missed?</h2>
 <p>A nucleotide can change and then change back. It can also change twice and end at a third nucleotide. Neither history can be reconstructed by inspecting the final letters alone.</p>
 <p>The Jukes–Cantor model (1969) assigns equal equilibrium frequencies to the four nucleotides and the same instantaneous rate to every substitution between distinct nucleotides. Scale time so that one unit corresponds to one expected substitution per site. If <em>d</em> is the total evolutionary distance along the connecting path, the probability of a difference is</p>
-<div class="eq">p(d) = ¾ (1 − exp(−4d/3)).</div>
+<div class="eq"><math display="block"><mrow><mrow><mi>p</mi><mo>(</mo><mi>d</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>exp</mi><mo>&#8289;</mo><mspace width="0.17em"/><mrow><mo>(</mo><mo form="prefix" lspace="0" rspace="0.05em">−</mo><mfrac><mrow><mn>4</mn><mi>d</mi></mrow><mn>3</mn></mfrac><mo>)</mo></mrow><mo>)</mo></mrow><mo>.</mo></mrow></math></div>
 <details><summary>Where does the exponential come from?</summary><p>Let s(d) be the probability of matching the initial nucleotide. From a match, the total rate of leaving is one. From any different nucleotide the rate of returning is one third. Hence s′ = −s + (1 − s)/3 with s(0) = 1. Solving gives s(d) = ¼ + ¾ exp(−4d/3). Subtracting from one gives the mismatch probability.</p></details>
 <p>Substitute the observed mismatch fraction for its probability and invert the equation. The logarithm here is natural.</p>
-<div class="eq">d̂ = −¾ ln(1 − 4p/3).</div>
+<div class="eq"><math display="block"><mrow><mover accent="true"><mi>d</mi><mo>^</mo></mover><mo>=</mo><mo form="prefix" lspace="0" rspace="0.05em">−</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mi>ln</mi><mo>&#8289;</mo><mspace width="0.17em"/><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mn>4</mn><mi>p</mi></mrow><mn>3</mn></mfrac><mo>)</mo></mrow><mo>.</mo></mrow></math></div>
 <p>For A and C, six differences give p = 6/24 = 0.25, hence d̂ ≈ 0.30410 substitutions per site. As p approaches 0.75 from below, small sampling fluctuations have an increasingly large effect. At or above that threshold the inversion gives no finite real estimate.</p>
 <figure id="saturation"></figure>
 <h2>Six estimates for four sequences</h2>

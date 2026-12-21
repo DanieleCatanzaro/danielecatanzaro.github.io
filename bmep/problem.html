@@ -15,13 +15,13 @@
 <p>The entry d<sub>ij</sub> of D estimates evolutionary change in substitutions per site. The integer τ<sub>ij</sub>(T) counts branches on the unique path from i to j. Increasing a branch length changes the evolutionary distance along that path while leaving the number of branches unchanged.</p>
 <h2>From a fork to a coefficient</h2>
 <p>Start at leaf i with unit mass. At each internal vertex divide the arriving mass equally between the two branches leading away from i. A path of τ<sub>ij</sub> branches passes through τ<sub>ij</sub> − 1 forks. The fraction reaching j is therefore</p>
-<div class="eq">γ<sub>ij</sub>(T) = 2<sup>1−τ<sub>ij</sub>(T)</sup>.</div>
+<div class="eq"><math display="block"><mrow><mrow><msub><mi>γ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>(</mo><mi>T</mi><mo>)</mo></mrow><mo>=</mo><msup><mn>2</mn><mrow><mn>1</mn><mo>−</mo><mrow><msub><mi>τ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>(</mo><mi>T</mi><mo>)</mo></mrow></mrow></msup><mo>.</mo></mrow></math></div>
 <figure id="walk"></figure>
 <h2>The optimization problem</h2>
 <p>Given a symmetric matrix D of nonnegative evolutionary distances with zero diagonal, find a topology T in 𝒯<sub>n</sub> minimizing the estimated total branch length</p>
-<div class="eq">L(T) = ∑<sub>i&lt;j</sub> γ<sub>ij</sub>(T) d<sub>ij</sub>.</div>
+<div class="eq"><math display="block"><mrow><mrow><mi>L</mi><mo>(</mo><mi>T</mi><mo>)</mo></mrow><mo>=</mo><munder><mo largeop="true" movablelimits="false">∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><mrow><msub><mi>γ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>(</mo><mi>T</mi><mo>)</mo></mrow><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>.</mo></mrow></math></div>
 <p>The tutorial sums over ordered pairs. Each unordered pair then occurs twice, so its coefficient in each direction is halved.</p>
-<div class="eq">L(T) = ∑<sub>i</sub> ∑<sub>j≠i</sub> d<sub>ij</sub> / 2<sup>τ<sub>ij</sub>(T)</sup>.</div>
+<div class="eq"><math display="block"><mrow><mrow><mi>L</mi><mo>(</mo><mi>T</mi><mo>)</mo></mrow><mo>=</mo><munder><mo largeop="true" movablelimits="false">∑</mo><mi>i</mi></munder><munder><mo largeop="true" movablelimits="false">∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></munder><mfrac><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mn>2</mn><mrow><msub><mi>τ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>(</mo><mi>T</mi><mo>)</mo></mrow></msup></mfrac><mo>.</mo></mrow></math></div>
 <h2>Solving our example</h2>
 <p>On AB | CD the two pairs AB and CD receive weight ½. The other four pairs each receive ¼. Every topology therefore carries a common term equal to a quarter of the sum of all six distances, plus a quarter of the sum for its two neighboring pairs.</p>
 <figure id="scores"></figure>
