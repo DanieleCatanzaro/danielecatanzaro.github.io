@@ -38,3 +38,7 @@
 .site-bar {padding-top:env(safe-area-inset-top,0px)}
 .site-bar .progress {top:calc(62px + env(safe-area-inset-top,0px))}
 body {padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+/* Fixed rather than sticky: earlier iOS 26 Safari extends the colour of a fixed top bar into the
+   status-bar area, but not that of a sticky one. The body keeps the room the bar used to take. */
+.site-bar {position:fixed;top:0;left:0;right:0}
+body {padding-top:calc(64px + env(safe-area-inset-top,0px))}
