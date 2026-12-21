@@ -10,3 +10,5 @@
   --wash:#e3ddd1; --panel:#f3efe7; --c:#ad5c2c; --a:#285d76; --b:#a9592a;
   color-scheme:light;
 }
+/* The site has its own dark theme: tell Safari, so it does not darken the light theme by itself. */
+@media (prefers-color-scheme: dark) { :root { --system-dark: 1; } }
