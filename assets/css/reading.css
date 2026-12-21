@@ -1,12 +1,12 @@
 /* Shared palette and typography for the homepage and BMEP. */
 :root {
-  --bg:#101820; --fg:#e9edf0; --muted:#b4c3ce; --line:#364956;
-  --wash:#172731; --a:#87d8cf; --b:#f6bb79;
+  --bg:#1b2631; --fg:#e2e6e9; --muted:#a8b6c1; --line:#36495b;
+  --wash:#223242; --a:#9cc4d6; --b:#e7b47e;
   --reading-serif:Georgia,serif; --reading-ui:system-ui,sans-serif;
   color-scheme:dark;
 }
 :root.light, :root[data-theme="light"] {
-  --bg:#fffdf9; --fg:#142b39; --muted:#425968; --line:#becfcd;
-  --wash:#eff5f4; --a:#00685f; --b:#964218;
+  --bg:#f2f5f7; --fg:#22313d; --muted:#4b5d6b; --line:#c6d3dc;
+  --wash:#e5ecf0; --a:#2d6580; --b:#8a5420;
   color-scheme:light;
 }
