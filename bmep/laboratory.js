@@ -175,12 +175,15 @@ function initLab({flow,change}){
     input.value=e.target.value;input.dispatchEvent(new CustomEvent("varydistance"));
   };
   byId("print").onclick=()=>window.print();
-  const links=[...document.querySelectorAll("nav a")];
+  initPortfolio();
+  const setPart=initNavigation();
+  const links=[...document.querySelectorAll("#outline a")];
   const heads=links.map(a=>byId(a.hash.slice(1)));
   function mark(){
-    const active=heads.findLastIndex(h=>h.getBoundingClientRect().top<=100);
-    const old=document.querySelector("nav [aria-current]");
+    const active=heads.findLastIndex(h=>h.getBoundingClientRect().top<=152);
+    const old=document.querySelector("#outline [aria-current]");
     if(old===links[active])return;
+    setPart(links[active]);
     if(old)old.removeAttribute("aria-current");
     if(active<0)return;
     const a=links[active],nav=a.closest("nav");
@@ -190,7 +193,7 @@ function initLab({flow,change}){
       if(y<20||y>nav.clientHeight-46)nav.scrollTop+=y-nav.clientHeight/2;
     }
   }
-  window.addEventListener("scroll",mark,{passive:true});mark();
+  window.addEventListener("scroll",mark,{passive:true});window.addEventListener("resize",mark);mark();
 }
 let closedProofs=[];
 window.addEventListener("beforeprint",()=>{
@@ -198,3 +201,94 @@ window.addEventListener("beforeprint",()=>{
   closedProofs.forEach(d=>d.open=true);
 });
 window.addEventListener("afterprint",()=>closedProofs.forEach(d=>d.open=false));
+
+// Both navigation views use the same chapter list and anchor IDs.
+function initNavigation(){
+  const sections=byId("sections"),toggle=byId("menuToggle");
+  const groups=[],owners=new Map();
+  function close(except){
+    for(const g of groups)if(g!==except)g.open=false;
+  }
+  function mobile(open){
+    sections.classList.toggle("expanded",open);
+    toggle.setAttribute("aria-expanded",open);
+  }
+  for(const heading of document.querySelectorAll("#outline h3")){
+    const group=document.createElement("details"),title=document.createElement("summary");
+    title.textContent=heading.textContent.split("·").pop().trim();
+    const list=heading.nextElementSibling.cloneNode(true);
+    list.querySelectorAll("a").forEach(a=>{
+      a.removeAttribute("id");
+      owners.set(a.hash,{a,title});
+    });
+    group.append(title,list);
+    group.addEventListener("toggle",()=>{if(group.open)close(group);});
+    groups.push(group);sections.append(group);
+  }
+  toggle.onclick=()=>mobile(!sections.classList.contains("expanded"));
+  document.addEventListener("click",e=>{
+    if(!e.target.closest(".primary")||e.target.closest(".primary a")){close();mobile(false);}
+  });
+  document.addEventListener("focusin",e=>{
+    if(!e.target.closest(".primary")){close();mobile(false);}
+  });
+  document.addEventListener("keydown",e=>{
+    if(e.key!=="Escape")return;
+    const opened=groups.find(g=>g.open);
+    if(opened){close();opened.firstChild.focus();}
+    else if(sections.classList.contains("expanded")){mobile(false);toggle.focus();}
+  });
+  const overview=sections.firstElementChild;
+  overview.setAttribute("aria-current","location");
+  return link=>{
+    sections.querySelectorAll("[aria-current]").forEach(a=>a.removeAttribute("aria-current"));
+    const item=owners.get(link?.hash);
+    if(item){
+      item.title.setAttribute("aria-current","true");
+      item.a.setAttribute("aria-current","location");
+    }else overview.setAttribute("aria-current","location");
+  };
+}
+
+function initPortfolio(){
+  const rho=byId("rho"),out=byId("quartets");
+  const labels=["ABCD","ACBD","ADBC"];
+  const ns="http://www.w3.org/2000/svg";
+  function add(svg,tag,attrs,text){
+    const e=document.createElementNS(ns,tag);
+    for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);
+    if(text)e.textContent=text;
+    svg.append(e);
+  }
+  const figures=labels.map(order=>{
+    const f=document.createElement("figure"),g=document.createElementNS(ns,"svg");
+    g.setAttribute("viewBox","0 0 200 146");g.setAttribute("aria-hidden","true");
+    add(g,"path",{d:"M24 24 L64 73 L24 122 M64 73 H136 M176 24 L136 73 L176 122"});
+    for(const x of [64,136])add(g,"circle",{cx:x,cy:73,r:5,class:"joint"});
+    [...order].forEach((letter,i)=>{
+      const x=i<2?24:176,y=i%2?122:24;
+      add(g,"circle",{cx:x,cy:y,r:19});
+      add(g,"text",{x,y:y+1},letter);
+    });
+    const caption=document.createElement("figcaption");
+    f.append(g,caption);out.append(f);
+    return {f,caption};
+  });
+  function update(){
+    const r=+rho.value,d=Math.sqrt((1-r)/2);
+    const scores=[0.35+d,0.175+1.5*d,0.175+1.5*d];
+    const min=Math.min(...scores);
+    byId("rhoValue").value=r.toFixed(3);
+    scores.forEach((v,i)=>{
+      const {f,caption}=figures[i],label=labels[i];
+      f.classList.toggle("winner",v-min<1e-12);
+      caption.textContent=label.slice(0,2)+" | "+label.slice(2)+"\n"+v.toFixed(5);
+    });
+    byId("interpret").textContent=(r<0.755?"AB | CD is uniquely optimal.":r>0.755?
+      "AC | BD and AD | BC share the minimum.":"All three trees are optimal.")+
+      " Cross-group distance = "+d.toFixed(4)+".";
+  }
+  rho.oninput=update;
+  byId("breakpoint").onclick=()=>{rho.value="0.755";update();};
+  update();
+}

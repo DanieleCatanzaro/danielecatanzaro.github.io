@@ -88,28 +88,38 @@ footer{border-top:2px solid var(--water);margin-top:4rem;padding-top:1rem;font-s
 </head>
 <body id="top">
 <a class="skip" href="#definition">Skip to the article</a>
-<div class="bar"><a href="../index.html">Daniele Catanzaro</a><button type="button" id="print">Print / PDF</button><button type="button" id="theme">Light mode</button></div>
+<div class="mast">
+<nav class="primary" aria-label="Main navigation">
+<a class="author" href="../index.html">Daniele Catanzaro</a>
+<button id="menuToggle" aria-controls="sections" aria-expanded="false">Menu ☰</button>
+<div id="sections"><a href="#top">Overview</a></div>
+<button type="button" id="print" aria-label="Print or save PDF" title="Print or save PDF">PDF</button>
+<button type="button" id="theme" aria-label="Switch color theme" title="Switch color theme">☀</button>
+</nav></div>
 <header class="hero">
 <div class="hero-text">
-<p class="eyebrow">Discrete optimization &nbsp; / &nbsp; Research monograph</p>
+<p class="eyebrow">Combinatorics, geometry and algorithms</p>
 <h1>The Balanced Minimum Evolution Problem</h1>
-<p class="lede">Combinatorics, geometry, complexity and algorithms</p>
-<p>How can we certify that no other tree fits a distance matrix better under balanced minimum evolution? A single tree is easy to score. The challenge is to bound the scores of all the alternatives.</p>
-<p>My collaborators and I approach this question through the distances between leaves. Their integer values describe a topology. Their dyadic weights expose a polytope, a family of probability distributions and a matrix whose spectrum records the cherries of the tree.</p>
+<p class="lede">Given the genetic distances between species, which tree should we draw?</p>
+<p>Imagine comparing the same stretch of DNA across eight species. Each of the 28 pairs gives an estimate of evolutionary distance. We observe the sequences. We do not observe the branching events that connect them.</p>
+<p>The <strong>Balanced Minimum Evolution Problem</strong> (BMEP) asks us to place the species at the leaves of an unrooted binary tree of minimum estimated total length. Each extra edge between two leaves halves the weight of their observed distance in that estimate.</p>
+<p>Moving one leaf changes the weights of many pairs at once. With 20 species there are already more than 10²⁰ possible trees. How can we find the best one and prove that none of the others is shorter?</p>
 <p class="by"><a href="../index.html">Daniele Catanzaro</a> · CORE, UCLouvain · December 2026</p>
-<p class="jump"><a href="#definition">Start reading ↓</a> <a href="#lab">Tree laboratory</a> <a href="#bench">Experiments</a></p>
+<p class="jump"><a href="#definition">Problem ↓</a> <a href="#applications">Applications</a> <a href="#lab">Tree laboratory</a> <a href="#bench">Experiments</a></p>
 </div>
 <div class="walk" id="walk">
-<p class="hint">Select a leaf. Each fork halves the probability of reaching a given descendant. Switch trees to compare the two distributions.</p><div class="switch" role="group" aria-label="Tree shape">
+<p class="plate">Figure 1 &nbsp; / &nbsp; How a tree weights a distance</p><div class="switch" role="group" aria-label="Tree shape">
 <button type="button" data-shape="balanced" aria-pressed="true">Balanced tree</button>
 <button type="button" data-shape="caterpillar" aria-pressed="false">Caterpillar</button>
 </div>
-<svg viewBox="0 0 560 350" role="group" aria-label="Tree with eight taxa. Choose a taxon to start the walk from it."></svg>
+<svg viewBox="0 0 640 420" role="group" aria-label="Tree with eight taxa. Choose a taxon to start the walk from it."></svg>
+<p class="hint">Choose a starting leaf. Follow the arrows, splitting the probability equally at each fork. The fractions give the weight of each pair with that leaf in the length formula.</p>
 <p class="readout" aria-live="polite"></p>
 </div>
 </header>
 <div class="page">
-<nav aria-label="Contents"><h2>Contents</h2><h3>I · Foundations</h3><ul><li><a href="#definition" id="toc-definition">Problem statement</a></li>
+<nav id="outline" aria-label="Contents"><h2>Contents</h2><h3>I · Foundations</h3><ul><li><a href="#definition" id="toc-definition">Problem statement</a></li>
+<li><a href="#applications">Beyond biology</a></li>
 <li><a href="#history" id="toc-history">History</a></li>
 <li><a href="#readings" id="toc-readings">Four interpretations</a></li>
 <li><a href="#statistics" id="toc-statistics">Statistical guarantees</a></li>
@@ -203,6 +213,32 @@ class="citation" data-cites="Buneman1971">(<a href="#ref-Buneman1971"
 role="doc-biblioref">Buneman 1971</a>)</span>. With more taxa the
 problem has to reconcile many such comparisons, and noisy distances make
 them contradict each other.</p>
+<h3>Why evaluating a tree is easier than choosing one</h3>
+<p>Root a traversal temporarily at each leaf in turn. Each traversal visits O(n) vertices and gives one row of path lengths, so a given tree can be scored in O(n²) time. Searching for the minimizer is <a href="#complexity">NP-hard even for metric data</a>. The count of trees alone would not prove this.</p>
+<p>The four-leaf comparison explains the difficulty. Different subsets of four species can favor splits that cannot coexist in one tree. Even the choice between two close relatives can depend on their distances to all the other species. A greedy procedure such as <a href="#heuristics">Neighbor-Joining</a> commits to a sequence of choices. An <a href="#certificate">exact algorithm</a> must also exclude every better alternative, often by bounding entire families of trees at once.</p>
+<p>Two features of the criterion recur throughout this monograph. First, the integer path lengths must describe one common tree. Second, their exponential weights have fixed row sums. My collaborators and I have used the first observation to <a href="#structure">characterize feasible matrices</a> and the second to derive <a href="#entropy">information-theoretic bounds</a>. Both enter the <a href="#models">integer programming formulation</a>.</p>
+
+<h2 id="applications">Beyond biological evolution</h2>
+<p>A tree can summarize dissimilarities even when no historical ancestor is being reconstructed. Removing an internal edge divides the objects into two groups. The collection of these splits is the output. To interpret it as a nested hierarchy one must choose a root. Merge heights and decisions based on the groups require additional modeling choices.</p>
+<h3>Language families</h3>
+<p><a href="#ref-languages">Pompei, Loreto &amp; Tria (2011)</a> estimated lexical distances from word lists and compared reconstructed language trees with expert classifications. They included FastME, a heuristic for balanced minimum evolution, alongside Neighbor-Joining and FastSBiX. This is a documented use of the criterion outside molecular biology. A shared word may also reflect borrowing, so even a tree with a very low score deserves linguistic scrutiny.</p>
+<h3>Portfolio construction as a research question</h3>
+<p>Could a minimum-length tree provide the groups used in a hierarchical allocation procedure? <a href="#ref-hrp">Hierarchical Risk Parity</a> motivates this question. The experiment below substitutes a BME tree for the grouping step. It is a proposed variant with synthetic inputs, separate from the published HRP algorithm.</p>
+<div class="portfolio">
+<p class="plate">Experiment &nbsp; / &nbsp; Four assets</p>
+<p>Fix the return correlations of A with B at 0.82 and C with D at 0.68. Give the four cross-group pairs a common correlation r. Convert each correlation to a dissimilarity using d = √((1 − ρ)/2).</p>
+<label for="rho">Cross-group correlation &nbsp; <output id="rhoValue" for="rho"></output></label>
+<input id="rho" type="range" min="0" max="0.85" step="0.005" value="0.4">
+<div class="bounds"><span>0</span><button type="button" id="breakpoint">Show the tie</button><span>0.85</span></div>
+<div id="quartets"></div>
+<p id="interpret" aria-live="polite"></p>
+<details><summary>Derive the switching point</summary>
+<p>The within-pair distances are 0.30 and 0.40. The competing cherry sums are 0.70 and twice the common cross-group distance. They coincide at d = 0.35, hence r = 1 − 2(0.35)² = 0.755. All three topologies then tie. The two crossed topologies always tie with each other by symmetry.</p>
+<p>The correlation matrix is positive definite across the slider range. The two within-pair contrasts have eigenvalues 0.18 and 0.32. On the remaining subspace the diagonal entries are 1.82 and 1.68 and the off-diagonal entry is 2r, so the determinant remains positive even at r = 0.85.</p></details>
+</div>
+<p>To test the idea, estimate correlations in a rolling training window, root each candidate tree by a fixed rule and hold the allocation rule constant. Compare alternative groupings on subsequent data using realized risk, turnover and stability of splits. Minimizing BME length alone provides no guarantee about any of these quantities.</p>
+<h3>Grouping services in a communication network</h3>
+<p>As a second modeling proposal, represent each service by its normalized traffic profile and compare profiles with a dissimilarity such as total variation distance. A low-scoring tree suggests groups of services with similar traffic patterns. One could then compare the groups against a conventional clustering method on held-out traffic. Capacity, latency and the physical cost of the network would still have to enter a separate design problem.</p>
 <h2 id="history">History</h2>
 <h3 id="from-parsimony-to-minimum-evolution">From parsimony to minimum
 evolution</h3>
@@ -1092,7 +1128,7 @@ role="doc-biblioref">Catanzaro et al. 2025</a>)</span>.</p>
 values are the distances among the first five taxa of a <a
 href="#instances">benchmark instance</a>. Change any of them and the
 page recomputes the length of every tree. A label such as 1 2 | 3 | 4 5
-means that 1, 2 and 4, 5 are the two cherries, with 3 between them.</p>
+denotes cherries {1,2} and {4,5}, with leaf 3 attached to the central vertex. The highlighted path between 1 and 2 sets the horizontal coordinate of the projection below.</p>
 <div class="solver">
 <label>Distances <select id="inst"></select></label>
 <div class="grid" id="dist"></div>
@@ -1268,6 +1304,8 @@ Catanzaro, Daniele, Raffaele Pesenti, and Francesco Pisanu. 2026.
 Problem.”</span> <em>Operations Research Letters</em> 67: 107438. <a
 href="https://doi.org/10.1016/j.orl.2026.107438">https://doi.org/10.1016/j.orl.2026.107438</a>.
 </div>
+<div id="ref-languages" class="csl-entry" role="listitem">Pompei, S., V. Loreto and F. Tria. 2011. <a href="https://doi.org/10.1371/journal.pone.0020109">On the Accuracy of Language Trees</a>. <em>PLoS ONE</em> 6(6), e20109.</div>
+<div id="ref-hrp" class="csl-entry" role="listitem">López de Prado, M. 2016. <a href="https://doi.org/10.3905/jpm.2016.42.4.059">Building Diversified Portfolios that Outperform Out of Sample</a>. <em>The Journal of Portfolio Management</em> 42(4), 59–69.</div>
 <div id="ref-enum" class="csl-entry" role="listitem">Catanzaro, D. and R. Pesenti. 2019. <a href="https://doi.org/10.1016/j.cor.2019.05.001">Enumerating vertices of the balanced minimum evolution polytope</a>. <em>Computers &amp; Operations Research</em> 109, 209–217.</div>
 <div id="ref-uncertain" class="csl-entry" role="listitem">Catanzaro, D., M. Labbé and R. Pesenti. 2013. <a href="https://doi.org/10.1016/j.dam.2013.03.012">The balanced minimum evolution problem under uncertain data</a>. <em>Discrete Applied Mathematics</em> 161, 1789–1804.</div>
 <div id="ref-hard" class="csl-entry" role="listitem">Catanzaro, D., G. Joret, B. Pierre and F. Pisanu. <a href="https://doi.org/10.1002/net.70069">Hardness of Linear Variants of the Balanced Minimum Evolution Problem</a>. <em>Networks</em> 89, 80–91 (2027 issue).</div>
@@ -1520,47 +1558,74 @@ var NS="http://www.w3.org/2000/svg";
 function el(tag,attrs,parent,text){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!==undefined)e.textContent=text;parent.appendChild(e);return e;}
 
 var tb=document.getElementById("theme"),root=document.documentElement;
-tb.addEventListener("click",function(){var d=root.getAttribute("data-theme")==="dark";root.setAttribute("data-theme",d?"light":"dark");tb.textContent=d?"Dark mode":"Light mode";});
+tb.addEventListener("click",function(){var d=root.getAttribute("data-theme")==="dark";root.setAttribute("data-theme",d?"light":"dark");tb.textContent=d?"☾":"☀";tb.title=d?"Dark mode":"Light mode";});
 
 /* Random walk: leaves are 1..8, internal vertices are letters. */
 var shapes={
- balanced:{pos:{a:[225,175],b:[335,175],c:[150,95],d:[150,255],e:[410,95],f:[410,255],
-  1:[45,120],2:[130,28],3:[430,28],4:[515,120],5:[515,230],6:[430,322],7:[130,322],8:[45,230]},
+ balanced:{pos:{a:[250,210],b:[390,210],c:[177,103],d:[177,317],e:[463,103],f:[463,317],
+  1:[82,44],2:[82,162],3:[558,44],4:[558,162],5:[558,258],6:[558,376],7:[82,376],8:[82,258]},
   edges:[["a","b"],["a","c"],["a","d"],["b","e"],["b","f"],["c",1],["c",2],["e",3],["e",4],["f",5],["f",6],["d",7],["d",8]]},
- caterpillar:{pos:{a:[105,175],b:[175,175],c:[245,175],d:[315,175],e:[385,175],f:[455,175],
-  1:[45,95],2:[175,60],3:[315,60],4:[515,95],5:[515,255],6:[385,290],7:[245,290],8:[45,255]},
+ caterpillar:{pos:{a:[110,185],b:[194,235],c:[278,185],d:[362,235],e:[446,185],f:[530,235],
+  1:[62,102],2:[278,88],3:[446,88],4:[578,152],5:[578,318],6:[362,332],7:[194,332],8:[62,268]},
   edges:[["a","b"],["b","c"],["c","d"],["d","e"],["e","f"],["a",1],["a",8],["b",2],["c",7],["d",3],["e",6],["f",4],["f",5]]}};
 var box=document.getElementById("walk"),svg=box.querySelector("svg"),readout=box.querySelector(".readout");
 var shape="balanced",start=1,lines=[],leaves={};
 function flow(s){
- var g=shapes[shape],p={},sigma={},todo=[[s,null,1,0]];
+ var g=shapes[shape],p={},away={},sigma={},todo=[[s,null,1,0]];
  while(todo.length){var t=todo.pop(),v=t[0];
   var next=[];g.edges.forEach(function(e,i){if(i!==t[1]&&(String(e[0])===String(v)||String(e[1])===String(v)))next.push([i,String(e[0])===String(v)?e[1]:e[0]]);});
   if(!next.length)sigma[v]=t[3];
-  next.forEach(function(q){var pr=t[2]/next.length;p[q[0]]=pr;todo.push([q[1],q[0],pr,t[3]+(next.length>1?1:0)]);});}
- return{p:p,sigma:sigma};}
+  next.forEach(function(q){var pr=t[2]/next.length;p[q[0]]=pr;away[q[0]]=q[1];todo.push([q[1],q[0],pr,t[3]+(next.length>1?1:0)]);});}
+ return{p:p,sigma:sigma,away:away};}
 function entropy(s){var f=flow(s),h=0;for(var k in f.sigma)h+=f.sigma[k]*Math.pow(2,-f.sigma[k]);return h;}
 function build(){
- svg.textContent="";lines=[];leaves={};var g=shapes[shape];
- g.edges.forEach(function(e){var a=g.pos[e[0]],b=g.pos[e[1]];lines.push(el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],"stroke-width":2},svg));});
- for(var i=1;i<=8;i++)(function(i){
-  var q=g.pos[i],n=el("g",{"class":"leaf",tabindex:0,role:"button"},svg);
-  el("circle",{cx:q[0],cy:q[1],r:18},n);el("text",{x:q[0],y:q[1],"class":"num"},n,i);
-  var below=q[1]>175,dx=(q[0]<60||q[0]>500)?0:(q[0]<280?-46:46);
-  var t=el("text",{x:q[0]+(dx||0),y:dx?q[1]:q[1]+(below?36:-36)},n,"");
-  n.addEventListener("click",function(){start=i;draw();});
-  n.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();start=i;draw();}});
-  leaves[i]={g:n,t:t};})(i);
- draw();}
+ svg.replaceChildren();lines=[];leaves={};
+ const g=shapes[shape];
+ for(const [u,v] of g.edges){
+   const [x,y]=g.pos[u], [xx,yy]=g.pos[v];
+   const edge=el("g",{},svg);
+   const line=el("line",{x1:x,y1:y,x2:xx,y2:yy},edge);
+   const tip=el("path",{d:"M-7 -7 L5 0 L-7 7",class:"tip"},edge);
+   lines.push({line,tip,angle:Math.atan2(yy-y,xx-x)*180/Math.PI,x:(x+xx)/2,y:(y+yy)/2,v});
+ }
+ for(const key of "abcdef"){
+   const [cx,cy]=g.pos[key];
+   el("circle",{cx,cy,r:8,class:"joint"},svg);
+ }
+ for(let i=1;i<=8;i++){
+   const [x,y]=g.pos[i],n=el("g",{class:"leaf",tabindex:0,role:"button"},svg);
+   el("circle",{cx:x,cy:y,r:32,class:"hit"},n);
+   el("circle",{cx:x,cy:y,r:23,class:"terminal"},n);
+   el("text",{x,y:y+1,class:"num"},n,i);
+   const dx=shape==="balanced"?(x<320?-53:53):0;
+   const dy=shape==="balanced"?0:(y<210?-49:49);
+   const t=el("text",{x:x+dx,y:y+dy,class:"weight"},n);
+   n.addEventListener("click",()=>{start=i;draw()});
+   n.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();start=i;draw()}});
+   leaves[i]={g:n,t};
+ }
+ draw();
+}
 function draw(){
- var f=flow(start),tot=0;
- lines.forEach(function(l,i){l.style.strokeWidth=(1.5+20*f.p[i])+"px";});
- for(var i=1;i<=8;i++){tot+=entropy(i);var on=i===start,pr=on?"start":"1/"+Math.pow(2,f.sigma[i]);
-  leaves[i].g.classList.toggle("on",on);leaves[i].t.textContent=pr;
-  leaves[i].g.setAttribute("aria-pressed",on);
-  leaves[i].g.setAttribute("aria-label","Taxon "+i+(on?", start of the walk":", reached with probability "+pr));}
+ const f=flow(start);
+ lines.forEach(({line,tip,angle,x,y,v},i)=>{
+   const p=f.p[i];
+   line.style.strokeWidth=(2.6+7*Math.sqrt(p))+"px";
+   line.style.opacity=0.56+0.44*Math.sqrt(p);
+   tip.setAttribute("transform","translate("+x+" "+y+") rotate("+(angle+(v===f.away[i]?0:180))+")");
+ });
+ let total=0;
+ for(let i=1;i<=8;i++){
+   total+=entropy(i);
+   const on=i===start,pr=on?"start":"1/"+2**f.sigma[i];
+   leaves[i].g.classList.toggle("on",on);
+   leaves[i].t.textContent=pr;
+   leaves[i].g.setAttribute("aria-pressed",on);
+   leaves[i].g.setAttribute("aria-label","Leaf "+i+(on?", start":", weight "+pr));
+ }
  if(window.updateTree)window.updateTree(shape,start);
- readout.textContent="The walk from taxon "+start+" has entropy "+entropy(start)+" bits. Over all eight starting taxa the total is "+tot+" bits, whatever the tree. Choose another taxon to start from it.";}
+ readout.textContent="Leaf "+start+"   ·   Entropy "+entropy(start)+" bits   ·   All rows "+total+" bits";
+}
 box.querySelectorAll(".switch button").forEach(function(b){b.addEventListener("click",function(){
  shape=b.dataset.shape;box.querySelectorAll(".switch button").forEach(function(c){c.setAttribute("aria-pressed",c===b);});build();});});
 build();
@@ -1597,10 +1662,24 @@ function solve(){
    var gap=best>0?100*(x.L-best)/best:0;
    msg.textContent=x.L-best<=1e-12*Math.abs(best)?(ties>1?"This tree is optimal, together with "+(ties-1)+" other"+(ties>2?"s":"")+".":"This is the only optimal tree."):(best>0?"This tree is "+gap.toFixed(2)+"% longer than the optimum.":"This tree is longer than the optimum, which has length zero.");}});}
 function drawTree(t){
- var P=[[t.a[0],30,40],[t.a[1],30,180],[t.m,150,30],[t.b[0],270,40],[t.b[1],270,180]];
- [[30,40,80,110],[30,180,80,110],[80,110,150,110],[150,110,150,30],[150,110,220,110],[220,110,270,40],[220,110,270,180]].forEach(function(l){el("line",{x1:l[0],y1:l[1],x2:l[2],y2:l[3]},tsvg);});
- P.forEach(function(p){el("circle",{cx:p[1],cy:p[2],r:16},tsvg);el("text",{x:p[1],y:p[2]},tsvg,p[0]);});
- tsvg.setAttribute("aria-label","Tree with cherries "+t.a.join(", ")+" and "+t.b.join(", ")+", and taxon "+t.m+" in the middle");}
+ const P=[[t.a[0],36,51],[t.a[1],36,181],[t.m,150,29],[t.b[0],264,51],[t.b[1],264,181]];
+ const joints=[[81,116],[150,116],[219,116]];
+ const edges=[[0,5],[1,5],[2,6],[3,7],[4,7],[5,6],[6,7]];
+ const pos=P.map(v=>v.slice(1)).concat(joints);
+ const sides=P.map(v=>v[0]);
+ for(const [i,j] of edges){
+   const part=i<5?[sides[i]]:i===5?t.a:t.b;
+   const on=part.includes(1)!==part.includes(2);
+   el("line",{x1:pos[i][0],y1:pos[i][1],x2:pos[j][0],y2:pos[j][1],class:on?"trace":"other"},tsvg);
+ }
+ for(const [cx,cy] of joints)el("circle",{cx,cy,r:5,class:"joint"},tsvg);
+ for(const [label,cx,cy] of P){
+   el("circle",{cx,cy,r:16,class:label<3?"endpoint":"terminal"},tsvg);
+   el("text",{x:cx,y:cy+1,class:label<3?"marked":""},tsvg,label);
+ }
+ el("text",{x:150,y:192,class:"caption"},tsvg,"1 → 2   ·   "+tau(t,1,2)+" edges");
+ tsvg.setAttribute("aria-label","Cherries "+t.a.join(", ")+" and "+t.b.join(", ")+", middle leaf "+t.m+". The highlighted path from 1 to 2 has "+tau(t,1,2)+" edges.");
+}
 initLab({flow,change:(a,b)=>{shape=a;start=b;build();box.querySelectorAll(".switch button").forEach(c=>c.setAttribute("aria-pressed",c.dataset.shape===shape));}});
 load();
 })();

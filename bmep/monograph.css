@@ -83,3 +83,98 @@ pre{white-space:pre-wrap;font-size:.91rem}
   .solver .result{display:block}
   #tree5{max-height:48mm}
 }
+
+/* Section bar and compact chapter menus */
+.mast{position:sticky;top:0;z-index:10;background:var(--bg)}
+.primary{max-width:76rem;width:92%;margin:auto;min-height:4.2rem;border-bottom:4px solid var(--water);display:flex;align-items:center;gap:1.2rem;font:700 .93rem var(--slab)}
+.primary .author{margin-right:auto;white-space:nowrap}
+.primary button,.primary summary,.primary a{color:var(--head);border:0;background:transparent;cursor:pointer;font:inherit;padding:.45rem 0;text-decoration:none}
+.primary button:hover,.primary summary:hover,.primary a:hover,.primary [aria-current]{color:var(--water)}
+.primary #theme{font:1.35rem var(--sans)}
+.primary #print{font-size:.84rem}
+#sections{display:flex;align-items:center;gap:clamp(.8rem,1.55vw,1.6rem)}
+#sections details{position:relative;padding:0;border:none;margin:0}
+#sections summary{list-style:none;white-space:nowrap}
+#sections summary::-webkit-details-marker{display:none}
+#sections summary::after{content:"";display:inline-block;width:.32rem;height:.32rem;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:0 0 .21rem .48rem}
+#sections details[open] summary::after{transform:rotate(225deg);margin-bottom:.04rem}
+#sections>a[aria-current],#sections summary[aria-current]{box-shadow:0 2px var(--water)}
+#sections ul{position:absolute;top:calc(100% + .35rem);left:-1rem;min-width:15rem;max-width:19rem;border:1px solid var(--line);border-radius:5px;background:var(--hero);padding:.55rem;box-shadow:0 .8rem 2rem #0003}
+#sections details:nth-last-child(-n+2) ul{left:auto;right:0}
+#sections li{margin:0}
+#sections li a{display:block;font:600 .94rem/1.45 var(--sans);padding:.5rem .65rem}
+#sections li a:hover{background:var(--soft)}
+#menuToggle{display:none}
+.skip:focus{z-index:20}
+html{scroll-padding-top:4.6rem}
+.page #outline{top:6rem;max-height:calc(100dvh - 7rem)}
+.hero{padding-top:2.5rem;background:var(--bg);gap:clamp(2rem,4vw,4rem)}
+.hero-text p:not(.eyebrow,.lede,.jump,.by){font-size:1.015rem;line-height:1.6}
+.hero-text .by{margin-top:1.25rem}
+.hero-text .jump{margin-bottom:0}
+#walk,.portfolio{background:var(--hero);border:1px solid var(--line);border-radius:.5rem;padding:1.35rem}
+.plate{font:600 .78rem/1.45 var(--sans);letter-spacing:.085em;text-transform:uppercase;color:var(--water);margin:0 0 1rem}
+#walk .plate{text-align:center}
+.walk .switch{gap:.15rem;width:fit-content;margin:0 auto;border:1px solid var(--line);border-radius:.45rem;padding:.2rem;background:var(--bg)}
+.walk .switch button{border:0;font-size:.94rem;padding:.42rem .88rem;border-radius:.28rem}
+.walk .switch button[aria-pressed=true]{color:var(--head);background:var(--soft)}
+.walk svg{margin:1rem auto}
+.walk .leaf .hit{fill:transparent;stroke:none}
+.walk .leaf .terminal,#tree5 .terminal{fill:var(--bg);stroke:var(--water);stroke-width:2.5}
+.walk .leaf.on .terminal,.walk .leaf:hover .terminal,#tree5 .endpoint{fill:var(--start);stroke:var(--start)}
+.walk .leaf:focus-visible .hit{stroke:var(--accent);stroke-width:2}
+.walk .leaf .num{font:700 23px var(--slab);fill:var(--head)}
+.walk .leaf.on .num,.walk .leaf:hover .num,#tree5 .marked{fill:var(--on)}
+.walk .leaf .weight{font:600 22px var(--sans);font-variant-numeric:tabular-nums}
+.walk .leaf.on .weight{fill:var(--accent)}
+.walk .tip{fill:none;stroke:var(--water);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.walk .joint,#tree5 .joint,#quartets .joint{fill:var(--head);stroke:var(--hero);stroke-width:2.5}
+#walk .readout{border-top:1px solid var(--line);padding-top:.85rem;font:600 .9rem/1.5 var(--sans);min-height:0;color:var(--head)}
+#tree5 .other{stroke-width:2.5}
+#tree5 .trace{stroke:var(--start);stroke-width:4}
+#tree5 .caption{font-size:14px;fill:var(--accent)}
+.portfolio{margin:1.4rem 0}
+.portfolio label{font-weight:bold}
+#rho{display:block;cursor:pointer;width:100%;margin:.5rem 0;height:1.6rem;accent-color:var(--water)}
+.bounds{display:flex;align-items:center;justify-content:space-between;font-size:.9rem}
+.bounds button{background:transparent;color:var(--water);cursor:pointer;border:none;text-decoration:underline;text-underline-offset:.2rem}
+#quartets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1.4rem 0}
+#quartets figure{color:var(--ink);border-top:3px solid var(--line);margin:0;padding:.85rem .35rem 0}
+#quartets .winner{color:var(--accent);border-color:currentColor}
+#quartets svg{width:100%;display:block}
+#quartets path,#quartets circle{stroke:currentColor;fill:var(--bg);stroke-width:3}
+#quartets path{fill:none}
+#quartets text{font:700 23px var(--slab);fill:currentColor;text-anchor:middle;dominant-baseline:central}
+#quartets figcaption{white-space:pre-line;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.portfolio details{margin-bottom:0}
+@media(max-width:70rem){
+ #menuToggle{display:block;order:4}
+ #sections{display:none}
+ #sections.expanded{display:block;position:absolute;top:100%;right:4%;width:min(92%,23rem);max-height:calc(100dvh - 5rem);overflow:auto;background:var(--hero);padding:1rem 1.4rem;box-shadow:0 1rem 2rem #0004}
+ #sections>a,#sections summary{display:block;padding:.68rem 0}
+ #sections ul{position:static;box-shadow:none;border:0;border-left:2px solid var(--water);padding:.25rem;min-width:0}
+ #sections summary[aria-current],#sections>a[aria-current]{box-shadow:none}
+}
+@media(max-width:60rem){
+ .page #outline{display:none}
+ .hero{padding-top:1.75rem}
+ #walk{max-width:38rem;justify-self:center}
+}
+@media(max-width:36rem){
+ .primary{gap:.85rem;font-size:.86rem;min-height:3.6rem}
+ #walk,.portfolio{padding:.85rem .6rem}
+ .walk .switch button{font-size:.85rem;padding:.4rem .55rem}
+ .walk .leaf .weight,.walk .leaf .num{font-size:24px}
+ .plate{font-size:.7rem}
+ #quartets{gap:.4rem}
+ #quartets figure{font-size:.83rem;padding-inline:0}
+ #quartets text{font-size:26px}
+ .hero{padding-inline:1rem}
+ .hero>*{min-width:0}
+}
+@media print{
+ .mast,.bounds,#rho{display:none}
+ .hero{padding:0}
+ #walk{break-inside:avoid}
+ #quartets{break-inside:avoid}
+}
