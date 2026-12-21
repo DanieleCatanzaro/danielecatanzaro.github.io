@@ -169,3 +169,6 @@ body {font-size:16px}
 /* Subtitles in a soft coral, a warm partner to the slate and sky blue. */
 #main h4, #main h4 .text-danger, #main .fold > summary, #main .fold > summary h3, #main .fold > summary:hover h3 {color:var(--c)}
 #main .fold > summary .fold-count {color:var(--muted)}
+/* Closed areas sit close together. */
+#main .fold-group > .fold + .fold {margin-top:.2em}
+#main .fold > summary h4, #main .fold > summary h3 {margin:0}
