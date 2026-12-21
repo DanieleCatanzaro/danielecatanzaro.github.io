@@ -4,13 +4,7 @@
     <title>
       Daniele Catanzaro's Webpage
     </title>
-    <script>
-      (function () {
-      let theme = "dark";
-      try { if (localStorage.getItem("bmep-light") === "yes") theme = "light"; } catch {}
-      document.documentElement.setAttribute("data-theme", theme);
-      })();
-    </script>
+    <script src="assets/js/theme.js"></script>
     <script data-goatcounter="https://danielecatanzaro.goatcounter.com/count"
       async src="//gc.zgo.at/count.js">
     </script>
@@ -506,8 +500,8 @@
           <nav class="site-bar" aria-label="Main navigation">
             <div class="bar">
               <a class="author" href="#top">Daniele Catanzaro</a>
+              <span class="brand"><a href="#top" aria-current="true">Home</a><a href="bmep/">BMEP</a></span>
               <span class="here" id="here">Home</span>
-              <a class="guide-link" href="bmep/"><span class="long">Guide to the BMEP</span><span class="short">BMEP</span></a>
               <button id="theme" type="button" aria-label="Toggle color theme">&#9680;</button>
               <details id="chapters"><summary aria-label="Sections"><svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M2 4H22 M2 11H22 M2 18H22"/></svg></summary>
                 <div id="mobile-nav-panel">
@@ -1651,16 +1645,7 @@
       })();
     </script>
 
-    <script>
-    (function () {
-      const root = document.documentElement;
-      document.getElementById('theme').addEventListener('click', function () {
-        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
-        try { localStorage.setItem('bmep-light', next === 'light' ? 'yes' : 'no'); } catch {}
-      });
-    })();
-    </script>    
+    
     <script>
       (function () {
         const menu = document.getElementById('chapters');

@@ -77,11 +77,6 @@ if($('origin') && Object.hasOwn(chaptersByAnchor,oldTopic)) location.replace(cha
 const menu=$('chapters');
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
 document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});
-try{document.documentElement.classList.toggle('light',localStorage.getItem('bmep-light')==='yes')}catch{}
-$('theme').onclick=()=>{
- const light=document.documentElement.classList.toggle('light');
- try{localStorage.setItem('bmep-light',light?'yes':'no')}catch{}
-};
 render();
 
 // Illustrations for Distance Methods Revisited.
