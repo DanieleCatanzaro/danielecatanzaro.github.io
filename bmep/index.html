@@ -1573,7 +1573,7 @@ tb.addEventListener("click",function(){var d=root.getAttribute("data-theme")==="
 /* Random walk: leaves are 1..8, internal vertices are letters. */
 var shapes={
  balanced:{pos:{a:[250,210],b:[390,210],c:[177,103],d:[177,317],e:[463,103],f:[463,317],
-  1:[82,44],2:[82,162],3:[558,44],4:[558,162],5:[558,258],6:[558,376],7:[82,376],8:[82,258]},
+  1:[102,44],2:[102,162],3:[538,44],4:[538,162],5:[538,258],6:[538,376],7:[102,376],8:[102,258]},
   edges:[["a","b"],["a","c"],["a","d"],["b","e"],["b","f"],["c",1],["c",2],["e",3],["e",4],["f",5],["f",6],["d",7],["d",8]]},
  caterpillar:{pos:{a:[110,185],b:[194,235],c:[278,185],d:[362,235],e:[446,185],f:[530,235],
   1:[62,102],2:[278,88],3:[446,88],4:[578,152],5:[578,318],6:[362,332],7:[194,332],8:[62,268]},
@@ -1607,9 +1607,9 @@ function build(){
    el("circle",{cx:x,cy:y,r:32,class:"hit"},n);
    el("circle",{cx:x,cy:y,r:23,class:"terminal"},n);
    el("text",{x,y:y+1,class:"num"},n,i);
-   const dx=shape==="balanced"?(x<320?-53:53):0;
+   const dx=shape==="balanced"?(x<320?-31:31):0;
    const dy=shape==="balanced"?0:(y<210?-49:49);
-   const t=el("text",{x:x+dx,y:y+dy,class:"weight"},n);
+   const t=el("text",{x:x+dx,y:y+dy,class:"weight",style:"text-anchor:"+(dx<0?"end":dx>0?"start":"middle")},n);
    n.addEventListener("click",()=>{start=i;draw()});
    n.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();start=i;draw()}});
    leaves[i]={g:n,t};
