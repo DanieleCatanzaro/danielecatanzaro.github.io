@@ -180,9 +180,9 @@ html[data-theme="dark"] #main h4, html[data-theme="dark"] #main .fold > summary 
 #main .page-coda {border-top:0;margin:1.4em 0 3em;padding:0;text-align:center}
 #main .page-coda p {color:var(--muted);font-size:14px;line-height:1.6;margin:0}
 /* The bar runs the full width of the page, as in the guide; its content lines up with the panels. */
-#main > .site-bar .bar {width:calc(min(100%,1220px) - 12rem);margin-inline:auto}
-@media(max-width:1680px){#main > .site-bar .bar {width:calc(min(100%,1220px) - 10rem)}}
-@media(max-width:1280px){#main > .site-bar .bar {width:calc(min(100%,1220px) - 8rem)}}
-@media(max-width:979px){#main > .site-bar .bar {width:calc(100% - 4rem)}}
+body > .site-bar .bar {width:calc(min(100%,1220px) - 12rem);margin-inline:auto}
+@media(max-width:1680px){body > .site-bar .bar {width:calc(min(100%,1220px) - 10rem)}}
+@media(max-width:1280px){body > .site-bar .bar {width:calc(min(100%,1220px) - 8rem)}}
+@media(max-width:979px){body > .site-bar .bar {width:calc(100% - 4rem)}}
 #main > .inner {padding-top:1.5em}
 #main > .inner > section#banner {margin-top:0}
