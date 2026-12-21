@@ -26,3 +26,7 @@
 @media(max-width:600px){.site-bar .author{font-size:15px;white-space:nowrap}.site-bar .brand{font-size:12px;letter-spacing:.04em;padding-left:9px}.site-bar .brand a + a{margin-left:6px;padding-left:6px}.site-bar #theme,.site-bar summary{min-width:30px}}
 @media(max-width:350px){.site-bar .author{font-size:14px}.site-bar .bar{gap:5px}}
 @media(max-width:350px){body > .site-bar .bar,.site-bar .bar{width:calc(100% - 1.5rem)}.site-bar .author{font-size:13px}}
+/* The bar opens with Home | BMEP alone. */
+.site-bar .brand {border-left:0;padding-left:0;font-size:15px;letter-spacing:.04em}
+.site-bar .brand a + a {margin-left:14px;padding-left:14px}
+@media(max-width:600px){.site-bar .brand {font-size:15px;padding-left:0;margin-right:auto}.site-bar .brand a + a{margin-left:12px;padding-left:12px}}
