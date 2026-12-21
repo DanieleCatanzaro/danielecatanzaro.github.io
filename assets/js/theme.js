@@ -7,6 +7,11 @@
     var m = document.querySelector('meta[name="theme-color"]');
     if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); }
     m.content = v ? '#ebe6dc' : '#0b1018';
+    // Forbid Safari's automatic darkening of the light theme.
+    var cs = document.querySelector('meta[name="color-scheme"]');
+    if (!cs) { cs = document.createElement('meta'); cs.name = 'color-scheme'; document.head.appendChild(cs); }
+    cs.content = v ? 'only light' : 'dark';
+    root.style.colorScheme = v ? 'only light' : 'dark';
   }
   apply(stored());
   // A page restored by the Back button keeps its old state: read the choice again.
