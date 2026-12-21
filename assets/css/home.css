@@ -103,3 +103,7 @@ h1,h2,h3,h4 {letter-spacing:-.01em}
 .course-meta a {color:var(--a)}
 #main .past-courses .course-level {font-style:normal;font-size:var(--fs-small);margin:.2em 0 .5em}
 #main section .fold-group > .fold {margin-top:1em}
+#banner h3 .line {display:block}
+@media(min-width:737px){#banner h3 {font-size:clamp(14px,1.35vw,1.02em)} #banner h3 .line {white-space:nowrap}}
+@media screen and (min-width:980px){#banner {grid-template-columns:minmax(0,7fr) minmax(0,4fr)}}
+#banner h3 {text-wrap:wrap}
