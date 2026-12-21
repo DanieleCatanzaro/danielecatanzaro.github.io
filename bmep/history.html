@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How minimum evolution became balanced · Daniele Catanzaro</title><meta name="description" content="Three criteria share an intuition. Prefer a phylogeny that requires little evolutionary change. They differ in what they mean by length.">
+<link rel="stylesheet" href="reader.css"><script defer src="reader.js"></script>
+<script data-goatcounter="https://danielecatanzaro.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head>
+<body><a class="skip" href="#main">Skip to text</a><nav><div><a class="author" href="../index.html">Daniele Catanzaro</a><a class="brand" href="./">BMEP</a>
+<span class="here">History</span><button id="theme" aria-label="Toggle color theme">◐</button><details id="chapters"><summary aria-label="Chapters"><svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M2 4H22 M2 11H22 M2 18H22"/></svg></summary><div><a href="./"><small>01</small>Inference</a><a href="applications.html"><small>02</small>Applications</a><a href="criteria.html"><small>03</small>Criteria</a><a href="distances.html"><small>04</small>Distances</a><a href="history.html" aria-current="page"><small>05</small>History</a><a href="problem.html"><small>06</small>The BMEP</a><a href="statistics.html"><small>07</small>Statistics</a><a href="interpretations.html"><small>08</small>Interpretations</a><a href="entropy.html"><small>09</small>Entropy</a><a href="likelihood.html"><small>10</small>Likelihood</a></div></details></div><div class="progress" style="width:50.0%"></div></nav>
+<main id="main"><header><div class="tag">Balanced minimum evolution &nbsp; / &nbsp; 05 of 10</div>
+<h1>How minimum evolution became balanced</h1><p class="lead">Three criteria share an intuition. Prefer a phylogeny that requires little evolutionary change. They differ in what they mean by length.</p></header>
+<article>
+<h2>1970–1971 · Counting changes</h2>
+<p>In the work of Farris and Fitch, the key calculation is the minimum number of changes compatible with the observed states on a fixed topology. Return to the column A, A, G, G. Its contribution to parsimony is one on AB | CD and two on the alternatives. This calculation uses the column directly.</p>
+<p>Kidd and Sgaramella-Zonta approached the question through distances. Suppose we could estimate the length of every branch from all the pairwise distances. Could their sum identify the true phylogeny? To answer that question we need to specify how branch lengths are estimated.</p>
+<h2>Fitting branches and comparing totals</h2>
+<p>The ordinary least squares approach of Cavalli-Sforza and Edwards (1967) assigns one unknown length to each branch. On AB | CD let a, b, c and d denote the terminal lengths and x the central length. The fitted distances for AB and AC are a + b and a + x + c. There are six observed distances and five unknown lengths.</p>
+<p>For a fixed topology, choose the lengths minimizing the sum of squared differences between observed and fitted distances. Repeat on each alternative. Ordinary minimum evolution compares the resulting sums a + b + c + d + x. The residual sum of squares was used to fit each candidate. The sum of branch lengths is used to choose among candidates.</p>
+<h2>1993 · A statistical justification</h2>
+<p>Rzhetsky and Nei established the expectation result underlying ordinary minimum evolution. With unbiased estimates of additive distances and strictly positive true branch lengths, the true topology has the smallest expected ordinary least squares length. An expectation compares repeated samples. It leaves room for an incorrect choice on an individual alignment.</p>
+<p>Unconstrained least squares may assign a negative length to a branch. It also brings a subtle weighting choice into averages between groups. The latter observation leads to Pauplin’s construction.</p>
+<h2>2000 · What should receive equal weight?</h2>
+<p>Consider a group that splits into one lineage containing a single taxon and another containing three. An outside taxon has distance 0.12 to the singleton and 0.04 to each of the other three. How far is it from the group?</p>
+<figure id="averages"></figure>
+<p>In the ordinary average, the more densely sampled lineage contributes three quarters. Pauplin averages the two daughter groups equally and repeats the rule within each group. This is the sense in which the estimate is <em>balanced</em>. The two groups may differ greatly in size.</p>
+<p>On four taxa, ordinary and balanced averages give the same total length for a given binary topology. The five-taxon example above is the first size at which the distinction can affect a comparison.</p>
+<h2>2002–2004 · From an estimator to a criterion</h2>
+<p>Pauplin derived a direct expression for the length of a given phylogeny. Desper and Gascuel used this expression to compare topologies in 2002. In 2004 they established the connection with weighted least squares and statistical consistency. We now have the ingredients to state precisely what is being minimized.</p>
+</article>
+<aside><h2>Reading</h2><p><a href="../SitoWebMedia/Articles/1-s2.0-S0377221721006718-main.pdf#page=4">Catanzaro, Frohn, Gascuel &amp; Pesenti (2022), §2</a><br><em>A tutorial on the balanced minimum evolution problem</em><br>European Journal of Operational Research 300 (1), 1–19.</p>
+<ul><li>Farris, J. S. 1970. “Methods for Computing Wagner Trees.” <em>Systematic Zoology</em> 19 (1), 83–92.</li><li>Fitch, W. M. 1971. “Toward Defining the Course of Evolution: Minimum Change for a Specified Tree Topology.” <em>Systematic Zoology</em> 20 (4), 406–416.</li><li>
+Cavalli-Sforza, L. L., and A. W. F. Edwards. 1967. <span>“Phylogenetic
+Analysis: Models and Estimation Procedures.”</span> <em>Evolution</em>
+21 (3): 550–70. <a href="https://doi.org/10.2307/2406616">https://doi.org/10.2307/2406616</a>.
+</li><li>
+Kidd, K. K., and L. A. Sgaramella-Zonta. 1971. <span>“Phylogenetic
+Analysis: Concepts and Methods.”</span> <em>American Journal of Human
+Genetics</em> 23: 235–52.
+</li><li>
+Rzhetsky, Andrey, and Masatoshi Nei. 1993. <span>“Theoretical Foundation
+of the Minimum-Evolution Method of Phylogenetic Inference.”</span>
+<em>Molecular Biology and Evolution</em> 10: 1073–95. <a href="https://doi.org/10.1093/oxfordjournals.molbev.a040056">https://doi.org/10.1093/oxfordjournals.molbev.a040056</a>.
+</li><li>
+Pauplin, Yves. 2000. <span>“Direct Calculation of a Tree Length Using a
+Distance Matrix.”</span> <em>Journal of Molecular Evolution</em> 51 (1):
+41–47. <a href="https://doi.org/10.1007/s002390010065">https://doi.org/10.1007/s002390010065</a>.
+</li><li>
+Desper, Richard, and Olivier Gascuel. 2002. <span>“Fast and Accurate
+Phylogeny Reconstruction Algorithms Based on the Minimum-Evolution
+Principle.”</span> <em>Journal of Computational Biology</em> 9 (5):
+687–705. <a href="https://doi.org/10.1089/106652702761034136">https://doi.org/10.1089/106652702761034136</a>.
+</li><li>
+Desper, Richard, and Olivier Gascuel. 2004. <span>“Theoretical
+Foundation of the Balanced Minimum Evolution Method of Phylogenetic
+Inference and Its Relationship to Weighted Least-Squares Tree
+Fitting.”</span> <em>Molecular Biology and Evolution</em> 21 (3):
+587–98. <a href="https://doi.org/10.1093/molbev/msh049">https://doi.org/10.1093/molbev/msh049</a>.
+</li></ul></aside>
+<footer><a href="distances.html">← Distances</a><a href="problem.html">Next · The BMEP →</a></footer>
+<details class="contents"><summary>All chapters</summary><div><a href="./"><small>01</small>Inference</a><a href="applications.html"><small>02</small>Applications</a><a href="criteria.html"><small>03</small>Criteria</a><a href="distances.html"><small>04</small>Distances</a><a href="history.html" aria-current="page"><small>05</small>History</a><a href="problem.html"><small>06</small>The BMEP</a><a href="statistics.html"><small>07</small>Statistics</a><a href="interpretations.html"><small>08</small>Interpretations</a><a href="entropy.html"><small>09</small>Entropy</a><a href="likelihood.html"><small>10</small>Likelihood</a></div></details></main></body></html>

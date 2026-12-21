@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which way does the explanation run? · Daniele Catanzaro</title><meta name="description" content="Maximum likelihood asks how well a phylogeny explains the observed sequences. Balanced minimum evolution asks how well the observed distances support the branching pattern of a phylogeny.">
+<link rel="stylesheet" href="reader.css"><script defer src="reader.js"></script>
+<script data-goatcounter="https://danielecatanzaro.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head>
+<body><a class="skip" href="#main">Skip to text</a><nav><div><a class="author" href="../index.html">Daniele Catanzaro</a><a class="brand" href="./">BMEP</a>
+<span class="here">Likelihood</span><button id="theme" aria-label="Toggle color theme">◐</button><details id="chapters"><summary aria-label="Chapters"><svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M2 4H22 M2 11H22 M2 18H22"/></svg></summary><div><a href="./"><small>01</small>Inference</a><a href="applications.html"><small>02</small>Applications</a><a href="criteria.html"><small>03</small>Criteria</a><a href="distances.html"><small>04</small>Distances</a><a href="history.html"><small>05</small>History</a><a href="problem.html"><small>06</small>The BMEP</a><a href="statistics.html"><small>07</small>Statistics</a><a href="interpretations.html"><small>08</small>Interpretations</a><a href="entropy.html"><small>09</small>Entropy</a><a href="likelihood.html" aria-current="page"><small>10</small>Likelihood</a></div></details></div><div class="progress" style="width:100.0%"></div></nav>
+<main id="main"><header><div class="tag">Balanced minimum evolution &nbsp; / &nbsp; 10 of 10</div>
+<h1>Which way does the explanation run?</h1><p class="lead">Maximum likelihood asks how well a phylogeny explains the observed sequences. Balanced minimum evolution asks how well the observed distances support the branching pattern of a phylogeny.</p></header>
+<article>
+<blockquote>ML seeks the phylogeny that best explains the data. BME seeks the phylogeny best explained by the data.</blockquote>
+<p>This reversal is a useful way to remember which distribution is held fixed and which is fitted. To give it a precise meaning, we must first say what the possible observations are in each calculation.</p>
+<h2>Maximum likelihood starts from site patterns</h2>
+<p>Let f(s) be the fraction of alignment columns with pattern s. For four DNA sequences, s can take 4⁴ = 256 values. A substitution model on a phylogeny with parameters θ assigns probability P<sub>T,θ</sub>(s) to each pattern after summing over ancestral states.</p>
+<p>For independent, identically distributed sites, the negative log-likelihood per site in bits is</p>
+<div class="eq">−∑ₛ f(s) log₂ P<sub>T,θ</sub>(s) = H(f) + D<sub>KL</sub>(f ‖ P<sub>T,θ</sub>).</div>
+<p>The empirical entropy H(f) is fixed. Maximum likelihood minimizes a divergence with the empirical distribution in the first position. A pattern observed repeatedly carries a large coefficient, so assigning it a very small probability is costly.</p>
+<h2>BME starts from possible destinations</h2>
+<p>In the BME identity the outcomes are destinations j seen from a fixed starting leaf i. On our quartet there are three possibilities per row. The phylogeny supplies the weights and the observations supply the reference distribution.</p>
+<div class="eq">∑ᵢ D<sub>KL</sub>(γᵢ(T) ‖ δᵢ(D)).</div>
+<p>A pair placed close together by the topology receives a large γᵢⱼ. If the measured distance places little mass on that destination, the discrepancy can be expensive. In this sense the data judge the neighborhoods proposed by the phylogeny.</p>
+<h2>What would it mean for data to produce a phylogeny?</h2>
+<p>The question “Which phylogeny would these data most probably produce?” requires a probability law on phylogenies. The BME identity supplies a distribution over destinations for each starting leaf i. It assigns no posterior probability to a topology. Normalizing a decreasing function of the scores across topologies would add a modeling choice.</p>
+<h2>False proximity and false separation</h2>
+<p>To isolate the effect of KL direction, consider two distributions on the <em>same</em> destinations. Write p for the reference and q for a proposed approximation. We can decompose either divergence into nonnegative contributions using the function</p>
+<div class="eq">g(a,b) = [a ln(a/b) − a + b] / ln 2.</div>
+<p>The linear corrections cancel on summation because each distribution sums to one. With q fixed and positive as p approaches zero, g(q,p) grows without bound. With p fixed and positive as q approaches zero, g(p,q) grows without bound.</p>
+<figure id="asymmetry"></figure>
+<p>In a restricted family of approximations, minimizing D<sub>KL</sub>(q ‖ p) can favor <em>mode-seeking</em> behavior. It discourages putting appreciable mass where the reference has very little. For the BME rows this suggests a reluctance to create a <strong>false proximity</strong>.</p>
+<p>Minimizing D<sub>KL</sub>(p ‖ q) can favor <em>mass-covering</em> behavior. It discourages assigning very little mass where the reference has appreciable support. In a pairwise analogy this would discourage a <strong>false separation</strong>. In phylogenetic ML the corresponding objects are observed site patterns. A universal claim about pairwise separation does not follow.</p>
+<details><summary>First-order costs and the role of Kraft’s equality</summary><p>For a small change h in a positive coordinate q, the first-order change in g(q,p) is h log₂(q/p). In g(p,q) it is h(1 − p/q)/ln 2. At equality both derivatives vanish. Near equality both costs have the same leading quadratic term.</p><p>These are single-coordinate sensitivities. Moving mass h from k to j subtracts the derivative at k from the derivative at j. In BME the admissible changes are discrete. Kraft’s equality fixes each row sum, symmetry links opposite entries, and all rows must arise from one topology.</p></details>
+<h2>A useful check on the analogy</h2>
+<p>On AB | CD the row at A is (½, ¼, ¼) in the order B, C, D. Changing to AC | BD moves ¼ from B to C and simultaneously changes the rows at B, C and D. No destination disappears.</p>
+<p>In fact, for the four synthetic sequences even the reversed <em>pairwise</em> divergence ranks AB | CD first. Every row has one largest data weight and the same topology puts its largest coefficient there. This illustrates both the appeal and the limit of the analogy. KL direction can matter without forcing different optima. Reversing the BME arguments still does not compute the likelihood of an alignment.</p>
+<p class="source">For the general terminology of KL projections, see <a href="https://www.tuananhle.co.uk/notes/reverse-forward-kl.html">Tuan Anh Le, Reverse vs Forward KL</a>. The comparison here develops the tutorial’s information-theoretic interpretation.</p>
+</article>
+<aside><h2>Reading</h2><p><a href="../SitoWebMedia/Articles/1-s2.0-S0377221721006718-main.pdf#page=16">Catanzaro, Frohn, Gascuel &amp; Pesenti (2022), §5 and §1.2</a><br><em>A tutorial on the balanced minimum evolution problem</em><br>European Journal of Operational Research 300 (1), 1–19.</p>
+<ul><li>
+Felsenstein, Joseph. 1981. <span>“Evolutionary Trees from DNA Sequences:
+A Maximum Likelihood Approach.”</span> <em>Journal of Molecular
+Evolution</em> 17 (6): 368–76. <a href="https://doi.org/10.1007/BF01734359">https://doi.org/10.1007/BF01734359</a>.
+</li><li>
+Catanzaro, Daniele, Martin Frohn, and Raffaele Pesenti. 2020. <span>“An
+Information Theory Perspective on the Balanced Minimum Evolution
+Problem.”</span> <em>Operations Research Letters</em> 48: 362–67. <a href="https://doi.org/10.1016/j.orl.2020.04.010">https://doi.org/10.1016/j.orl.2020.04.010</a>.
+</li></ul></aside>
+<footer><a href="entropy.html">← Entropy</a><a href="./">Return to · Inference →</a></footer>
+<details class="contents"><summary>All chapters</summary><div><a href="./"><small>01</small>Inference</a><a href="applications.html"><small>02</small>Applications</a><a href="criteria.html"><small>03</small>Criteria</a><a href="distances.html"><small>04</small>Distances</a><a href="history.html"><small>05</small>History</a><a href="problem.html"><small>06</small>The BMEP</a><a href="statistics.html"><small>07</small>Statistics</a><a href="interpretations.html"><small>08</small>Interpretations</a><a href="entropy.html"><small>09</small>Entropy</a><a href="likelihood.html" aria-current="page"><small>10</small>Likelihood</a></div></details></main></body></html>

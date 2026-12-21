@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When does BME recover the true phylogeny? · Daniele Catanzaro</title><meta name="description" content="Three questions need different answers. What happens with exact distances? How much error can we tolerate? What happens as we observe more sites?">
+<link rel="stylesheet" href="reader.css"><script defer src="reader.js"></script>
+<script data-goatcounter="https://danielecatanzaro.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head>
+<body><a class="skip" href="#main">Skip to text</a><nav><div><a class="author" href="../index.html">Daniele Catanzaro</a><a class="brand" href="./">BMEP</a>
+<span class="here">Statistics</span><button id="theme" aria-label="Toggle color theme">◐</button><details id="chapters"><summary aria-label="Chapters"><svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M2 4H22 M2 11H22 M2 18H22"/></svg></summary><div><a href="./"><small>01</small>Inference</a><a href="applications.html"><small>02</small>Applications</a><a href="criteria.html"><small>03</small>Criteria</a><a href="distances.html"><small>04</small>Distances</a><a href="history.html"><small>05</small>History</a><a href="problem.html"><small>06</small>The BMEP</a><a href="statistics.html" aria-current="page"><small>07</small>Statistics</a><a href="interpretations.html"><small>08</small>Interpretations</a><a href="entropy.html"><small>09</small>Entropy</a><a href="likelihood.html"><small>10</small>Likelihood</a></div></details></div><div class="progress" style="width:70.0%"></div></nav>
+<main id="main"><header><div class="tag">Balanced minimum evolution &nbsp; / &nbsp; 07 of 10</div>
+<h1>When does BME recover the true phylogeny?</h1><p class="lead">Three questions need different answers. What happens with exact distances? How much error can we tolerate? What happens as we observe more sites?</p></header>
+<article>
+<h2>Exact recovery from additive distances</h2>
+<p>Suppose the true topology is AB | CD, with terminal lengths a, b, c and d, and internal length x &gt; 0. Let S be the sum of the four terminal lengths. If the distances equal the sums of lengths along the paths, then</p>
+<div class="eq">d<sub>AB</sub> + d<sub>CD</sub> = S,</div>
+<div class="eq">d<sub>AC</sub> + d<sub>BD</sub> = d<sub>AD</sub> + d<sub>BC</sub> = S + 2x.</div>
+<p>The true split wins by 2x in the pair sums and by x/2 in the BME scores. If x vanishes, all three resolutions give the same distances. No amount of precision can distinguish those resolutions from these distances alone.</p>
+<h2>A finite error guarantee</h2>
+<p>If every distance changes by at most ε, a sum of two can change by 2ε. The difference between competing sums can shrink by 4ε. The true quartet therefore remains uniquely optimal whenever 4ε &lt; 2x.</p>
+<figure id="radius"></figure>
+<p>The general safety-radius theorem for exact BME extends this half-edge threshold beyond four taxa. A sufficient condition is that the largest absolute distance error be strictly less than half the shortest positive branch length of a strictly positive binary phylogeny. We can also use the shortest internal branch. Lengthening terminal branches adds the same constant to every candidate score because each row of weights sums to one. Adding these increments to both true and measured distances leaves the errors unchanged. The quartet illustrates why the universal factor cannot exceed one half.</p>
+<h2>Statistical consistency</h2>
+<p>Fix the taxa and a true binary phylogeny with positive branch lengths. Suppose that as the number of sites grows, each estimated distance converges in probability to its true additive value. For any fixed tolerance, the probability of at least one error exceeding it is bounded by the sum of the individual probabilities. There are finitely many pairs, so this sum tends to zero.</p>
+<p>Apply the safety guarantee with a tolerance strictly below the threshold. The probability that the BME optimum recovers the true topology tends to one. This argument requires no independence between the distance estimates.</p>
+<h2>What can go wrong?</h2>
+<p>A misspecified substitution model can make distance estimates converge to systematically distorted values. More sites then reduce sampling noise around the wrong target. Conversely, exceeding the safety threshold on a finite sample does not imply failure. The bound protects against every admissible pattern of errors, including the most unfavorable one.</p>
+</article>
+<aside><h2>Reading</h2><p><a href="../SitoWebMedia/Articles/1-s2.0-S0377221721006718-main.pdf#page=8">Catanzaro, Frohn, Gascuel &amp; Pesenti (2022), §2.3 and §4.2</a><br><em>A tutorial on the balanced minimum evolution problem</em><br>European Journal of Operational Research 300 (1), 1–19.</p>
+<ul><li>
+Desper, Richard, and Olivier Gascuel. 2004. <span>“Theoretical
+Foundation of the Balanced Minimum Evolution Method of Phylogenetic
+Inference and Its Relationship to Weighted Least-Squares Tree
+Fitting.”</span> <em>Molecular Biology and Evolution</em> 21 (3):
+587–98. <a href="https://doi.org/10.1093/molbev/msh049">https://doi.org/10.1093/molbev/msh049</a>.
+</li><li>
+Pardi, Fabio, Sylvain Guillemot, and Olivier Gascuel. 2010.
+<span>“Robustness of Phylogenetic Inference Based on Minimum
+Evolution.”</span> <em>Bulletin of Mathematical Biology</em> 72 (7):
+1820–39. <a href="https://doi.org/10.1007/s11538-010-9510-y">https://doi.org/10.1007/s11538-010-9510-y</a>.
+</li><li>
+Susko, Edward, Yuji Inagaki, and Andrew J. Roger. 2004. <span>“On
+Inconsistency of the Neighbor-Joining, Least Squares, and Minimum
+Evolution Estimation When Substitution Processes Are Incorrectly
+Modeled.”</span> <em>Molecular Biology and Evolution</em> 21 (9):
+1629–42. <a href="https://doi.org/10.1093/molbev/msh159">https://doi.org/10.1093/molbev/msh159</a>.
+</li><li>
+Gascuel, Olivier, and Mike Steel. 2016. <span>“A <span>‘Stochastic
+Safety Radius’</span> for Distance-Based Tree Reconstruction.”</span>
+<em>Algorithmica</em> 74 (4): 1386–403. <a href="https://doi.org/10.1007/s00453-015-0005-y">https://doi.org/10.1007/s00453-015-0005-y</a>.
+</li></ul></aside>
+<footer><a href="problem.html">← The BMEP</a><a href="interpretations.html">Next · Interpretations →</a></footer>
+<details class="contents"><summary>All chapters</summary><div><a href="./"><small>01</small>Inference</a><a href="applications.html"><small>02</small>Applications</a><a href="criteria.html"><small>03</small>Criteria</a><a href="distances.html"><small>04</small>Distances</a><a href="history.html"><small>05</small>History</a><a href="problem.html"><small>06</small>The BMEP</a><a href="statistics.html" aria-current="page"><small>07</small>Statistics</a><a href="interpretations.html"><small>08</small>Interpretations</a><a href="entropy.html"><small>09</small>Entropy</a><a href="likelihood.html"><small>10</small>Likelihood</a></div></details></main></body></html>
