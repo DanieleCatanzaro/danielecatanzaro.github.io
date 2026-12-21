@@ -131,3 +131,19 @@ h1,h2,h3,h4 {letter-spacing:-.01em}
 #main .chip-list li {margin:0;padding:.3em .7em;background:var(--wash);border-radius:999px;line-height:1.4}
 #main .chip-list strong {color:var(--a);font-weight:600;margin-left:.2em}
 #supervision .row + .row {margin-top:1.2em}
+
+/* Each section sits on a panel a shade away from the page. */
+#main > .inner > section:not(#banner) {margin:0 0 2.2em;padding:2.4em 2.6em 1.6em;background:var(--panel);border:0;border-radius:10px}
+#main > .inner > section:not(#banner) > h2:first-child {margin-top:0}
+#main > .inner > section#contact {padding-bottom:2em}
+@media(max-width:979px){#main > .inner > section:not(#banner) {padding:1.8em 1.3em 1em;border-radius:8px}}
+#main > .inner > section:first-of-type + section {margin-top:.5em}
+#contact .page-footer {border-top:0;margin-top:1.5em;padding-top:0}
+
+/* Opening: the introduction on a panel, the profiles as small cards. */
+#banner {border:0}
+#banner > .content {padding:2em 2.2em;background:var(--panel);border-radius:10px}
+#banner > .content > header h1 {margin-top:0}
+#main .profile-links {margin:1.2em 0 0}
+#main .profile-links li {background:var(--wash)}
+@media(max-width:979px){#banner > .content {padding:1.4em 1.3em}}
