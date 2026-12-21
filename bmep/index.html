@@ -37,9 +37,7 @@ button,select,input{font:600 1rem var(--sans);color:var(--ink)}
 .leaf:focus{outline:none}.leaf:focus-visible circle{stroke:var(--start);stroke-width:5}
 .walk text{font:600 19px var(--sans);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
 .readout{font-family:var(--sans);font-size:1rem;text-align:center;margin:.5rem 0 0;min-height:3.2em}
-.page{display:grid;grid-template-columns:13rem minmax(0,43rem);gap:5rem;max-width:77rem;margin:0 auto;padding:3rem 1.5rem}
-.page nav{font:1rem/1.35 var(--sans);position:sticky;top:2rem;align-self:start;max-height:calc(100vh - 4rem);overflow:auto}
-main nav h2,.page nav h2{font-size:1rem;margin:0 0 .8rem}
+.page{max-width:49rem;margin:0 auto;padding:3rem 1.5rem}
 nav ul{list-style:none;margin:0;padding:0}nav li{margin:0 0 .55rem}
 nav a{color:var(--ink);text-decoration:none}nav a:hover{text-decoration:underline}
 main h2{font-size:1.75rem;font-weight:700;letter-spacing:-.01em;margin:4rem 0 1rem;scroll-margin-top:1rem}
@@ -73,7 +71,7 @@ main .rank li{margin:0}
 .csl-entry{font-size:1rem;line-height:1.5;margin-bottom:.7rem;padding-left:1.5rem;text-indent:-1.5rem;overflow-wrap:anywhere}
 footer{border-top:2px solid var(--water);margin-top:4rem;padding-top:1rem;font-size:1rem}
 @media(max-width:60rem){.hero{grid-template-columns:minmax(0,1fr);gap:2rem;padding:2.2rem 1.25rem}
-.page{grid-template-columns:minmax(0,1fr);gap:2.5rem;padding:2rem 1.25rem}.page nav{position:static;max-height:none}.page nav ul{columns:2;column-gap:1.5rem}}
+.page{padding:2rem 1.25rem}}
 @media(max-width:36rem){body{font-size:1.06rem}.result{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.solver{padding:1.1rem}.tw table{min-width:30rem}.leaf circle{r:21px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.walk line{transition:none}}
 @media print{nav,.switch,.solver{display:none}.page{display:block}}
@@ -92,7 +90,38 @@ footer{border-top:2px solid var(--water);margin-top:4rem;padding-top:1rem;font-s
 <nav class="primary" aria-label="Main navigation">
 <a class="author" href="../index.html">Daniele Catanzaro</a>
 <button id="menuToggle" aria-controls="sections" aria-expanded="false">Menu ☰</button>
-<div id="sections"><a href="#top">Overview</a></div>
+<div id="sections"><a href="#top">Overview</a>
+<details><summary>Foundations</summary><ul><li><a href="#definition" id="toc-definition">Problem statement</a></li>
+<li><a href="#applications">Beyond biology</a></li>
+<li><a href="#history" id="toc-history">History</a></li>
+<li><a href="#readings" id="toc-readings">Four interpretations</a></li>
+<li><a href="#statistics" id="toc-statistics">Statistical guarantees</a></li>
+<li><a href="#likelihood" id="toc-likelihood">Maximum likelihood</a></li>
+</ul></details>
+<details><summary>Tree metrics</summary><ul><li><a href="#entropy" id="toc-entropy">The entropic interpretation</a></li>
+<li><a href="#structure" id="toc-structure">Contraction & manifold</a></li>
+</ul></details>
+<details><summary>Geometry</summary><ul><li><a href="#polyhedra" id="toc-polyhedra">Polyhedral combinatorics</a></li>
+<li><a href="#representations" id="toc-representations">Three representations</a></li>
+<li><a href="#models" id="toc-models">Indicator formulation</a></li>
+<li><a href="#spectrum" id="toc-spectrum">Spectral structure</a></li>
+</ul></details>
+<details><summary>Complexity</summary><ul><li><a href="#complexity" id="toc-complexity">Hardness</a></li>
+<li><a href="#approximation" id="toc-approximation">Approximation</a></li>
+</ul></details>
+<details><summary>Algorithms</summary><ul><li><a href="#exact" id="toc-exact">Exact algorithms</a></li>
+<li><a href="#heuristics" id="toc-heuristics">Heuristics</a></li>
+<li><a href="#certificate" id="toc-certificate">Optimality certificates</a></li>
+<li><a href="#robust" id="toc-robust">Uncertain distances</a></li>
+</ul></details>
+<details><summary>Laboratory</summary><ul><li><a href="#lab" id="toc-lab">Tree laboratory</a></li>
+<li><a href="#solver" id="toc-solver">Five-leaf projection</a></li>
+<li><a href="#bench" id="toc-bench">Computational record</a></li>
+<li><a href="#instances" id="toc-instances">Instances and code</a></li>
+<li><a href="#open" id="toc-open">Open questions</a></li>
+<li><a href="#references" id="toc-references">References</a></li>
+</ul></details>
+</div>
 <label class="languages" translate="no">
 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
 <span aria-hidden="true" id="languageCode">EN</span>
@@ -102,7 +131,6 @@ footer{border-top:2px solid var(--water);margin-top:4rem;padding-top:1rem;font-s
 <option value="it" lang="it">Italiano</option>
 <option value="es" lang="es">Español</option>
 </select></label>
-<button type="button" id="print" aria-label="Print or save PDF" title="Print or save PDF">PDF</button>
 <button type="button" id="theme" aria-label="Switch color theme" title="Switch color theme">☀</button>
 </nav></div>
 <header class="hero">
@@ -128,31 +156,6 @@ footer{border-top:2px solid var(--water);margin-top:4rem;padding-top:1rem;font-s
 </div>
 </header>
 <div class="page">
-<nav id="outline" aria-label="Contents"><h2>Contents</h2><h3>I · Foundations</h3><ul><li><a href="#definition" id="toc-definition">Problem statement</a></li>
-<li><a href="#applications">Beyond biology</a></li>
-<li><a href="#history" id="toc-history">History</a></li>
-<li><a href="#readings" id="toc-readings">Four interpretations</a></li>
-<li><a href="#statistics" id="toc-statistics">Statistical guarantees</a></li>
-<li><a href="#likelihood" id="toc-likelihood">Maximum likelihood</a></li>
-</ul><h3>II · Tree metrics</h3><ul><li><a href="#entropy" id="toc-entropy">The entropic interpretation</a></li>
-<li><a href="#structure" id="toc-structure">Contraction & manifold</a></li>
-</ul><h3>III · Geometry</h3><ul><li><a href="#polyhedra" id="toc-polyhedra">Polyhedral combinatorics</a></li>
-<li><a href="#representations" id="toc-representations">Three representations</a></li>
-<li><a href="#models" id="toc-models">Indicator formulation</a></li>
-<li><a href="#spectrum" id="toc-spectrum">Spectral structure</a></li>
-</ul><h3>IV · Complexity</h3><ul><li><a href="#complexity" id="toc-complexity">Hardness</a></li>
-<li><a href="#approximation" id="toc-approximation">Approximation</a></li>
-</ul><h3>V · Algorithms</h3><ul><li><a href="#exact" id="toc-exact">Exact algorithms</a></li>
-<li><a href="#heuristics" id="toc-heuristics">Heuristics</a></li>
-<li><a href="#certificate" id="toc-certificate">Optimality certificates</a></li>
-<li><a href="#robust" id="toc-robust">Uncertain distances</a></li>
-</ul><h3>VI · Laboratory</h3><ul><li><a href="#lab" id="toc-lab">Tree laboratory</a></li>
-<li><a href="#solver" id="toc-solver">Five-leaf projection</a></li>
-<li><a href="#bench" id="toc-bench">Computational record</a></li>
-<li><a href="#instances" id="toc-instances">Instances and code</a></li>
-<li><a href="#open" id="toc-open">Open questions</a></li>
-<li><a href="#references" id="toc-references">References</a></li>
-</ul></nav>
 <main>
 <div class="part">I &nbsp; / &nbsp; Foundations</div><h2 id="definition">What the problem asks</h2>
 <p>Let

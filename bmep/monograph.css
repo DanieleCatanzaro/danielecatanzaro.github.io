@@ -4,18 +4,12 @@ html[data-theme=dark]{--water:#82c3dc;--start:#f2a490;--accent:#f2a490}
 .bar a{margin-right:auto}
 .bar button{font-size:.87rem}
 .hero{border-bottom:1px solid var(--line);padding-bottom:2.4rem}
-.eyebrow,.part,.page nav h3{font:600 .76rem/1.5 var(--sans);text-transform:uppercase;letter-spacing:.11em;color:var(--water)}
+.eyebrow,.part{font:600 .76rem/1.5 var(--sans);text-transform:uppercase;letter-spacing:.11em;color:var(--water)}
 .eyebrow{margin-bottom:1rem}
 .lede{color:var(--accent);font-family:var(--slab)}
 .hint,.by,.experiment p{font-size:.9rem;line-height:1.6}
 .walk .hint{max-width:48ch;margin:0 auto 1rem;text-align:center}
 .jump,.tools{display:flex;flex-wrap:wrap;gap:.8rem 1.3rem;font-size:.95rem;align-items:center}
-.page{grid-template-columns:15rem minmax(0,46rem);gap:clamp(2rem,6vw,6rem)}
-.page nav{font-size:.9rem;scrollbar-width:thin;padding-right:.7rem}
-.page nav h3{margin:1.1rem 0 .45rem}
-.page nav a{display:block;border-left:2px solid transparent;padding:.1rem 0 .1rem .7rem}
-.page nav li{margin:0 0 .25rem}
-.page nav a[aria-current]{border-color:var(--start);color:var(--head);font-weight:bold;background:var(--hero)}
 .part{margin-top:4.2rem;border-top:2px solid var(--water);padding-top:1.15rem}
 .part:first-child{margin:0}
 .part+h2{margin-top:.6rem;scroll-margin-top:4rem}
@@ -42,11 +36,6 @@ pre{white-space:pre-wrap;font-size:.91rem}
 .barPlot{height:.42rem;background:var(--water);margin-top:.25rem}
 .barPlot.bb{background:var(--start)}
 #slope{width:100%;accent-color:var(--water)}
-@media(max-width:60rem){
- .page{grid-template-columns:minmax(0,1fr)}
- .page nav{padding:0}
- .page nav li{break-inside:avoid}
-}
 @media(max-width:36rem){
  .bar{gap:.7rem;font-size:.85rem}
  .bar button{font-size:.74rem}
@@ -55,7 +44,6 @@ pre{white-space:pre-wrap;font-size:.91rem}
  .experiment .matrix{font-size:.72rem}
  .matrix :is(th,td){padding:.4rem .1rem}
  #chart :is(td,th){padding-right:.3rem;overflow-wrap:anywhere}
- .page nav ul{columns:1}
 }
 @page{size:A4;margin:16mm}
 @media print{
@@ -91,7 +79,6 @@ pre{white-space:pre-wrap;font-size:.91rem}
 .primary button,.primary summary,.primary a{color:var(--head);border:0;background:transparent;cursor:pointer;font:inherit;padding:.45rem 0;text-decoration:none}
 .primary button:hover,.primary summary:hover,.primary a:hover,.primary [aria-current]{color:var(--water)}
 .primary #theme{font:1.35rem var(--sans)}
-.primary #print{font-size:.84rem}
 #sections{display:flex;align-items:center;gap:clamp(.8rem,1.55vw,1.6rem)}
 #sections details{position:relative;padding:0;border:none;margin:0}
 #sections summary{list-style:none;white-space:nowrap}
@@ -103,11 +90,10 @@ pre{white-space:pre-wrap;font-size:.91rem}
 #sections details:nth-last-child(-n+2) ul{left:auto;right:0}
 #sections li{margin:0}
 #sections li a{display:block;font:600 .94rem/1.45 var(--sans);padding:.5rem .65rem}
-#sections li a:hover{background:var(--soft)}
+#sections li a[aria-current],#sections li a:hover{background:var(--soft)}
 #menuToggle{display:none}
 .skip:focus{z-index:20}
 html{scroll-padding-top:4.6rem}
-.page #outline{top:6rem;max-height:calc(100dvh - 7rem)}
 .hero{padding-top:2.5rem;background:var(--bg);gap:clamp(2rem,4vw,4rem)}
 .hero-text p:not(.eyebrow,.lede,.jump,.by){font-size:1.015rem;line-height:1.6}
 .hero-text .by{margin-top:1.25rem}
@@ -156,7 +142,6 @@ html{scroll-padding-top:4.6rem}
  #sections summary[aria-current],#sections>a[aria-current]{box-shadow:none}
 }
 @media(max-width:60rem){
- .page #outline{display:none}
  .hero{padding-top:1.75rem}
  #walk{max-width:38rem;justify-self:center}
 }
@@ -188,4 +173,3 @@ html{scroll-padding-top:4.6rem}
 html:not(:lang(en)) h1,html:not(:lang(en)) h2,html:not(:lang(en)) h3{hyphens:auto;overflow-wrap:anywhere}
 @media(max-width:26rem){.primary{gap:.62rem;font-size:.81rem}.primary .languages{font-size:.77rem}}
 @media(max-width:23rem){.languages svg{display:none}.primary{gap:.48rem;font-size:.76rem}}
-@media(max-width:21rem){.primary #print{display:none}}

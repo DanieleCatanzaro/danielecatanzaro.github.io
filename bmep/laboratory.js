@@ -174,24 +174,16 @@ function initLab({flow,change}){
     const input=document.querySelector("#dist input");
     input.value=e.target.value;input.dispatchEvent(new CustomEvent("varydistance"));
   };
-  byId("print").onclick=()=>window.print();
   initPortfolio();
   const setPart=initNavigation();
-  const links=[...document.querySelectorAll("#outline a")];
+  const links=[...document.querySelectorAll("#sections details a")];
   const heads=links.map(a=>byId(a.hash.slice(1)));
+  let current;
   function mark(){
     const active=heads.findLastIndex(h=>h.getBoundingClientRect().top<=152);
-    const old=document.querySelector("#outline [aria-current]");
-    if(old===links[active])return;
+    if(active===current)return;
+    current=active;
     setPart(links[active]);
-    if(old)old.removeAttribute("aria-current");
-    if(active<0)return;
-    const a=links[active],nav=a.closest("nav");
-    a.setAttribute("aria-current","location");
-    if(getComputedStyle(nav).position==="sticky"){
-      const y=a.getBoundingClientRect().top-nav.getBoundingClientRect().top;
-      if(y<20||y>nav.clientHeight-46)nav.scrollTop+=y-nav.clientHeight/2;
-    }
   }
   window.addEventListener("scroll",mark,{passive:true});window.addEventListener("resize",mark);mark();
 }
@@ -202,7 +194,7 @@ window.addEventListener("beforeprint",()=>{
 });
 window.addEventListener("afterprint",()=>closedProofs.forEach(d=>d.open=false));
 
-// Both navigation views use the same chapter list and anchor IDs.
+// Highlight the current chapter and its entry in the top navigation.
 function initNavigation(){
   const sections=byId("sections"),toggle=byId("menuToggle");
   const groups=[],owners=new Map();
@@ -213,17 +205,11 @@ function initNavigation(){
     sections.classList.toggle("expanded",open);
     toggle.setAttribute("aria-expanded",open);
   }
-  for(const heading of document.querySelectorAll("#outline h3")){
-    const group=document.createElement("details"),title=document.createElement("summary");
-    title.textContent=heading.textContent.split("·").pop().trim();
-    const list=heading.nextElementSibling.cloneNode(true);
-    list.querySelectorAll("a").forEach(a=>{
-      a.removeAttribute("id");
-      owners.set(a.hash,{a,title});
-    });
-    group.append(title,list);
+  for(const group of sections.querySelectorAll("details")){
+    const title=group.querySelector("summary");
+    group.querySelectorAll("a").forEach(a=>owners.set(a.hash,{a,title}));
     group.addEventListener("toggle",()=>{if(group.open)close(group);});
-    groups.push(group);sections.append(group);
+    groups.push(group);
   }
   toggle.onclick=()=>mobile(!sections.classList.contains("expanded"));
   document.addEventListener("click",e=>{
