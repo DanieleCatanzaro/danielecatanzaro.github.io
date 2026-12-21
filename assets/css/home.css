@@ -7,7 +7,7 @@
   --border-strong:var(--line); --border-soft:var(--line);
   --c-code-bg:var(--wash); --c-code-border:var(--line);
 }
-body {font:18px/1.68 var(--reading-serif)}
+body {font:17px/1.65 var(--reading-serif)}
 #main>.inner {max-width:1220px;margin:auto}
 #header {border-color:var(--line);border-width:1px}
 .top-nav, .top-nav .nav-links a, .lang-button, .lang-button:hover,
@@ -41,19 +41,14 @@ header.major> :last-child {border-bottom:1px solid var(--line)}
 }
 
 /* One type scale: headings, body text, and a single smaller size for secondary text. */
-:root {--fs-small:15.75px}
-@media(max-width:979px){:root {--fs-small:15px}}
+:root {--fs-small:15px}
+@media(max-width:979px){:root {--fs-small:14.5px}}
 #main h4 {font-size:1em;color:var(--a);line-height:1.4}
 #main h4 .text-danger {color:inherit}
 #banner .research-question {font-size:var(--fs-small);line-height:1.6;margin-bottom:1.4em}
 .pub-year,.talk-date,.pub-note,.fold-count,.fold-all,.fold-all:hover,.footer-small {font-size:var(--fs-small)}
 #main h3 .fold-count {font-size:var(--fs-small)}
 
-/* Justified text where the measure is wide enough. */
-@media(min-width:737px){
-  #main section p {text-align:justify;hyphens:auto;-webkit-hyphens:auto}
-  #main #banner .content > p:last-child, #main .pub-list p, #main .past-courses p {text-align:left;hyphens:manual}
-}
 
 /* Space around headings, so that each heading belongs to the text below it. */
 #main section h3 {margin:2.2em 0 .8em}
@@ -77,8 +72,34 @@ header.major> :last-child {border-bottom:1px solid var(--line)}
 .past-courses li {margin-bottom:.55em;line-height:1.55}
 #main .past-courses .course-level {margin:0 0 .3em;color:var(--muted);font-style:italic}
 #teaching-resources {margin-top:1em}
-@media(min-width:737px){
-  #main .row > .col-4 p {text-align:left;hyphens:manual}
-}
 .fold-count {line-height:1.4}
 @media(max-width:736px){#main .research-questions {padding:.8em 1em}}
+
+/* System font for the whole homepage. */
+:root[data-theme] {--reading-serif:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--reading-ui:var(--reading-serif)}
+#main section p {max-width:75ch}
+#main .row p, #main .pub-list p {max-width:none}
+h1,h2,h3,h4 {letter-spacing:-.01em}
+#banner h1 {letter-spacing:-.025em}
+
+/* Lists in the smaller size. */
+#main section li {font-size:var(--fs-small);line-height:1.6}
+#main section li li {font-size:1em}
+
+/* No rules inside the publication areas, none under Past Courses. */
+.fold-group > .fold > summary, #past-courses > summary {border-bottom:0}
+.fold-group > .fold > summary {border-top:0}
+
+/* Theme button on the right now that the language menu is gone. */
+@media screen and (min-width:980px){.top-nav .theme-toggle {margin-left:auto}}
+
+/* Courses: name, then code, programme and years on a quieter line. */
+#main .course-list {list-style:none;margin:0 0 1.2em;padding:0}
+#main .course-list li {list-style:none;margin:0 0 .8em;padding:.55em .8em;background:var(--wash);border-radius:5px;line-height:1.45}
+.course-name {display:block;color:var(--fg);font-weight:600}
+.course-meta {display:flex;flex-wrap:wrap;align-items:baseline;gap:.15em .6em;margin-top:.2em;color:var(--muted);font-size:.93em}
+.course-code {font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--a)}
+.course-years {font-variant-numeric:tabular-nums}
+.course-meta a {color:var(--a)}
+#main .past-courses .course-level {font-style:normal;font-size:var(--fs-small);margin:.2em 0 .5em}
+#main section .fold-group > .fold {margin-top:1em}
