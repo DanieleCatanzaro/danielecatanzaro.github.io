@@ -172,3 +172,5 @@ body {font-size:16px}
 /* Closed areas sit close together. */
 #main .fold-group > .fold + .fold {margin-top:.2em}
 #main .fold > summary h4, #main .fold > summary h3 {margin:0}
+/* In the dark theme the subtitles glow faintly, like lanterns in mist. */
+html[data-theme="dark"] #main h4, html[data-theme="dark"] #main .fold > summary h3, html[data-theme="dark"] #main .fold > summary h4 {text-shadow:0 0 14px rgba(241,196,140,.28)}
