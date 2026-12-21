@@ -147,7 +147,7 @@ h1,h2,h3,h4 {letter-spacing:-.01em}
 #main .profile-links li {background:var(--wash)}
 @media(max-width:979px){#main > .inner > #banner {padding:1.4em 1.3em}}
 /* Profile links always on one line; on narrow screens the row scrolls sideways. */
-#main .profile-links {flex-wrap:nowrap;gap:.45em;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#main .profile-links {flex-wrap:nowrap;gap:.45em;overflow-x:auto;scrollbar-width:none}
 #main .profile-links::-webkit-scrollbar {display:none}
 #main .profile-links li {flex:none;white-space:nowrap;padding:.4em .7em}
 @media(max-width:1180px){#main .profile-links {font-size:13px;gap:.3em} #main .profile-links li {padding:.3em .45em}}
@@ -179,9 +179,10 @@ html[data-theme="dark"] #main h4, html[data-theme="dark"] #main .fold > summary 
 /* Dante closes the page on its own, under the last panel. */
 #main .page-coda {border-top:0;margin:1.4em 0 3em;padding:0;text-align:center}
 #main .page-coda p {color:var(--muted);font-size:14px;line-height:1.6;margin:0}
-/* The bar runs the full width of the page; its content lines up with the panels. */
-#main > .inner > .site-bar {margin-bottom:1.5em}
-#main > .inner > .site-bar::before {content:"";position:absolute;top:0;bottom:0;left:-100vmax;right:-100vmax;background:var(--bg);z-index:-1}
-html, body {overflow-x:clip}
-#main > .inner > .site-bar::after {left:-100vmax;right:-100vmax}
+/* The bar runs the full width of the page, as in the guide; its content lines up with the panels. */
+#main > .site-bar .bar {width:calc(min(100%,1220px) - 12rem);margin-inline:auto}
+@media(max-width:1680px){#main > .site-bar .bar {width:calc(min(100%,1220px) - 10rem)}}
+@media(max-width:1280px){#main > .site-bar .bar {width:calc(min(100%,1220px) - 8rem)}}
+@media(max-width:979px){#main > .site-bar .bar {width:calc(100% - 4rem)}}
+#main > .inner {padding-top:1.5em}
 #main > .inner > section#banner {margin-top:0}
