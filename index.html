@@ -215,6 +215,7 @@
 
       .top-nav a:focus-visible,
       .sub-toggle:focus-visible,
+      .fold-all:focus-visible,
       .fold > summary:focus-visible {
         outline: 2px solid var(--c-accent);
         outline-offset: 3px;
@@ -308,13 +309,103 @@
         margin-top: 1.5em;
       }
 
+      /* Publications */
+      .pub-block {
+        margin-top: 3em;
+        padding-top: 2.5em;
+        border-top: 1px solid var(--border-strong);
+      }
+
+      .pub-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1.5em;
+      }
+
+      .fold-all,
+      .fold-all:hover {
+        flex: none;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        color: var(--c-accent) !important;
+        font-family: var(--font-sans);
+        font-size: 0.9em;
+        font-weight: var(--fw-strong);
+        letter-spacing: 0;
+        line-height: 1.5;
+        text-transform: none;
+        cursor: pointer;
+      }
+
+      .fold-group > .fold {
+        margin: 0;
+      }
+
+      .fold-group > .fold > summary {
+        border-top: 0;
+        border-bottom-color: var(--border-soft);
+      }
+
+      .fold-group > .fold:last-child > summary {
+        border-bottom: 0;
+      }
+
+      .pub-list {
+        margin: 0 0 2em 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .pub-list li {
+        display: grid;
+        grid-template-columns: 3.4em minmax(0, 1fr);
+        margin: 0 0 1.1em 0;
+        padding: 0;
+      }
+
+      .pub-year {
+        color: var(--c-text-muted);
+      }
+
+      .pub-title {
+        color: var(--c-heading);
+        font-weight: var(--fw-strong);
+      }
+
+      a.pub-title:hover {
+        color: var(--c-accent);
+      }
+
+      .pub-ref,
+      .pub-note {
+        margin: 0;
+      }
+
+      .pub-note {
+        color: var(--c-text-muted);
+        font-size: 0.93em;
+      }
+
       /* Room for the fixed bar when jumping to a section */
       #biography, #research, #scientificproduction, #talks, #teaching, #supervision, #contact {
         scroll-margin-top: 2em;
       }
 
-      #selected-contributions, #classification, #under-review, #working-papers, #codes, #journals-metrics, .fold {
+      #selected-contributions, .fold {
         scroll-margin-top: 6em;
+      }
+
+      .pub-block {
+        scroll-margin-top: 3.5em;
+      }
+
+      .fold-group > .fold {
+        scroll-margin-top: 4.2em;
       }
     </style>
   </head>
@@ -343,8 +434,8 @@
                   <div class="sub-links" id="publications-menu">
                     <a href="#selected-contributions">Selected Contributions</a>
                     <a href="#classification">Publications by Research Area</a>
-                    <a href="#under-review">Manuscripts Under Review</a>
-                    <a href="#working-papers">Working Papers</a>
+                    <a href="#under-review" data-open="under-review">Manuscripts Under Review</a>
+                    <a href="#working-papers" data-open="working-papers">Working Papers</a>
                     <a href="#codes">Software &amp; Data</a>
                     <a href="#journals-metrics" data-open="journals-list">Publication Venues</a>
                   </div>
@@ -520,26 +611,38 @@
                   <h4>
                     <span class="text-danger">Optimization over Trees and the Mathematics of Evolution</span>
                   </h4>
-                  <ul>
+                  <ul class="pub-list">
                     <li>
-                      <p> <strong>D. Catanzaro, R. Pesenti, A. Sapucaia, and L. Wolsey.</strong> <br/> 
-                        <em><a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/caee85c2e2d9144cec5510ed49b3bfc25da10457/SitoWebMedia/Articles/OptimizingOverUBT.pdf">Optimizing over path-length matrices of unrooted binary trees.</a></em> <br/> Mathematical Programming, Series A, 215, 453-505, 2026. <br/>
-                        Characterizes the path-length matrices of unrooted binary trees by a subset of the known necessary conditions, and uses this result, with new facet-defining and valid inequalities, to build a Branch-&amp;-Cut algorithm for the Balanced Minimum Evolution Problem (BMEP). </p>
+                      <span class="pub-year">2026</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/caee85c2e2d9144cec5510ed49b3bfc25da10457/SitoWebMedia/Articles/OptimizingOverUBT.pdf">Optimizing over path-length matrices of unrooted binary trees</a>
+                        <p class="pub-ref">D. Catanzaro, R. Pesenti, A. Sapucaia, and L. Wolsey. <em>Mathematical Programming, Series A</em>, 215, 453-505.</p>
+                        <p class="pub-note">Characterizes the path-length matrices of unrooted binary trees by a subset of the known necessary conditions, and uses this result, with new facet-defining and valid inequalities, to build a Branch-&amp;-Cut algorithm for the Balanced Minimum Evolution Problem (BMEP).</p>
+                      </div>
                     </li>
                     <li>
-                      <p> <strong>D. Catanzaro, R. Pesenti, and F. Pisanu.</strong> <br/> 
-                        <em><a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/5f93f025c83ce6f53a8b842c24131957a3d8497b/SitoWebMedia/Articles/1-s2.0-S0167637726000350-main.pdf">A note on the approximability of the balanced minimum evolution problem.</a></em> <br/> Operations Research Letters, 67, 107438, 2026. <br/>
-                        Shows that, when all pairwise distances are positive and bounded, the BMEP admits a polynomial-time approximation algorithm, with a performance guarantee linked to the width of the interval in which they lie. </p>
+                      <span class="pub-year">2026</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/5f93f025c83ce6f53a8b842c24131957a3d8497b/SitoWebMedia/Articles/1-s2.0-S0167637726000350-main.pdf">A note on the approximability of the balanced minimum evolution problem</a>
+                        <p class="pub-ref">D. Catanzaro, R. Pesenti, and F. Pisanu. <em>Operations Research Letters</em>, 67, 107438.</p>
+                        <p class="pub-note">Shows that, when all pairwise distances are positive and bounded, the BMEP admits a polynomial-time approximation algorithm, with a performance guarantee linked to the width of the interval in which they lie.</p>
+                      </div>
                     </li>
                     <li>
-                      <p> <strong>D. Catanzaro, M. Frohn, O. Gascuel, and R. Pesenti.</strong> <br/> 
-                        <em><a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/cd47e044845972d1fb235853734a22e8563df1a7/SitoWebMedia/Articles/1-s2.0-S0377221721006718-main.pdf">A Tutorial on the Balanced Minimum Evolution Problem.</a></em> <br/> European Journal of Operational Research, 300(1), 1-19, 2022. (Invited article) <br/>
-                        Introduces the BMEP and presents the state of the art, the main results achieved so far, and the challenges that remain open. </p>
+                      <span class="pub-year">2022</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/cd47e044845972d1fb235853734a22e8563df1a7/SitoWebMedia/Articles/1-s2.0-S0377221721006718-main.pdf">A Tutorial on the Balanced Minimum Evolution Problem</a>
+                        <p class="pub-ref">D. Catanzaro, M. Frohn, O. Gascuel, and R. Pesenti. <em>European Journal of Operational Research</em>, 300(1), 1-19. (Invited article)</p>
+                        <p class="pub-note">Introduces the BMEP and presents the state of the art, the main results achieved so far, and the challenges that remain open.</p>
+                      </div>
                     </li>
                     <li>
-                      <p> <strong>D. Catanzaro, M. Frohn, and R. Pesenti.</strong> <br/> 
-                        <em><a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/5f93f025c83ce6f53a8b842c24131957a3d8497b/SitoWebMedia/Articles/TR-BMEPLB2.pdf">An information theory perspective on the Balanced Minimum Evolution Problem.</a></em> <br/> Operations Research Letters, 48(3), 362-367, 2020. <br/>
-                        Shows that the BMEP is a cross-entropy minimization problem and derives from this an efficiently computable family of lower bounds on the value of its optimal solution. </p>
+                      <span class="pub-year">2020</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/5f93f025c83ce6f53a8b842c24131957a3d8497b/SitoWebMedia/Articles/TR-BMEPLB2.pdf">An information theory perspective on the Balanced Minimum Evolution Problem</a>
+                        <p class="pub-ref">D. Catanzaro, M. Frohn, and R. Pesenti. <em>Operations Research Letters</em>, 48(3), 362-367.</p>
+                        <p class="pub-note">Shows that the BMEP is a cross-entropy minimization problem and derives from this an efficiently computable family of lower bounds on the value of its optimal solution.</p>
+                      </div>
                     </li>
                   </ul>
                 </div>
@@ -547,294 +650,425 @@
                   <h4>
                     <span class="text-danger">Operations Research and Applications</span>
                   </h4>
-                  <ul>
+                  <ul class="pub-list">
                     <li>
-                      <p> <strong>H. Dehaybe, D. Catanzaro, and P. Chevalier.</strong> <br/> 
-                        <em><a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/DRL.pdf">Deep reinforcement learning for inventory optimization with non-stationary uncertain demand.</a></em> <br/> European Journal of Operational Research, 314(2), 433-445, 2024. <br/>
-                        Shows that, after training in randomly generated environments, deep reinforcement learning agents can provide near-optimal dynamic policies in real time for a lot sizing problem with fixed costs, lead time, backorders, and lost sales. </p>
+                      <span class="pub-year">2024</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/DRL.pdf">Deep reinforcement learning for inventory optimization with non-stationary uncertain demand</a>
+                        <p class="pub-ref">H. Dehaybe, D. Catanzaro, and P. Chevalier. <em>European Journal of Operational Research</em>, 314(2), 433-445.</p>
+                        <p class="pub-note">Shows that, after training in randomly generated environments, deep reinforcement learning agents can provide near-optimal dynamic policies in real time for a lot sizing problem with fixed costs, lead time, backorders, and lost sales.</p>
+                      </div>
                     </li>
                     <li>
-                      <p> <strong>D. Catanzaro, R. Pesenti, and R. Ronco.</strong> <br/> 
-                        <em><a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/JS_Time_of_USE.pdf">Job scheduling under time-of-use energy tariffs for sustainable manufacturing: A survey.</a></em> <br/> European Journal of Operational Research, 308(3), 1091-1109, 2023. <br/>
-                        Reviews the main theoretical results and practical applications of job scheduling when energy costs less at off-peak hours. </p>
+                      <span class="pub-year">2023</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/JS_Time_of_USE.pdf">Job scheduling under time-of-use energy tariffs for sustainable manufacturing: A survey</a>
+                        <p class="pub-ref">D. Catanzaro, R. Pesenti, and R. Ronco. <em>European Journal of Operational Research</em>, 308(3), 1091-1109.</p>
+                        <p class="pub-note">Reviews the main theoretical results and practical applications of job scheduling when energy costs less at off-peak hours.</p>
+                      </div>
                     </li>
                     <li>
-                      <p> <strong>D. Catanzaro, E. Gourdin, M. Labbé, and F. A. Özsoy.</strong> <br/> 
-                        <em><a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/PHLRP.pdf">A branch-and-cut algorithm for the partitioning-hub location-routing problem.</a></em> <br/> Computers &amp; Operations Research, 38(2), 539-549, 2011. <br/>
-                        Introduces a hub location problem that combines graph partitioning and routing, with applications to Internet routing and ground freight distribution, and solves it exactly by integer programming. </p>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-            <div class="section level3" id="classification">
-              <h3>
-                Publications by Research Area
-              </h3>
-              <div class="row">
-                <div class="col-6 col-12-small">
-                  <h4>
-                    <span class="text-danger">Tree and Network Optimization, Computational Phylogenetics, and Mathematical Biology</span>
-                  </h4>
-                  <ul>
-
-                    <li>
-                      <p> <strong>D. Catanzaro, R. Pesenti, and R. Ronco.</strong> <br/> 
-                        <em>
-                           <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/12b06fae647801ab6148600d20b6698c8480e8e6/SitoWebMedia/Articles/DISOPT100974.pdf">
-                            A characterization of path-length matrices of unrooted binary trees
-                          </a> 
-                        </em>
-                        <br/>Discrete Optimization, 63, 100974, 2027. </p>
-                    </li>
-
-
-
-                    <li>
-                      <p> <strong>D. Catanzaro, G. Joret, B. Pierre, and F. Pisanu.</strong> <br/>
-                          <em>
-                            <a href="https://onlinelibrary.wiley.com/doi/10.1002/net.70069">    
-                            Hardness of Linear Variants of the Balanced Minimum Evolution Problem</a></em><br/> 
-                          Networks, 89(1), 80-91, 2027. </p>
-                    </li>
-
-
-                    <li>
-                      <p> <strong>D. Catanzaro, R. Pesenti, and F. Pisanu.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/5f93f025c83ce6f53a8b842c24131957a3d8497b/SitoWebMedia/Articles/1-s2.0-S0167637726000350-main.pdf">A note on the approximability of the balanced minimum evolution problem.</a> </em> <br/> Operations Research Letters 67, 107438, 2026. </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro, R. Pesenti, A. Sapucaia, and L. Wolsey.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/caee85c2e2d9144cec5510ed49b3bfc25da10457/SitoWebMedia/Articles/OptimizingOverUBT.pdf">Optimizing over path-length matrices of unrooted binary trees.</a> </em> <br/> Mathematical Programming, Series A, 215, 453–505, 2026. </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro, H. Dehaybe, and R. Pesenti.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/5e26f6e709969b1eff86ec28b9db95391afc0c73/SitoWebMedia/Articles/btaf361.pdf">New heuristics for phylogeny estimation under the balanced minimum evolution criterion.</a> </em> <br/> Bioinformatics, 41(7), btaf361, 2025. </p>
-                    </li>
-                    <li>
-                      <p> <strong>A. Gasparin, F. J. Camerota Verdù, D. Catanzaro, and L. Castelli.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/8cb5eab8b01ee0869f3050db9ccb599533102910/SitoWebMedia/Articles/btad660.pdf">An evolution strategy approach for the balanced minimum evolution problem.</a> </em> <br/> Bioinformatics, 39(11), btad660, 2023. </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro, M. Frohn, O. Gascuel, and R. Pesenti.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/388838aed8016287d1e3e3cdb0b2b6e766e6f686/SitoWebMedia/Articles/1-s2.0-S0305054823001727-main.pdf">A Massively Parallel Branch-&amp;-Bound Algorithm for the Balanced Minimum Evolution Problem.</a> </em> <br/> Computers &amp; Operations Research, 158, 106308, 2023. </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro, M. Frohn, O. Gascuel, and R. Pesenti.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/cd47e044845972d1fb235853734a22e8563df1a7/SitoWebMedia/Articles/1-s2.0-S0377221721006718-main.pdf">A Tutorial on the Balanced Minimum Evolution Problem.</a> </em> <br/> European Journal of Operational Research, 300(1): 1–19, 2022. <em>(Invited article)</em> </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro, M. Frohn, and R. Pesenti.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/5f93f025c83ce6f53a8b842c24131957a3d8497b/SitoWebMedia/Articles/TR-BMEPLB2.pdf">An information theory perspective on the Balanced Minimum Evolution Problem.</a> </em> <br/> Operations Research Letters, 48(3): 362–367, 2020. </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro, R. Pesenti, and L. Wolsey.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/b7e9383773c975e70cf45db7a504fb2808aa196a/SitoWebMedia/Articles/BMEPolytope-2.pdf">On the Balanced Minimum Evolution Polytope.</a> </em> <br/> Discrete Optimization, 36: 100570, 2020. <em> ( <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/b2b82c830f43162edcf9b37d2e8f8471f9050666/SitoWebMedia/Articles/TyposBMEP.txt">typos</a> ) </em> </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro and R. Pesenti.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/568754288da499ec9556037095c887f4443fb29e/SitoWebMedia/Articles/TR-03OCT2018-2.pdf">Enumerating Vertices of the Balanced Minimum Evolution Polytope.</a> </em> <br/> Computers &amp; Operations Research, 109: 209–217, 2019. <em> ( <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/568754288da499ec9556037095c887f4443fb29e/SitoWebMedia/Articles/TyposEnumeratingVertices.txt">Typos</a> ) </em> </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro, S. E. Shackney, A. A. Schäffer, and R. Schwartz.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/cbd2bc46629965801d0c5d24a58a58b7f35578fe/SitoWebMedia/Articles/Ductal.pdf">Classifying the progression of ductal carcinoma from single-cell sampled data via integer linear programming: A case study.</a> </em> <br/> IEEE/ACM Transactions on Computational Biology and Bioinformatics, 13(4): 643–655, 2016. </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro, R. Aringhieri, M. Di Summa, and R. Pesenti.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/cbd2bc46629965801d0c5d24a58a58b7f35578fe/SitoWebMedia/Articles/MEP2-2.pdf">A branch-price-and-cut algorithm for the minimum evolution problem.</a> </em> <br/> European Journal of Operational Research, 244(3): 753–765, 2015. <em> ( <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/cbd2bc46629965801d0c5d24a58a58b7f35578fe/SitoWebMedia/Articles/Typos.txt">Typos</a> ; <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/cbd2bc46629965801d0c5d24a58a58b7f35578fe/SitoWebMedia/Articles/UnlabeledTreesUpTo20.zip">unlabeled phylogenies</a> ) </em> </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro, M. Labbé, and R. Pesenti.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/439c4eacce20cdea2b10377d2703a59ff067be5e/SitoWebMedia/Articles/BMEU.pdf">The balanced minimum evolution problem under uncertain data.</a> </em> <br/> Discrete Applied Mathematics, 161(13–14): 1789–1804, 2013. </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro, R. Ravi, and R. Schwartz.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/439c4eacce20cdea2b10377d2703a59ff067be5e/SitoWebMedia/Articles/bmc_article.pdf">A mixed integer linear programming model to reconstruct phylogenies from single nucleotide polymorphism haplotypes under the maximum parsimony criterion.</a> </em> <br/> Algorithms for Molecular Biology, 8:3, 2013. </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro, M. Labbé, R. Pesenti, and J. J. Salazar-González.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/439c4eacce20cdea2b10377d2703a59ff067be5e/SitoWebMedia/Articles/BME.pdf">The balanced minimum evolution problem.</a> </em> <br/> INFORMS Journal on Computing, 24(2): 276–294, 2012. </p>
-                    </li>
-                    <li>
-                      <p> <strong>R. Aringhieri, D. Catanzaro, and M. Di Summa.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/439c4eacce20cdea2b10377d2703a59ff067be5e/SitoWebMedia/Articles/BME0-2.pdf">Optimal solutions for the balanced minimum evolution problem.</a> </em> <br/> Computers &amp; Operations Research, 38(12): 1845–1854, 2011. <em> ( <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/cbd2bc46629965801d0c5d24a58a58b7f35578fe/SitoWebMedia/Articles/Typos.txt">Typos</a> ; <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/cbd2bc46629965801d0c5d24a58a58b7f35578fe/SitoWebMedia/Articles/UnlabeledTreesUpTo20.zip">unlabeled phylogenies</a> ) </em> </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/eedf5f0d66a7b37f9486da00bec0bc6222dd1042/SitoWebMedia/Articles/chapbook.pdf">Estimating phylogenies from molecular data.</a> </em> <br/> In <em>Mathematical Approaches to Polymer Sequence Analysis and Related Problems</em>, <br/> R. Bruni (Ed.), Springer, New York, pp. 149–176, 2011 (first published online in 2010). </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/eedf5f0d66a7b37f9486da00bec0bc6222dd1042/SitoWebMedia/Articles/MEP0.pdf">The minimum evolution problem: Overview and classification.</a> </em> <br/> Networks, 53(2): 112–125, 2009. </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro, M. Labbé, R. Pesenti, and J. J. Salazar-González.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/eedf5f0d66a7b37f9486da00bec0bc6222dd1042/SitoWebMedia/Articles/MEP1.pdf">Mathematical models to reconstruct phylogenetic trees under the minimum evolution criterion.</a> </em> <br/> Networks, 53(2): 126–140, 2009. </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro, R. Pesenti, and M. C. Milinkovitch.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/eedf5f0d66a7b37f9486da00bec0bc6222dd1042/SitoWebMedia/Articles/ACO.pdf">An ant colony optimization algorithm for phylogenetic estimation under the minimum evolution principle.</a> </em> BMC Evolutionary Biology, 7:228, 2007. </p>
-                    </li>
-                    <li>
-                      <p> <strong>L. Gatto, D. Catanzaro, and M. C. Milinkovitch.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/eedf5f0d66a7b37f9486da00bec0bc6222dd1042/SitoWebMedia/Articles/GTR1.pdf">Assessing the applicability of the GTR nucleotide substitution model through simulations.</a> </em> Evolutionary Bioinformatics, 2: 145–155, 2006. </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro, R. Pesenti, and M. C. Milinkovitch.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/eedf5f0d66a7b37f9486da00bec0bc6222dd1042/SitoWebMedia/Articles/GTR0.pdf">A non-linear optimization procedure to estimate distances and instantaneous substitution rate matrices under the GTR model.</a> </em> <br/> Bioinformatics, 22(6): 708–715, 2006. </p>
-                    </li>
-                  </ul>
-                </div>
-                <div class="col-6 col-12-small">
-                  <h4>
-                    <span class="text-danger">Coloring, Covering, and Computational Genetics</span>
-                  </h4>
-                  <ul>
-                    <li>
-                      <p> <strong>L. Porretta, D. Catanzaro, B. V. Halldórsson, and B. Fortz.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/7ed1d12f3df4e75d6dbaa52fa9923c5b8ac045db/SitoWebMedia/Articles/MPTG2.pdf">A Branch &amp; Price Algorithm for the Minimum Cost Clique Cover Problem in Max-Point Tolerance Graphs.</a> </em> <br/> 4OR, 17(1): 75–96, 2019. </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro, M. Labbé, and B. V. Halldórsson.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/7ed1d12f3df4e75d6dbaa52fa9923c5b8ac045db/SitoWebMedia/Articles/LOHP.pdf">An integer programming formulation of the parsimonious loss of heterozygosity problem.</a> </em> <br/> IEEE/ACM Transactions on Computational Biology and Bioinformatics, 10(6): 1391–1402, 2013. </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro, M. Labbé, and L. Porretta.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/7ed1d12f3df4e75d6dbaa52fa9923c5b8ac045db/SitoWebMedia/Articles/PPHU.pdf">A class representative model for pure parsimony haplotyping under uncertain data.</a> </em> <br/> PLoS One, 6(3): e17937, 2011. </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro, M. Andrien, M. Labbé, and M. Toungouz-Nevessignsky.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/7ed1d12f3df4e75d6dbaa52fa9923c5b8ac045db/SitoWebMedia/Articles/Haplo.pdf">Computer-aided human leukocyte antigen association studies: A case study for psoriasis and severe alopecia areata.</a> </em> <br/> Human Immunology, 71(8): 783–788, 2010. </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro, A. Godi, and M. Labbé.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/7ed1d12f3df4e75d6dbaa52fa9923c5b8ac045db/SitoWebMedia/Articles/PPH.pdf">A class representative model for pure parsimony haplotyping.</a> </em> <br/> INFORMS Journal on Computing, 22(2): 195–209, 2010. </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro and M. Labbé.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/7ed1d12f3df4e75d6dbaa52fa9923c5b8ac045db/SitoWebMedia/Articles/PPH0.pdf">The pure parsimony haplotyping problem: Overview and computational advances.</a> </em> <br/> International Transactions in Operational Research, 16(5): 561–584, 2009. </p>
-                    </li>
-                  </ul>
-                  <h4>
-                    <span class="text-danger">Graph Theory and Discrete Mathematics</span>
-                  </h4>
-                  <ul>
-                    <li>
-                      <strong>D. Catanzaro, S. Chaplick, S. Felsner, B. V. Halldórsson, M. M. Halldórsson, T. Hixon, and J. Stacho.</strong> <br/> 
-                      <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/7ed1d12f3df4e75d6dbaa52fa9923c5b8ac045db/SitoWebMedia/Articles/MPTG.pdf">Max point-tolerance graphs.</a> </em>
-                       <br/> Discrete Applied Mathematics, 216(1): 84–97, 2017.
-                    </li>
-                  </ul>
-                  <h4>
-                    <span class="text-danger">Integer Programming and Cutting-Plane Methods</span>
-                  </h4>
-                  <ul>
-                    <li>
-                      <strong>D. Catanzaro, S. Coniglio, and F. Furini.</strong> <br/> 
-                      <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/7ed1d12f3df4e75d6dbaa52fa9923c5b8ac045db/SitoWebMedia/Articles/Cover.pdf">On the exact separation of cover inequalities of maximum-depth.</a> </em> <br/> Optimization Letters, 16(2): 449–469, 2022.
-                    </li>
-                  </ul>
-                  <h4>
-                    <span class="text-danger">Industrial Applications and Operations Research</span>
-                  </h4>
-                  <ul>
-                    <li>
-                      <p> <strong>H. Dehaybe, D. Catanzaro, and P. Chevalier.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/DRL.pdf">Deep reinforcement learning for inventory optimization with non-stationary uncertain demand.</a> </em> <br/> European Journal of Operational Research, 314(2): 433–445, 2024. </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro, R. Pesenti, and R. Ronco.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/JS_Time_of_USE.pdf">Job scheduling under time-of-use energy tariffs for sustainable manufacturing: A survey.</a> </em> <br/> European Journal of Operational Research, 308(3): 1091–1109, 2023. </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro, R. Pesenti, and R. Ronco.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/ASCP.pdf">A new fast and accurate heuristic for the automatic scene detection problem.</a> </em> <br/> Computers &amp; Operations Research, 136: 105495, 2021. </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro, L. Gouveia, and M. Labbé.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/JSTSP.pdf">Improved integer linear programming formulations for the job sequencing and tool switching problem.</a> </em> <br/> European Journal of Operational Research, 244(3): 766–777, 2015. </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro and C. Engelbeen.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/MCSP.pdf">An integer linear programming formulation for the minimum cardinality segmentation problem.</a> </em> <br/> Algorithms, 8(4): 999–1020, 2015. </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro, M. Labbé, and M. Salazar-Neumann.</strong> <br/> 
-                        <em> <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/USPP.pdf">Reduction approaches for robust shortest path problems.</a> </em> <br/> Computers &amp; Operations Research, 38(11): 1610–1619, 2011. </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro, E. Gourdin, M. Labbé, and F. A. Özsoy.</strong> <br/> 
-                        <em> 
-                          <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/PHLRP.pdf">A branch-and-cut algorithm for the partitioning-hub location-routing problem.</a> </em> <br/> Computers &amp; Operations Research, 38(2): 539–549, 2011. </p>
-                    </li>
-                  </ul>
-                  <h4 id="under-review">
-                    <span class="text-danger">Manuscripts Under Review</span>
-                  </h4>
-                  <ul>
-                    
-                    <li>
-
-
-
-                      <p> <strong>D. Catanzaro, R. Pesenti, and R. Ronco.</strong> <br/> 
-                        <em>
-                         <a download="" href="https://research.dial.uclouvain.be/entities/publication/123eebe9-3334-483a-b00b-2f8691ffc762">
-                             Spectral structure of path-length density matrices of unrooted binary trees</a>
-                      </em>
-                      <br/>SIAM Journal on Matrix Analysis and Applications (SIMAX), minor revision pending, 2026. </p>
-                    </li>   
-                    
-                    <li>
-                      <p> <strong>D. Catanzaro, R. Pesenti, and F. Pisanu.</strong> <br/> 
-                        <em>On the Approximation Ratio of the Neighbor-Joining Algorithm</em>, submitted to Bioinformatics, 2026. <br/> <em>(Part of this work has been presented at the Phylogenetics Workshop, Lorentz Centre, University of Leiden, the Netherlands, on June 29 - July 3, 2026)</em> 
-                      </p>
-                    </li>     
-                                         
-
-                  </ul>
-                  <h4>
-                    <span class="text-danger">Peer-Reviewed Conference Proceedings</span>
-                  </h4>
-                  <ul>
-                    <li>
-                      <p> <strong>E. Legrand, V. Coppé, D. Catanzaro, and P. Schaus.</strong> <br/> <em>
-                        <a href="https://doi.org/10.1007/978-3-031-95976-9_5">
-                          A dynamic programming approach for the job sequencing and tool switching problem</a>
-                        </em>
-                        <br/>In <em>Integration of Constraint Programming, Artificial Intelligence, and Operations Research</em> (CPAIOR 2025), G. Tack (Ed.), Lecture Notes in Computer Science, 15763, 70–85, Springer, 2025.<br/>
-                      </p>
-                    </li>
-                  </ul>
-                  <h4 id="working-papers">
-                    <span class="text-danger">Working Papers and Ongoing Research</span>
-                  </h4>
-                  <ul>
-
-                    <li>
-                      <p> <strong>D. Catanzaro, M. Frohn, and M. Hayamizu.</strong> <br/> <em>Inferring single-cell cyclic dynamics: A distance-based framework for gene expression profiling</em>, 2026. </p>
-                    </li>
-                   <li>
-                      <p> <strong>D. Catanzaro, R. Pesenti, and F. Pisanu.</strong> <br/> 
-                        <em>On the Extension Complexity of the Balanced Minimum Evolution Polytope</em>, 2026.
-                      </p>
-                    </li>  
-                    
-
-                    <li>
-                      <p> <strong>D. Catanzaro, B. Pierre, and R. Pesenti.</strong> <br/> <em>An improved exact solution algorithm for the Balanced Minimum Evolution Problem</em>, 2026. </p>
-                    </li>                    
-                    <li>
-                      <p> <strong>D. Catanzaro and R. Pesenti.</strong> <br/> <em>On numerical stability of the balanced minimum evolution	problem</em>, 2026. </p>
-                    </li>
-                    <li>
-                      <p> <strong>D. Catanzaro.</strong> <br/> <em>On the relationships between the minimum evolution and the maximum likelihood principles of phylogeny estimation</em>, 2026. </p>
+                      <span class="pub-year">2011</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/PHLRP.pdf">A branch-and-cut algorithm for the partitioning-hub location-routing problem</a>
+                        <p class="pub-ref">D. Catanzaro, E. Gourdin, M. Labbé, and F. A. Özsoy. <em>Computers &amp; Operations Research</em>, 38(2), 539-549.</p>
+                        <p class="pub-note">Introduces a hub location problem that combines graph partitioning and routing, with applications to Internet routing and ground freight distribution, and solves it exactly by integer programming.</p>
+                      </div>
                     </li>
                   </ul>
                 </div>
               </div>
             </div>
-            <div class="section level3" id="codes">
+            <div class="section level3 pub-block" id="classification">
+              <div class="pub-head">
+                <h3>
+                  Publications by Research Area
+                </h3>
+                <button type="button" class="fold-all" aria-expanded="true" hidden>Hide all</button>
+              </div>
+              <div class="fold-group">
+              <details class="fold" id="trees-and-networks" open>
+                <summary><h4>Tree and Network Optimization, Computational Phylogenetics, and Mathematical Biology <span class="fold-count">(23)</span></h4></summary>
+                <div class="fold-body">
+                  <ul class="pub-list">
+                    <li>
+                      <span class="pub-year">2027</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/12b06fae647801ab6148600d20b6698c8480e8e6/SitoWebMedia/Articles/DISOPT100974.pdf">A characterization of path-length matrices of unrooted binary trees</a>
+                        <p class="pub-ref">D. Catanzaro, R. Pesenti, and R. Ronco. <em>Discrete Optimization</em>, 63, 100974.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2027</span>
+                      <div>
+                        <a class="pub-title" href="https://onlinelibrary.wiley.com/doi/10.1002/net.70069">Hardness of Linear Variants of the Balanced Minimum Evolution Problem</a>
+                        <p class="pub-ref">D. Catanzaro, G. Joret, B. Pierre, and F. Pisanu. <em>Networks</em>, 89(1), 80-91.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2026</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/5f93f025c83ce6f53a8b842c24131957a3d8497b/SitoWebMedia/Articles/1-s2.0-S0167637726000350-main.pdf">A note on the approximability of the balanced minimum evolution problem</a>
+                        <p class="pub-ref">D. Catanzaro, R. Pesenti, and F. Pisanu. <em>Operations Research Letters</em>, 67, 107438.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2026</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/caee85c2e2d9144cec5510ed49b3bfc25da10457/SitoWebMedia/Articles/OptimizingOverUBT.pdf">Optimizing over path-length matrices of unrooted binary trees</a>
+                        <p class="pub-ref">D. Catanzaro, R. Pesenti, A. Sapucaia, and L. Wolsey. <em>Mathematical Programming, Series A</em>, 215, 453–505.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2025</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/5e26f6e709969b1eff86ec28b9db95391afc0c73/SitoWebMedia/Articles/btaf361.pdf">New heuristics for phylogeny estimation under the balanced minimum evolution criterion</a>
+                        <p class="pub-ref">D. Catanzaro, H. Dehaybe, and R. Pesenti. <em>Bioinformatics</em>, 41(7), btaf361.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2023</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/8cb5eab8b01ee0869f3050db9ccb599533102910/SitoWebMedia/Articles/btad660.pdf">An evolution strategy approach for the balanced minimum evolution problem</a>
+                        <p class="pub-ref">A. Gasparin, F. J. Camerota Verdù, D. Catanzaro, and L. Castelli. <em>Bioinformatics</em>, 39(11), btad660.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2023</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/388838aed8016287d1e3e3cdb0b2b6e766e6f686/SitoWebMedia/Articles/1-s2.0-S0305054823001727-main.pdf">A Massively Parallel Branch-&amp;-Bound Algorithm for the Balanced Minimum Evolution Problem</a>
+                        <p class="pub-ref">D. Catanzaro, M. Frohn, O. Gascuel, and R. Pesenti. <em>Computers &amp; Operations Research</em>, 158, 106308.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2022</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/cd47e044845972d1fb235853734a22e8563df1a7/SitoWebMedia/Articles/1-s2.0-S0377221721006718-main.pdf">A Tutorial on the Balanced Minimum Evolution Problem</a>
+                        <p class="pub-ref">D. Catanzaro, M. Frohn, O. Gascuel, and R. Pesenti. <em>European Journal of Operational Research</em>, 300(1): 1–19. (Invited article)</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2020</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/5f93f025c83ce6f53a8b842c24131957a3d8497b/SitoWebMedia/Articles/TR-BMEPLB2.pdf">An information theory perspective on the Balanced Minimum Evolution Problem</a>
+                        <p class="pub-ref">D. Catanzaro, M. Frohn, and R. Pesenti. <em>Operations Research Letters</em>, 48(3): 362–367.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2020</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/b7e9383773c975e70cf45db7a504fb2808aa196a/SitoWebMedia/Articles/BMEPolytope-2.pdf">On the Balanced Minimum Evolution Polytope</a>
+                        <p class="pub-ref">D. Catanzaro, R. Pesenti, and L. Wolsey. <em>Discrete Optimization</em>, 36: 100570. (<a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/b2b82c830f43162edcf9b37d2e8f8471f9050666/SitoWebMedia/Articles/TyposBMEP.txt">typos</a>)</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2019</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/568754288da499ec9556037095c887f4443fb29e/SitoWebMedia/Articles/TR-03OCT2018-2.pdf">Enumerating Vertices of the Balanced Minimum Evolution Polytope</a>
+                        <p class="pub-ref">D. Catanzaro and R. Pesenti. <em>Computers &amp; Operations Research</em>, 109: 209–217. (<a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/568754288da499ec9556037095c887f4443fb29e/SitoWebMedia/Articles/TyposEnumeratingVertices.txt">typos</a>)</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2016</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/cbd2bc46629965801d0c5d24a58a58b7f35578fe/SitoWebMedia/Articles/Ductal.pdf">Classifying the progression of ductal carcinoma from single-cell sampled data via integer linear programming: A case study</a>
+                        <p class="pub-ref">D. Catanzaro, S. E. Shackney, A. A. Schäffer, and R. Schwartz. <em>IEEE/ACM Transactions on Computational Biology and Bioinformatics</em>, 13(4): 643–655.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2015</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/cbd2bc46629965801d0c5d24a58a58b7f35578fe/SitoWebMedia/Articles/MEP2-2.pdf">A branch-price-and-cut algorithm for the minimum evolution problem</a>
+                        <p class="pub-ref">D. Catanzaro, R. Aringhieri, M. Di Summa, and R. Pesenti. <em>European Journal of Operational Research</em>, 244(3): 753–765. (<a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/cbd2bc46629965801d0c5d24a58a58b7f35578fe/SitoWebMedia/Articles/Typos.txt">typos</a>; <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/cbd2bc46629965801d0c5d24a58a58b7f35578fe/SitoWebMedia/Articles/UnlabeledTreesUpTo20.zip">unlabeled phylogenies</a>)</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2013</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/439c4eacce20cdea2b10377d2703a59ff067be5e/SitoWebMedia/Articles/BMEU.pdf">The balanced minimum evolution problem under uncertain data</a>
+                        <p class="pub-ref">D. Catanzaro, M. Labbé, and R. Pesenti. <em>Discrete Applied Mathematics</em>, 161(13–14): 1789–1804.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2013</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/439c4eacce20cdea2b10377d2703a59ff067be5e/SitoWebMedia/Articles/bmc_article.pdf">A mixed integer linear programming model to reconstruct phylogenies from single nucleotide polymorphism haplotypes under the maximum parsimony criterion</a>
+                        <p class="pub-ref">D. Catanzaro, R. Ravi, and R. Schwartz. <em>Algorithms for Molecular Biology</em>, 8:3.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2012</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/439c4eacce20cdea2b10377d2703a59ff067be5e/SitoWebMedia/Articles/BME.pdf">The balanced minimum evolution problem</a>
+                        <p class="pub-ref">D. Catanzaro, M. Labbé, R. Pesenti, and J. J. Salazar-González. <em>INFORMS Journal on Computing</em>, 24(2): 276–294.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2011</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/439c4eacce20cdea2b10377d2703a59ff067be5e/SitoWebMedia/Articles/BME0-2.pdf">Optimal solutions for the balanced minimum evolution problem</a>
+                        <p class="pub-ref">R. Aringhieri, D. Catanzaro, and M. Di Summa. <em>Computers &amp; Operations Research</em>, 38(12): 1845–1854. (<a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/cbd2bc46629965801d0c5d24a58a58b7f35578fe/SitoWebMedia/Articles/Typos.txt">typos</a>; <a download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/cbd2bc46629965801d0c5d24a58a58b7f35578fe/SitoWebMedia/Articles/UnlabeledTreesUpTo20.zip">unlabeled phylogenies</a>)</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2011</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/eedf5f0d66a7b37f9486da00bec0bc6222dd1042/SitoWebMedia/Articles/chapbook.pdf">Estimating phylogenies from molecular data</a>
+                        <p class="pub-ref">D. Catanzaro. In <em>Mathematical Approaches to Polymer Sequence Analysis and Related Problems</em>, R. Bruni (Ed.), Springer, New York, pp. 149–176 (first published online in 2010).</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2009</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/eedf5f0d66a7b37f9486da00bec0bc6222dd1042/SitoWebMedia/Articles/MEP0.pdf">The minimum evolution problem: Overview and classification</a>
+                        <p class="pub-ref">D. Catanzaro. <em>Networks</em>, 53(2): 112–125.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2009</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/eedf5f0d66a7b37f9486da00bec0bc6222dd1042/SitoWebMedia/Articles/MEP1.pdf">Mathematical models to reconstruct phylogenetic trees under the minimum evolution criterion</a>
+                        <p class="pub-ref">D. Catanzaro, M. Labbé, R. Pesenti, and J. J. Salazar-González. <em>Networks</em>, 53(2): 126–140.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2007</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/eedf5f0d66a7b37f9486da00bec0bc6222dd1042/SitoWebMedia/Articles/ACO.pdf">An ant colony optimization algorithm for phylogenetic estimation under the minimum evolution principle</a>
+                        <p class="pub-ref">D. Catanzaro, R. Pesenti, and M. C. Milinkovitch. <em>BMC Evolutionary Biology</em>, 7:228.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2006</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/eedf5f0d66a7b37f9486da00bec0bc6222dd1042/SitoWebMedia/Articles/GTR1.pdf">Assessing the applicability of the GTR nucleotide substitution model through simulations</a>
+                        <p class="pub-ref">L. Gatto, D. Catanzaro, and M. C. Milinkovitch. <em>Evolutionary Bioinformatics</em>, 2: 145–155.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2006</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/eedf5f0d66a7b37f9486da00bec0bc6222dd1042/SitoWebMedia/Articles/GTR0.pdf">A non-linear optimization procedure to estimate distances and instantaneous substitution rate matrices under the GTR model</a>
+                        <p class="pub-ref">D. Catanzaro, R. Pesenti, and M. C. Milinkovitch. <em>Bioinformatics</em>, 22(6): 708–715.</p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </details>
+              <details class="fold" id="coloring-and-covering" open>
+                <summary><h4>Coloring, Covering, and Computational Genetics <span class="fold-count">(6)</span></h4></summary>
+                <div class="fold-body">
+                  <ul class="pub-list">
+                    <li>
+                      <span class="pub-year">2019</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/7ed1d12f3df4e75d6dbaa52fa9923c5b8ac045db/SitoWebMedia/Articles/MPTG2.pdf">A Branch &amp; Price Algorithm for the Minimum Cost Clique Cover Problem in Max-Point Tolerance Graphs</a>
+                        <p class="pub-ref">L. Porretta, D. Catanzaro, B. V. Halldórsson, and B. Fortz. <em>4OR</em>, 17(1): 75–96.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2013</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/7ed1d12f3df4e75d6dbaa52fa9923c5b8ac045db/SitoWebMedia/Articles/LOHP.pdf">An integer programming formulation of the parsimonious loss of heterozygosity problem</a>
+                        <p class="pub-ref">D. Catanzaro, M. Labbé, and B. V. Halldórsson. <em>IEEE/ACM Transactions on Computational Biology and Bioinformatics</em>, 10(6): 1391–1402.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2011</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/7ed1d12f3df4e75d6dbaa52fa9923c5b8ac045db/SitoWebMedia/Articles/PPHU.pdf">A class representative model for pure parsimony haplotyping under uncertain data</a>
+                        <p class="pub-ref">D. Catanzaro, M. Labbé, and L. Porretta. <em>PLoS One</em>, 6(3): e17937.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2010</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/7ed1d12f3df4e75d6dbaa52fa9923c5b8ac045db/SitoWebMedia/Articles/Haplo.pdf">Computer-aided human leukocyte antigen association studies: A case study for psoriasis and severe alopecia areata</a>
+                        <p class="pub-ref">D. Catanzaro, M. Andrien, M. Labbé, and M. Toungouz-Nevessignsky. <em>Human Immunology</em>, 71(8): 783–788.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2010</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/7ed1d12f3df4e75d6dbaa52fa9923c5b8ac045db/SitoWebMedia/Articles/PPH.pdf">A class representative model for pure parsimony haplotyping</a>
+                        <p class="pub-ref">D. Catanzaro, A. Godi, and M. Labbé. <em>INFORMS Journal on Computing</em>, 22(2): 195–209.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2009</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/7ed1d12f3df4e75d6dbaa52fa9923c5b8ac045db/SitoWebMedia/Articles/PPH0.pdf">The pure parsimony haplotyping problem: Overview and computational advances</a>
+                        <p class="pub-ref">D. Catanzaro and M. Labbé. <em>International Transactions in Operational Research</em>, 16(5): 561–584.</p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </details>
+              <details class="fold" id="graph-theory" open>
+                <summary><h4>Graph Theory and Discrete Mathematics <span class="fold-count">(1)</span></h4></summary>
+                <div class="fold-body">
+                  <ul class="pub-list">
+                    <li>
+                      <span class="pub-year">2017</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/7ed1d12f3df4e75d6dbaa52fa9923c5b8ac045db/SitoWebMedia/Articles/MPTG.pdf">Max point-tolerance graphs</a>
+                        <p class="pub-ref">D. Catanzaro, S. Chaplick, S. Felsner, B. V. Halldórsson, M. M. Halldórsson, T. Hixon, and J. Stacho. <em>Discrete Applied Mathematics</em>, 216(1): 84–97.</p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </details>
+              <details class="fold" id="integer-programming" open>
+                <summary><h4>Integer Programming and Cutting-Plane Methods <span class="fold-count">(1)</span></h4></summary>
+                <div class="fold-body">
+                  <ul class="pub-list">
+                    <li>
+                      <span class="pub-year">2022</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/7ed1d12f3df4e75d6dbaa52fa9923c5b8ac045db/SitoWebMedia/Articles/Cover.pdf">On the exact separation of cover inequalities of maximum-depth</a>
+                        <p class="pub-ref">D. Catanzaro, S. Coniglio, and F. Furini. <em>Optimization Letters</em>, 16(2): 449–469.</p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </details>
+              <details class="fold" id="industrial-applications" open>
+                <summary><h4>Industrial Applications and Operations Research <span class="fold-count">(7)</span></h4></summary>
+                <div class="fold-body">
+                  <ul class="pub-list">
+                    <li>
+                      <span class="pub-year">2024</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/DRL.pdf">Deep reinforcement learning for inventory optimization with non-stationary uncertain demand</a>
+                        <p class="pub-ref">H. Dehaybe, D. Catanzaro, and P. Chevalier. <em>European Journal of Operational Research</em>, 314(2): 433–445.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2023</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/JS_Time_of_USE.pdf">Job scheduling under time-of-use energy tariffs for sustainable manufacturing: A survey</a>
+                        <p class="pub-ref">D. Catanzaro, R. Pesenti, and R. Ronco. <em>European Journal of Operational Research</em>, 308(3): 1091–1109.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2021</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/ASCP.pdf">A new fast and accurate heuristic for the automatic scene detection problem</a>
+                        <p class="pub-ref">D. Catanzaro, R. Pesenti, and R. Ronco. <em>Computers &amp; Operations Research</em>, 136: 105495.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2015</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/JSTSP.pdf">Improved integer linear programming formulations for the job sequencing and tool switching problem</a>
+                        <p class="pub-ref">D. Catanzaro, L. Gouveia, and M. Labbé. <em>European Journal of Operational Research</em>, 244(3): 766–777.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2015</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/MCSP.pdf">An integer linear programming formulation for the minimum cardinality segmentation problem</a>
+                        <p class="pub-ref">D. Catanzaro and C. Engelbeen. <em>Algorithms</em>, 8(4): 999–1020.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2011</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/USPP.pdf">Reduction approaches for robust shortest path problems</a>
+                        <p class="pub-ref">D. Catanzaro, M. Labbé, and M. Salazar-Neumann. <em>Computers &amp; Operations Research</em>, 38(11): 1610–1619.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2011</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/PHLRP.pdf">A branch-and-cut algorithm for the partitioning-hub location-routing problem</a>
+                        <p class="pub-ref">D. Catanzaro, E. Gourdin, M. Labbé, and F. A. Özsoy. <em>Computers &amp; Operations Research</em>, 38(2): 539–549.</p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </details>
+              <details class="fold" id="conference-proceedings" open>
+                <summary><h4>Peer-Reviewed Conference Proceedings <span class="fold-count">(1)</span></h4></summary>
+                <div class="fold-body">
+                  <ul class="pub-list">
+                    <li>
+                      <span class="pub-year">2025</span>
+                      <div>
+                        <a class="pub-title" href="https://doi.org/10.1007/978-3-031-95976-9_5">A dynamic programming approach for the job sequencing and tool switching problem</a>
+                        <p class="pub-ref">E. Legrand, V. Coppé, D. Catanzaro, and P. Schaus. In <em>Integration of Constraint Programming, Artificial Intelligence, and Operations Research</em> (CPAIOR 2025), G. Tack (Ed.), Lecture Notes in Computer Science, 15763, 70–85, Springer.</p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </details>
+              <details class="fold" id="under-review" open>
+                <summary><h4>Manuscripts Under Review <span class="fold-count">(2)</span></h4></summary>
+                <div class="fold-body">
+                  <ul class="pub-list">
+                    <li>
+                      <span class="pub-year">2026</span>
+                      <div>
+                        <a class="pub-title" download="" href="https://research.dial.uclouvain.be/entities/publication/123eebe9-3334-483a-b00b-2f8691ffc762">Spectral structure of path-length density matrices of unrooted binary trees</a>
+                        <p class="pub-ref">D. Catanzaro, R. Pesenti, and R. Ronco. <em>SIAM Journal on Matrix Analysis and Applications</em> (SIMAX), minor revision pending.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2026</span>
+                      <div>
+                        <span class="pub-title">On the Approximation Ratio of the Neighbor-Joining Algorithm</span>
+                        <p class="pub-ref">D. Catanzaro, R. Pesenti, and F. Pisanu. Submitted to <em>Bioinformatics</em>.</p>
+                        <p class="pub-note">Part of this work has been presented at the Phylogenetics Workshop, Lorentz Centre, University of Leiden, the Netherlands, on June 29 - July 3, 2026.</p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </details>
+              <details class="fold" id="working-papers" open>
+                <summary><h4>Working Papers and Ongoing Research <span class="fold-count">(5)</span></h4></summary>
+                <div class="fold-body">
+                  <ul class="pub-list">
+                    <li>
+                      <span class="pub-year">2026</span>
+                      <div>
+                        <span class="pub-title">Inferring single-cell cyclic dynamics: A distance-based framework for gene expression profiling</span>
+                        <p class="pub-ref">D. Catanzaro, M. Frohn, and M. Hayamizu.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2026</span>
+                      <div>
+                        <span class="pub-title">On the Extension Complexity of the Balanced Minimum Evolution Polytope</span>
+                        <p class="pub-ref">D. Catanzaro, R. Pesenti, and F. Pisanu.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2026</span>
+                      <div>
+                        <span class="pub-title">An improved exact solution algorithm for the Balanced Minimum Evolution Problem</span>
+                        <p class="pub-ref">D. Catanzaro, B. Pierre, and R. Pesenti.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2026</span>
+                      <div>
+                        <span class="pub-title">On numerical stability of the balanced minimum evolution problem</span>
+                        <p class="pub-ref">D. Catanzaro and R. Pesenti.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="pub-year">2026</span>
+                      <div>
+                        <span class="pub-title">On the relationships between the minimum evolution and the maximum likelihood principles of phylogeny estimation</span>
+                        <p class="pub-ref">D. Catanzaro.</p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </details>
+              </div>
+            </div>
+            <div class="section level3 pub-block" id="codes">
               <h3>
                 Software, Algorithms, and Research Data
               </h3>
@@ -848,25 +1082,19 @@
                 Please contact me if you need specific problem instances or the source code for any of the above works.
               </p>
             </div>
-            <div class="section level3" id="journals-metrics">
+            <div class="section level3 pub-block" id="journals-metrics">
               <h3>
                 Publication Venues and Research Profiles
               </h3>
-              <ul>
-                <li>Scopus author profile: <a class="uri" href="https://www.scopus.com/authid/detail.uri?authorId=36019847100">Scopus</a></li>
-                <li>Google Scholar profile: <a class="uri" href="https://scholar.google.com/citations?user=YUHMFMMAAAAJ">Google Scholar</a></li>
-                <li>ORCID: <a class="uri" href="https://orcid.org/0000-0001-9427-1562">https://orcid.org/0000-0001-9427-1562</a> </li>
-              </ul>
-            </div>
             <details class="fold" id="journals-list">
-              <summary><h3>Journals <span class="fold-count">(19, with the number of articles in each)</span></h3></summary>
+              <summary><h4>Journals <span class="fold-count">(37 articles in 19 journals)</span></h4></summary>
               <div class="fold-body">
             <div class="row">
               <div class="col-6 col-12-small">
                 <div class="section level3" id="journals-in-operations-research">
-                  <h3>
+                  <h4>
                     Journals in Operations Research
-                  </h3>
+                  </h4>
                   <ul>
                     <li>Computers &amp; Operations Research <strong>(6)</strong></li>
                     <li>Discrete Applied Mathematics <strong>(2)</strong></li>
@@ -884,9 +1112,9 @@
               </div>
               <div class="col-6 col-12-small">
                 <div class="section level3" id="journals-in-bioinformatics">
-                  <h3>
+                  <h4>
                     Journals in Bioinformatics
-                  </h3>
+                  </h4>
                   <ul>
                     <li>Bioinformatics <strong>(3)</strong></li>
                     <li>Algorithms for Molecular Biology <strong>(1)</strong></li>
@@ -902,6 +1130,12 @@
             </div>
               </div>
             </details>
+              <ul>
+                <li>Scopus author profile: <a class="uri" href="https://www.scopus.com/authid/detail.uri?authorId=36019847100">Scopus</a></li>
+                <li>Google Scholar profile: <a class="uri" href="https://scholar.google.com/citations?user=YUHMFMMAAAAJ">Google Scholar</a></li>
+                <li>ORCID: <a class="uri" href="https://orcid.org/0000-0001-9427-1562">https://orcid.org/0000-0001-9427-1562</a> </li>
+              </ul>
+            </div>
           </section>
           
           <!-- Talks -->
@@ -1517,6 +1751,24 @@
         });
         window.addEventListener('hashchange', revealHash);
         revealHash();
+
+        // Show or hide all the publication lists at once
+        const allButton = document.querySelector('.fold-all');
+        const groups = Array.from(document.querySelectorAll('.fold-group > details'));
+
+        function labelButton() {
+          const every = groups.every(function (d) { return d.open; });
+          allButton.textContent = every ? 'Hide all' : 'Show all';
+          allButton.setAttribute('aria-expanded', every ? 'true' : 'false');
+        }
+
+        allButton.addEventListener('click', function () {
+          const open = !groups.every(function (d) { return d.open; });
+          groups.forEach(function (d) { d.open = open; });
+        });
+        groups.forEach(function (d) { d.addEventListener('toggle', labelButton); });
+        labelButton();
+        allButton.hidden = false;
 
         // Highlight the section being read
         const links = Array.from(navPanel.querySelectorAll('a[data-section]'));
