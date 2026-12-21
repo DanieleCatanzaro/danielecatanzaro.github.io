@@ -60,3 +60,6 @@ article{font-variant-numeric:lining-nums}
 .eq.split math{font-size:1.22em}
 @media(max-width:600px){.eq math,.eq.split math{font-size:1.02em}}
 .eq.split.cont{column-gap:.3em}
+/* Mathematics inside sentences: same font, sized to sit on the line of text. */
+math:not([display="block"]){font-size:1.12em}
+.nw{white-space:nowrap}
