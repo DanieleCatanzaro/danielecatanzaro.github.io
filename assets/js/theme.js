@@ -1,7 +1,13 @@
 (function () {
   var root = document.documentElement;
   function stored() { try { return localStorage.getItem('bmep-light') === 'yes'; } catch (e) { return false; } }
-  function apply(v) { root.setAttribute('data-theme', v ? 'light' : 'dark'); root.classList.toggle('light', v); }
+  function apply(v) {
+    root.setAttribute('data-theme', v ? 'light' : 'dark'); root.classList.toggle('light', v);
+    // Tell Safari the page colour, for the status-bar area.
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); }
+    m.content = v ? '#ebe6dc' : '#0b1018';
+  }
   apply(stored());
   // A page restored by the Back button keeps its old state: read the choice again.
   window.addEventListener('pageshow', function () { apply(stored()); });

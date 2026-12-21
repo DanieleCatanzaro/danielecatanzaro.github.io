@@ -30,3 +30,6 @@
 .site-bar .brand {border-left:0;padding-left:0;font-size:15px;letter-spacing:.04em}
 .site-bar .brand a + a {margin-left:14px;padding-left:14px}
 @media(max-width:600px){.site-bar .brand {font-size:15px;padding-left:0;margin-right:auto}.site-bar .brand a + a{margin-left:12px;padding-left:12px}}
+/* On iPhone, Safari lets the page scroll under the status bar, above this bar:
+   carry the bar's background upward so no text shows there. Width is unchanged. */
+.site-bar::before {content:"";position:absolute;left:0;right:0;bottom:100%;height:160px;background:var(--bg);pointer-events:none}
