@@ -91,8 +91,9 @@ footer{border-top:2px solid var(--water);margin-top:4rem;padding-top:1rem;font-s
 <header class="hero">
 <div class="hero-text">
 <h1>The Balanced Minimum Evolution Problem</h1>
-<p class="lede">Given the evolutionary distances between <i>n</i> species, find the tree that explains them with the least total evolution. Each distance counts half as much for every extra edge that separates the two species.</p>
-<p>That rule is a walk on the tree. Start from a leaf, never turn back, and toss a coin at every fork. The more likely the walk is to cross a branch, the wider the branch is drawn.</p>
+<p class="lede">Which tree best explains the evolutionary distances between <i>n</i> species? The Balanced Minimum Evolution Problem selects the unrooted binary tree of minimum length, where the weight of each distance halves with every additional edge on the path between the two species.</p>
+<p>Up to constants, this length is also the expected distance between the two ends of a random walk on the tree, the average cost of a family of travelling salesman tours, and a cross-entropy between the tree and the data. Neighbor-Joining, one of the most popular methods in phylogenetics, is a greedy heuristic for this problem. Finding an optimal tree is NP-hard, and exact algorithms reach only a few dozen species.</p>
+<p>The figure shows the random walk. It starts from a leaf, never turns back, and at every fork takes either branch with equal probability. The wider a branch, the more likely the walk is to cross it.</p>
 <p class="by">By <a href="../index.html">Daniele Catanzaro</a>. Last updated in December 2026.</p>
 </div>
 <div class="walk" id="walk">
