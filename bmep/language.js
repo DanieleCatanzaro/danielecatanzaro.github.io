@@ -55,7 +55,7 @@
       const count = +key.match(/\d+/)[0]+1;
       return ["Alberi ottimi, incluso questo","Arbres optimaux, dont celui-ci","Árboles óptimos, incluido este"][locale]+" · "+count;
     }
-    if (key.startsWith("This tree is ")) {
+    if (key.startsWith("This tree is ") && !key.startsWith("This tree is optimal for ")) {
       const gap = key.match(/[\d.]+%/);
       return gap ? ["Scarto dall’ottimo","Écart à l’optimum","Brecha respecto al óptimo"][locale]+" · "+gap[0]
         : ["L’albero supera l’ottimo di lunghezza zero.","L’arbre dépasse l’optimum de longueur nulle.","El árbol supera el óptimo de longitud cero."][locale];

@@ -99,6 +99,7 @@
       translate(document.body, pack);
     }
     root.lang = lang;
+    try { localStorage.setItem('bmep-language', lang); } catch (error) { /* the guide in bmep/ opens in the same language */ }
     code.textContent = lang.toUpperCase();
     button.setAttribute('aria-label', (pack ? pack.language : 'Language') + ': ' + lang.toUpperCase());
     links.forEach(function (link) {
