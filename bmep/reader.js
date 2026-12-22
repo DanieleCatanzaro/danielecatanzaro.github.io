@@ -73,7 +73,11 @@ function render(){
 // Preserve links to topics that moved out of the original single-page edition.
 const chaptersByAnchor={definition:'problem',history:'history',applications:'applications',statistics:'statistics',readings:'interpretations',entropy:'entropy',likelihood:'likelihood',quartet:'problem',lab:'problem'};
 const oldTopic=location.hash.slice(1);
-if($('origin') && Object.hasOwn(chaptersByAnchor,oldTopic)) location.replace(chaptersByAnchor[oldTopic]+'.html');
+if($('origin') && Object.hasOwn(chaptersByAnchor,oldTopic)){
+ const target=chaptersByAnchor[oldTopic];
+ const moved={applications:'#topic-applications',statistics:'problem.html#topic-statistics',entropy:'interpretations.html#topic-entropy'};
+ location.replace(moved[target]||target+'.html');
+}
 const menu=$('chapters');
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
 document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});

@@ -23,52 +23,38 @@ h2{font-size:20px;line-height:1.5;letter-spacing:-.01em;margin:1.9em 0 .6em}
 strong{font-weight:600}
 article a{text-decoration:underline}
 blockquote{margin:1.6em 0;padding:.1em 0 .1em 1.2em;border-left:2px solid var(--b);text-wrap:balance}
-figure{margin:1.8em 0;padding:clamp(14px,3vw,26px);background:var(--wash);border-radius:8px;font:15px/1.55 var(--reading-ui);font-variant-numeric:tabular-nums}
+figure{margin:1.8em 0;padding:clamp(14px,3vw,26px);background:var(--wash);border-radius:8px;font:calc(1em - 1.5pt)/1.55 var(--reading-ui);font-variant-numeric:tabular-nums}
 figure:empty{display:none}
 figcaption{margin-bottom:1rem;color:var(--c);font-weight:700}
 button,select{background:var(--panel);border:1px solid var(--line);padding:.5em .85em;border-radius:6px;font:inherit;color:var(--fg)}
 button:hover,button[aria-pressed=true]{border-color:var(--a);color:var(--a)}
 .controls{display:flex;flex-wrap:wrap;gap:.45em;justify-content:center;align-items:center;margin:.6rem 0}
-svg{display:block;margin:auto;max-width:100%}figure svg{width:min(100%,480px)}svg text{fill:var(--fg);text-anchor:middle;font:bold 17px system-ui}
+svg{display:block;margin:auto;max-width:100%}figure svg{width:min(100%,480px)}svg text{fill:var(--fg);text-anchor:middle;font:bold 1em system-ui}
 sub,sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline}
 sub{bottom:-.3em}sup{top:-.45em}
 aside{margin-top:2em;padding:1.1em 1.3em;background:var(--wash);border-radius:8px;color:var(--muted);font-size:15px;overflow-wrap:anywhere}
 aside h2{margin:0 0 .4em;font-size:16px;color:var(--c)}aside p{margin:.4em 0}aside li{margin:.65em 0}aside ul{padding-left:1.2em}
 footer{display:flex;flex-wrap:wrap;gap:.45em;justify-content:space-between;align-items:center;margin-top:1.6em;font-size:15px}
 footer a{text-decoration:none;font-weight:600}
-.contents{margin-top:2em}
-.contents summary{color:var(--c);font-weight:700;margin-bottom:.8em}
-.contents div{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.5em}
-.contents a{display:block;padding:.55em .8em;background:var(--wash);border-radius:6px;text-decoration:none;font-size:15px;font-weight:600}
-.contents small{color:var(--muted);margin-right:.8em;font-weight:400;font-variant-numeric:tabular-nums}
 article details{margin-top:1.4rem}
 .contents [aria-current]{color:var(--b)}
 input[type=range]{width:100%;accent-color:var(--a)}table{width:100%;border-collapse:collapse;text-align:center;font-size:inherit}td,th{padding:.45em .2em;border-bottom:1px solid var(--line)}td button{padding:.4em}
 output{color:var(--b);display:block;text-align:center;margin-top:1em;font-weight:600}mark{background:var(--b);color:var(--bg)}
-.dna{font:bold clamp(15px,4vw,21px)/1.8 monospace;letter-spacing:.08em;text-align:center;white-space:pre}
+.dna{font:bold 1em/1.8 monospace;letter-spacing:.08em;text-align:center;white-space:pre}
 .skip{position:absolute;left:-200vw}.skip:focus{left:0;z-index:2100;background:var(--bg)}
-@media(max-width:600px){body{font-size:15.5px}figure{font-size:13px;margin-inline:-.6em;padding:12px}td button{padding:.35em .1em}.dna{letter-spacing:0}footer{font-size:13px}}
-@media print{.site-bar,footer,.contents{display:none}figure{break-inside:avoid}main{background:none;padding:0}}
-@media(max-width:390px){.dna{font-size:clamp(13px,4.4vw,16px)}td{padding:4px 1px}#matrix td button{font-size:11px}}
+@media(max-width:600px){body{font-size:15.5px}figure{margin-inline:-.6em;padding:12px}td button{padding:.35em .1em}.dna{letter-spacing:0}footer{font-size:13px}}
+@media print{.site-bar,footer{display:none}figure{break-inside:avoid}main{background:none;padding:0}}
+@media(max-width:390px){td{padding:4px 1px}#matrix td button{font-size:inherit;padding-inline:0}}
 article{font-variant-numeric:lining-nums}
 .nw{white-space:nowrap}
 .site-bar #chapters>div{max-height:min(78vh,calc(100dvh - 85px - env(safe-area-inset-top,0px)));overscroll-behavior:contain}
-.site-bar #chapters .part summary,.contents .part summary{display:flex;align-items:center;justify-content:space-between;font:600 15px/1.35 var(--reading-ui);min-height:44px;height:auto;padding:8px;margin:0;color:var(--fg);list-style:none}
-.part summary:after{content:'+';color:var(--b);font-size:18px}
-.part[open]>summary:after{content:'−'}
-.site-bar .part,.contents .part{border-top:1px solid var(--line)}
-.part section{padding:0 0 .55rem .65rem}
-.site-bar #chapters .overview,.chapterlist h2,.site-bar #chapters .part[open] summary{color:var(--c)}
-.site-bar .part a{font-size:14px}
-.site-bar .part a[aria-current]{background:var(--panel);border-radius:5px}
-.contents section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.5em}
 .chapterlist a{display:flex;gap:1em;align-items:baseline;text-decoration:none;padding:.7em 0;border-top:1px solid var(--line);font-weight:600}
 .chapterlist small{color:var(--b);font-variant-numeric:tabular-nums}
 .chapterlist p{max-width:72ch}
 .tag a{color:var(--a);text-underline-offset:.2em}
 figure{overflow-x:auto}
 #rays svg{max-width:370px}
-#rays text{font:600 14px var(--reading-ui)}
+#rays text{font:600 1em var(--reading-ui)}
 #rays label{display:block;color:var(--fg);text-align:left}
 @media(max-width:600px){.site-bar #chapters>div{width:min(325px,calc(100vw - 3rem))}main{width:calc(100% - 2rem)}}
 
@@ -85,3 +71,18 @@ figure{overflow-x:auto}
  .eq{margin:1.45em -.25em}
  .eq .typeset{font-size:1.18em}
 }
+
+.site-bar #chapters .overview{border-bottom:1px solid var(--line);color:var(--c);font-weight:600}
+.site-bar #chapters a{display:flex;align-items:baseline;line-height:1.4;padding:.72em .55em}
+.site-bar #chapters small{min-width:2ch}
+.chapterlist h2{color:var(--c)}
+.chapterlist p{margin:0 0 1.1rem 2.25em;color:var(--muted)}
+h2.topic{margin-top:2.1em;padding-top:1.4em;border-top:1px solid var(--line);font-size:clamp(22px,2.4vw,28px);line-height:1.25}
+article h3{margin:1.65em 0 .45em;font-size:1.05em;line-height:1.4;color:var(--a)}
+article h3+p{margin-top:.45em}
+aside summary{color:var(--c);font-weight:600}
+aside details[open] summary{margin-bottom:.75em}
+figure .controls button{min-height:40px}
+figure .dna{overflow-x:auto}
+figure svg{width:min(100%,420px)}
+@media(max-width:360px){figure{padding-inline:7px}.dna{font-size:min(1em,3.8vw)}#matrix button{font-variant-numeric:tabular-nums}}

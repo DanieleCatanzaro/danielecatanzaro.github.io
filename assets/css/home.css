@@ -19,7 +19,6 @@ body {font:17px/1.65 var(--reading-serif)}
 html[data-theme] .top-nav .nav-links a[aria-current] {color:var(--b);box-shadow:none}
 #banner h1 {letter-spacing:-.035em;line-height:1.08}
 #banner h3 {line-height:1.45;color:var(--muted)}
-#banner .research-question {border-color:var(--b);font-style:normal;font-size:1.21em;line-height:1.45}
 h2,h3 {letter-spacing:-.014em;text-wrap:balance}
 header.major> :last-child {border-bottom:1px solid var(--line)}
 #main section p {margin-bottom:1.2em}
@@ -45,7 +44,6 @@ header.major> :last-child {border-bottom:1px solid var(--line)}
 @media(max-width:979px){:root {--fs-small:14.5px}}
 #main h4 {font-size:1em;color:var(--a);line-height:1.4}
 #main h4 .text-danger {color:inherit}
-#banner .research-question {font-size:var(--fs-small);line-height:1.6;margin-bottom:1.4em}
 .pub-year,.talk-date,.pub-note,.fold-count,.fold-all,.fold-all:hover,.footer-small {font-size:var(--fs-small)}
 #main h3 .fold-count {font-size:var(--fs-small)}
 
@@ -163,8 +161,7 @@ h1,h2,h3,h4 {letter-spacing:-.01em}
 body {font-size:16px}
 #main section p, #main section li, #banner .content p {font-size:16px}
 #main section li li {font-size:1em}
-#banner .research-question {font-size:16px}
-@media(max-width:979px){:root {--fs-small:15.5px} body, #main section p, #main section li, #banner .content p, #banner .research-question {font-size:15.5px}}
+@media(max-width:979px){:root {--fs-small:15.5px} body, #main section p, #main section li, #banner .content p {font-size:15.5px}}
 
 /* Subtitles in a soft coral, a warm partner to the slate and sky blue. */
 #main h4, #main h4 .text-danger, #main .fold > summary, #main .fold > summary h3, #main .fold > summary:hover h3 {color:var(--c)}
@@ -190,14 +187,14 @@ body > .site-bar .bar {width:calc(min(100%,1220px) - 12rem);margin-inline:auto}
    in the guide's serif italic and the lantern colour. */
 @font-face{font-family:"Guide Serif";src:url(../../bmep/fonts/guide-serif-italic.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
 #banner .content .research-question {
-  margin:1.3em 0 1.5em;padding:.15em 0 .15em 1.1em;border-left:2px solid var(--c);
+  margin:1.1em 0 1.3em;padding:.15em 0 .15em 1.1em;border-left:2px solid var(--c);
   font-family:"Guide Serif",Georgia,serif;font-style:italic;font-weight:400;
-  font-size:24px;line-height:1.38;letter-spacing:-.005em;color:var(--c);
-  max-width:26em;text-wrap:balance
+  font-size:calc(1em - 1pt);line-height:1.52;letter-spacing:-.005em;color:var(--c);
+  max-width:38em;text-wrap:balance
 }
 html[data-theme="dark"] #banner .content .research-question {text-shadow:0 0 18px rgba(241,196,140,.22)}
-@media(max-width:979px){#banner .content .research-question {font-size:21px}}
-@media(max-width:480px){#banner .content .research-question {font-size:19.5px;padding-left:.9em}}
+
+@media(max-width:480px){#banner .content .research-question {padding-left:.9em}}
 #banner .content .research-question + p{margin-top:0}@media(max-width:480px){#banner .content .research-question{text-wrap:pretty;margin-bottom:1.2em}}
 /* The name in warm ivory (dark) or the text colour (light); light blue stays for links. */
 #banner > .content > header h1 {color:var(--fg)}
@@ -206,10 +203,6 @@ html[data-theme="dark"] #banner > .content > header h1 {color:#f0ede6}
 #banner > .content > header h3, #banner > .content > header h3 a {font-weight:500}
 /* Quieter profile buttons, half-way between the wash and the panel. */
 #main .profile-links li {background:color-mix(in srgb, var(--wash) 50%, var(--panel))}
-/* A smaller guiding question. */
-#banner .content .research-question {font-size:20px;line-height:1.42;margin:1.1em 0 1.3em}
-@media(max-width:979px){#banner .content .research-question {font-size:19px}}
-@media(max-width:480px){#banner .content .research-question {font-size:18px}}
 .dani-pic picture {display:contents}
 /* Phone: tighter opening, so the guiding question comes up sooner. */
 @media(max-width:736px){
