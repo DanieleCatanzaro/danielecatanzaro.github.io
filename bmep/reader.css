@@ -30,10 +30,6 @@ button,select{background:var(--panel);border:1px solid var(--line);padding:.5em 
 button:hover,button[aria-pressed=true]{border-color:var(--a);color:var(--a)}
 .controls{display:flex;flex-wrap:wrap;gap:.45em;justify-content:center;align-items:center;margin:.6rem 0}
 svg{display:block;margin:auto;max-width:100%}figure svg{width:min(100%,480px)}svg text{fill:var(--fg);text-anchor:middle;font:bold 17px system-ui}
-/* Displayed formulas are MathML, set by the browser in a mathematical font. */
-.eq{margin:1.1em 0;padding:.2em 8px;overflow-x:auto;overflow-y:hidden;color:var(--fg)}
-math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math","Noto Sans Math",math;font-size:1.22em}
-.eq math{margin:0}
 sub,sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline}
 sub{bottom:-.3em}sup{top:-.45em}
 aside{margin-top:2em;padding:1.1em 1.3em;background:var(--wash);border-radius:8px;color:var(--muted);font-size:15px;overflow-wrap:anywhere}
@@ -51,17 +47,10 @@ input[type=range]{width:100%;accent-color:var(--a)}table{width:100%;border-colla
 output{color:var(--b);display:block;text-align:center;margin-top:1em;font-weight:600}mark{background:var(--b);color:var(--bg)}
 .dna{font:bold clamp(15px,4vw,21px)/1.8 monospace;letter-spacing:.08em;text-align:center;white-space:pre}
 .skip{position:absolute;left:-200vw}.skip:focus{left:0;z-index:2100;background:var(--bg)}
-@media(max-width:600px){body{font-size:15.5px}figure{font-size:13px;margin-inline:-.6em;padding:12px}td button{padding:.35em .1em}.dna{letter-spacing:0}.eq math{font-size:1.08em}footer{font-size:13px}}
+@media(max-width:600px){body{font-size:15.5px}figure{font-size:13px;margin-inline:-.6em;padding:12px}td button{padding:.35em .1em}.dna{letter-spacing:0}footer{font-size:13px}}
 @media print{.site-bar,footer,.contents{display:none}figure{break-inside:avoid}main{background:none;padding:0}}
 @media(max-width:390px){.dna{font-size:clamp(13px,4.4vw,16px)}td{padding:4px 1px}#matrix td button{font-size:11px}}
 article{font-variant-numeric:lining-nums}
-/* Long formulas break between their parts on narrow screens. */
-.eq.split{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:1.2em;row-gap:.4em}
-.eq.split math{font-size:1.22em}
-@media(max-width:600px){.eq math,.eq.split math{font-size:1.02em}}
-.eq.split.cont{column-gap:.3em}
-/* Mathematics inside sentences: same font, sized to sit on the line of text. */
-math:not([display="block"]){font-size:1.12em}
 .nw{white-space:nowrap}
 .site-bar #chapters>div{max-height:min(78vh,calc(100dvh - 85px - env(safe-area-inset-top,0px)));overscroll-behavior:contain}
 .site-bar #chapters .part summary,.contents .part summary{display:flex;align-items:center;justify-content:space-between;font:600 15px/1.35 var(--reading-ui);min-height:44px;height:auto;padding:8px;margin:0;color:var(--fg);list-style:none}
@@ -81,4 +70,18 @@ figure{overflow-x:auto}
 #rays svg{max-width:370px}
 #rays text{font:600 14px var(--reading-ui)}
 #rays label{display:block;color:var(--fg);text-align:left}
-@media(max-width:600px){.site-bar #chapters>div{width:min(325px,calc(100vw - 3rem))}main{width:calc(100% - 2rem)}.eq math,.eq.split math{font-size:clamp(12px,3.8vw,16px)}}
+@media(max-width:600px){.site-bar #chapters>div{width:min(325px,calc(100vw - 3rem))}main{width:calc(100% - 2rem)}}
+
+/* MathJax TeX vector glyphs, with original MathML available to assistive technology. */
+.glyphs{position:absolute;width:0;height:0;overflow:hidden}
+.typeset{display:inline-block;position:relative;max-width:100%;font-size:1.13em;line-height:1;vertical-align:baseline}
+.notation{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.typeset>svg{display:inline-block;margin:0;height:auto;max-width:100%;overflow:visible}
+.eq{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.65em .28em;margin:1.45em 0;line-height:1.25}
+.eq.split:not(.cont){column-gap:1.1em}
+.eq .typeset{font-size:1.28em;min-width:0}
+.eq .typeset>svg{display:inline-block}
+@media(max-width:600px){
+ .eq{margin:1.45em -.25em}
+ .eq .typeset{font-size:1.18em}
+}
