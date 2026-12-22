@@ -121,6 +121,33 @@ slider('scaling','Increase d̂ AB by the amount shown',0,200,75,n=>{
 });
 if($('products')){
  const {K,log}=balance(D);
- $('products').innerHTML='<figcaption>Original quartet · all candidates</figcaption>'+table(['Split','Product','−½ log₂ ℒ + K','L(T)'],names.map((x,t)=>[x,(2**log[t]).toFixed(6),f(K-log[t]/2),f(L(t))]))+out('K = '+f(K)+' · AB | CD maximizes the product');
+ $('products').innerHTML='<figcaption>Original quartet · all candidates</figcaption>'+table(['Split','Product','−½ log₂ W + K','L(T)'],names.map((x,t)=>[x,(2**log[t]).toFixed(6),f(K-log[t]/2),f(L(t))]))+out('K = '+f(K)+' · AB | CD maximizes the product');
 }
 
+
+pick('cutmass','Pairs that cross the selected branch',['Terminal at A','Internal'],i=>
+ tree(0,{},i?'':'A',!!i)+
+ (i?out('AC, AD, BC, BD · ¼ + ¼ + ¼ + ¼ = 1'):out('AB, AC, AD · ½ + ¼ + ¼ = 1')),1);
+pick('six','Entropy in bits · six leaves',['Three cherries','Caterpillar'],i=>
+ table(['Starting leaves','Word lengths','Bits per leaf'],i?
+ [['Four end leaves','1, 2, 3, 4, 4','1.875'],['Two inner leaves','2, 2, 2, 3, 3','2.25']]:
+ [['All six leaves','1, 3, 3, 3, 3','2']])+out(i?'4 × 1.875 + 2 × 2.25 = 12 bits':'6 × 2 = 12 bits'));
+pick('weights','Reference distribution · choose a starting leaf',tax,i=>
+ table(['Leaf','Distance','Weight','Probability'],tax.flatMap((x,j)=>i===j?[]:[[x,D[i][j].toFixed(3),(2**(-D[i][j])).toFixed(3),delta(i,j).toFixed(3)]]))+out('Row sum before normalization · '+f(Z[i])));
+if($('rays')){
+ const el=$('rays');
+ el.innerHTML='<figcaption>Three quartet cones projected onto the (u, v) plane</figcaption><div class="controls">'+names.map(x=>'<button>'+x+'</button>').join('')+'</div><svg viewBox="0 0 320 260" role="img" aria-label="Rays from the unresolved star to the three splits"></svg><label>Internal branch length x<input type="range" min="0" max="100" value="65"></label><output></output>';
+ const bs=[...el.querySelectorAll('button')],input=el.querySelector('input');
+ let t=0;
+ function plot(){
+  const x=input.value/100,uv=[[2*x,2*x],[-2*x,0],[0,-2*x]][t];
+  bs.forEach((b,j)=>b.setAttribute('aria-pressed',j===t));
+  el.querySelector('svg').innerHTML='<path d="M12 130H308M160 12V248" stroke="var(--line)" fill="none"/><text x="305" y="122">u</text><text x="148" y="18">v</text>'+
+   [[260,30,260,20],[60,130,58,116],[160,230,160,250]].map(([a,b,c,d],j)=>{
+    const col=x&&j===t?'var(--c)':'var(--muted)';
+    return '<path d="M160 130L'+a+' '+b+'" stroke="'+col+'" stroke-width="'+(x&&j===t?3:1.5)+'"/><text x="'+c+'" y="'+d+'" style="fill:'+col+'">'+names[j]+'</text>'
+   }).join('')+'<circle cx="160" cy="130" r="4" fill="var(--fg)"/><circle cx="'+(160+50*uv[0])+'" cy="'+(130-50*uv[1])+'" r="6" fill="var(--c)" stroke="var(--panel)"/>';
+  el.querySelector('output').textContent='x = '+x.toFixed(2)+' · '+(x?'(u, v) = ('+uv.map(z=>z.toFixed(2)).join(', ')+')':'Unresolved star');
+ }
+ bs.forEach((b,j)=>b.onclick=()=>{t=j;plot()});input.oninput=plot;plot();
+}
