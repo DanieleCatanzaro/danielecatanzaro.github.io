@@ -1,4 +1,4 @@
-// Read only public page counts. Keep the dash if statistics are unavailable.
+// Read only public page counts. Keep the previous value if statistics are unavailable.
 (async function showViews() {
   const panel = document.querySelector('.view-counts');
   const tracker = document.querySelector('script[data-goatcounter]');
@@ -10,7 +10,7 @@
 
   async function views(path) {
     const url = new URL('/counter/' + encodeURIComponent(path) + '.json', tracker.dataset.goatcounter);
-    const response = await fetch(url, {credentials: 'omit', referrerPolicy: 'no-referrer'});
+    const response = await fetch(url, {credentials: 'omit', cache: 'no-cache', referrerPolicy: 'no-referrer'});
     // GoatCounter returns JSON with count "0" and HTTP 404 for an unseen page.
     if (!response.ok && response.status !== 404) throw new Error('Public counters unavailable');
     const raw = String((await response.json()).count);
@@ -31,9 +31,35 @@
     display(panel.querySelector('[data-page]'), counts[0] + counts[1]);
     return;
   }
-  const first = await views(here);
-  display(panel.querySelector('[data-page]'), first);
-  if (!guide) return;
-  const others = await Promise.all(paths.filter(path => path !== here).map(views));
-  display(guide, others.reduce((sum, n) => sum + n, first));
-})().catch(() => { /* Keep unavailable counts marked with a dash. */ });
+  async function chapterViews(path) {
+    if (path !== '/bmep/') return views(path);
+    const [root, index] = await Promise.all([views(path), views(path + 'index.html')]);
+    return root + index;
+  }
+
+  let lastCheck = -Infinity;
+  let pending = false;
+  const interval = 15 * 60 * 1000;
+  async function refresh() {
+    if (document.hidden || pending || Date.now() - lastCheck < interval) return;
+    pending = true;
+    lastCheck = Date.now();
+    try {
+      const first = await chapterViews(here);
+      display(panel.querySelector('[data-page]'), first);
+      if (!guide) return;
+      const others = await Promise.all(paths.filter(path => path !== here).map(chapterViews));
+      display(guide, others.reduce((sum, n) => sum + n, first));
+    } catch {
+      // Keep the last complete total if any chapter fails.
+    } finally {
+      pending = false;
+    }
+  }
+  if (guide) {
+    document.addEventListener('visibilitychange', refresh);
+    window.addEventListener('pageshow', refresh);
+    window.setInterval(refresh, interval);
+  }
+  return refresh();
+})().catch(() => { /* Keep the verified minimum on the homepage. */ });
