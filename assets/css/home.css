@@ -248,9 +248,14 @@ html[data-theme="dark"] #banner > .content > header h1 {color:#f0ede6}
 #main .page-coda .footer-small{grid-area:1/2;text-align:right}
 #main .page-coda .view-counts{grid-area:1/1;justify-self:start;text-align:left;font:13px/1.6 var(--reading-ui);font-variant-numeric:tabular-nums;color:var(--view-gold)}
 #main .view-counts strong{color:inherit}
+#main .page-coda .view-counts{display:flex;align-items:baseline;gap:0 1.4em}
+#main .view-counts time{font-weight:600;white-space:nowrap;margin-left:.25em}
+@media(max-width:760px){
+  #main .page-coda .view-counts{flex-direction:column;align-items:flex-start}
+}
 @media(max-width:480px){
   #main .page-coda{column-gap:.6rem;grid-template-columns:min-content minmax(0,1fr)}
   #main .page-coda .view-counts{font-size:12px}
   #main .page-coda .view-counts span{white-space:nowrap;display:flex;flex-direction:column}
-  #main .page-coda .view-counts strong{margin-left:0}
+  #main .page-coda .view-counts :is(strong,time){margin-left:0}
 }

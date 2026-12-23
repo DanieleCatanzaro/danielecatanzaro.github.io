@@ -22,3 +22,19 @@
   }
   highlightDates();
 })();
+
+// Use the last homepage edit, even when a separate BMEP update redeploys the site.
+(async function updateHomepageDate() {
+  const stamp = document.getElementById('home-updated');
+  if (!stamp) return;
+  const response = await fetch('https://api.github.com/repos/DanieleCatanzaro/danielecatanzaro.github.io/commits?path=index.html&per_page=1',
+    {credentials: 'omit', referrerPolicy: 'no-referrer'});
+  if (!response.ok) return;
+  const [latest] = await response.json();
+  const date = new Date(latest.commit.committer.date);
+  const options = {timeZone: 'Europe/Brussels', day: '2-digit', month: '2-digit', year: 'numeric'};
+  const iso = date.toLocaleDateString('sv-SE', options);
+  if (!Number.isFinite(date.getTime()) || iso < stamp.dateTime) return;
+  stamp.dateTime = iso;
+  stamp.textContent = date.toLocaleDateString('en-GB', {...options, month: 'short', day: 'numeric'});
+})().catch(() => { /* Keep the date supplied in the HTML when GitHub is unavailable. */ });
