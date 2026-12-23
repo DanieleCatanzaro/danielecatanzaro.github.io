@@ -86,3 +86,6 @@ figure .controls button{min-height:40px}
 figure .dna{overflow-x:auto}
 figure svg{width:min(100%,420px)}
 @media(max-width:360px){figure{padding-inline:7px}.dna{font-size:min(1em,3.8vw)}#matrix button{font-variant-numeric:tabular-nums}}
+#guide-views:not([hidden]){display:flex;justify-content:center;flex-wrap:wrap;gap:.25rem 1.25rem;margin:1.55rem 0 0;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+#guide-views strong{margin-left:.3em;color:var(--b)}
+@media print{#guide-views:not([hidden]){display:none}}
