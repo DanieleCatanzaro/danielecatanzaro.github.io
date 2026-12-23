@@ -24,6 +24,13 @@
     element.removeAttribute('title');
   }
 
+  // The homepage is served under two distinct paths in GoatCounter.
+  // Leave the verified lower bound in place if either request fails.
+  if (!guide && here === '/') {
+    const counts = await Promise.all(['/', '/index.html'].map(views));
+    display(panel.querySelector('[data-page]'), counts[0] + counts[1]);
+    return;
+  }
   const first = await views(here);
   display(panel.querySelector('[data-page]'), first);
   if (!guide) return;
