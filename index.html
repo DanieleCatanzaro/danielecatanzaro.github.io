@@ -490,6 +490,12 @@
       .fold-group > .fold {
         scroll-margin-top: 4.2em;
       }
+
+      #research .research-quartet {margin:1.55em auto 1.65em;text-align:center}
+      #research .research-quartet svg {display:block;width:100%;max-width:26rem;height:auto;margin:0 auto}
+      #research .research-quartet text {text-anchor:middle;font:600 19px var(--reading-ui)}
+      #research .research-quartet figcaption {color:var(--muted);font:14px/1.5 var(--reading-ui);max-width:58ch;margin:.8em auto 0;text-wrap:balance}
+      #biography .genealogy-icon {width:1.1em;height:1.1em;vertical-align:-.18em;margin-right:.42em;color:var(--b)}
     </style>
     <link href="assets/css/reading.css?v=9" rel="stylesheet"/>
     <link href="assets/css/home.css?v=19" rel="stylesheet"/>
@@ -590,6 +596,9 @@
               the Netherlands (2013-2014), before joining UCLouvain in 2014. I was also a Visiting Professor at the Department of Management of 
               <a href="https://www.unive.it/web/en/497/">Ca’ Foscari University of Venice</a>, Italy, in 2018 and 2024.
             </p>
+            <p>
+              <svg class="genealogy-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M10 5v5M3 14v-4h14v4M10 10v4"/><circle cx="10" cy="3" r="2"/><circle cx="3" cy="16" r="2"/><circle cx="10" cy="16" r="2"/><circle cx="17" cy="16" r="2"/></svg><a href="SitoWebMedia/catanzaro2.jpg" target="_blank" rel="noopener">Mathematical Genealogy</a>
+            </p>
             <h3>
               Service
             </h3>
@@ -600,9 +609,6 @@
               Since 2025, I have served as <strong>Vice-Chair</strong> for the evaluation of the <a href="https://marie-sklodowska-curie-actions.ec.europa.eu/calls/msca-postdoctoral-fellowships-2025">Marie Skłodowska-Curie Postdoctoral Fellowships (MSCA-PF)</a> 
               under the European Commission’s Horizon Europe programme. I previously served as an evaluator for several Horizon calls of the European Commission and as a 
               <strong>Panel Member</strong> for the <a href="https://nserc-crsng.canada.ca/en/funding/review-committee/2026-discovery-research-civil-industrial-and-systems-engineering">Natural Sciences and Engineering Research Council of Canada (NSERC/CRSNG)</a> (2022-2025).
-            </p>
-            <p>
-              <a href="SitoWebMedia/catanzaro2.jpg" target="_blank" rel="noopener">Mathematical Genealogy</a>
             </p>
           </section>
 
@@ -631,6 +637,29 @@
               A fundamental difficulty is determining which collections of pairwise relationships are compatible with a single combinatorial object.
               Consider an unrooted binary tree with four leaves. Suppose the path from A to B contains just two edges. Then A and B share an internal vertex, whose third edge leads to the only other internal vertex. Both C and D must attach to that vertex, so their path also contains exactly two edges.
             </p>
+            <figure class="research-quartet">
+              <svg role="img" aria-labelledby="quartet-title quartet-desc" viewBox="0 0 400 144" xmlns="http://www.w3.org/2000/svg">
+                <title id="quartet-title">An unrooted binary tree with four leaves</title>
+                <desc id="quartet-desc">A and B meet at the left internal vertex. C and D meet at the right internal vertex. A single edge joins the two internal vertices.</desc>
+                <g fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M136 72H264" stroke="var(--muted)" stroke-width="1.8"/>
+                  <path d="M60 18 136 72 60 126" stroke="var(--b)"/>
+                  <path d="M340 18 264 72 340 126" stroke="var(--a)"/>
+                </g>
+                <g fill="var(--fg)" stroke="var(--panel)" stroke-width="1.5">
+                  <circle cx="136" cy="72" r="5.6"/><circle cx="264" cy="72" r="5.6"/>
+                </g>
+                <g fill="var(--b)">
+                  <circle cx="60" cy="18" r="4.5"/><circle cx="60" cy="126" r="4.5"/>
+                  <text x="40" y="24">A</text><text x="40" y="132">B</text>
+                </g>
+                <g fill="var(--a)">
+                  <circle cx="340" cy="18" r="4.5"/><circle cx="340" cy="126" r="4.5"/>
+                  <text x="360" y="24">C</text><text x="360" y="132">D</text>
+                </g>
+              </svg>
+              <figcaption>The paths A–B and C–D each span two edges. The path A–C crosses the central edge and spans three.</figcaption>
+            </figure>
             <p>
               Such dependencies impose combinatorial and algebraic constraints on the distances. Characterizing these constraints provides a mathematical foundation for optimization over the entire family of admissible trees.
             </p>
