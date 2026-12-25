@@ -239,3 +239,17 @@ html[data-theme="dark"] #banner > .content > header h1 {color:#f0ede6}
 .nb {white-space:nowrap}
 .eq {display:flex;justify-content:center;margin:1.2em 0 1.6em}
 .eq .typeset {font-size:1.2em;min-width:0}
+
+#main #hidden-structures {
+  color:var(--b);
+  font-size:1.4em;
+  line-height:1.28;
+  margin:2.4em 0 .28em;
+}
+#main #research .research-subtitle {
+  color:var(--muted);
+  font-size:calc(1em - 1pt);
+  line-height:1.5;
+  text-wrap:balance;
+  margin:0 0 1.65em;
+}
