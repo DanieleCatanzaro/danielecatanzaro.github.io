@@ -244,7 +244,7 @@ html[data-theme="dark"] #banner > .content > header h1 {color:#f0ede6}
   color:var(--b);
   font-size:1.4em;
   line-height:1.28;
-  margin:2.4em 0 .28em;
+  margin:1em 0 .28em;
 }
 #main #research .research-subtitle {
   color:var(--muted);
