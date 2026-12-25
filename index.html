@@ -494,16 +494,8 @@
       #main #research > h2 {margin-bottom:.4em}
       #main #research > h3:not(#funding):not(#hidden-structures) {margin:1.15em 0 .45em}
       #main #research > p:not(.research-subtitle) {margin:0 0 .75em}
-      #main #research .research-topic {
-        border:1px solid rgba(202,151,78,.45);
-        border-color:color-mix(in srgb,var(--c) 43%,transparent);
-        border-radius:8px;
-        margin:1em 0;
-        padding:clamp(.85rem,2vw,1.25rem) clamp(.9rem,2.4vw,1.5rem);
-        overflow-wrap:anywhere;
-      }
-      #main #research .research-topic > h3 {margin:0 0 .45em}
-      #main #research .research-topic > p {margin:0}
+      #main #research > #integer-programming-research,
+      #main #research > #uncertainty-learning {color:var(--b)}
       #research .research-quartet {margin:1.55em auto 1.65em;text-align:center}
       #research .research-quartet svg {display:block;width:100%;max-width:26rem;height:auto;margin:0 auto}
       #research .research-quartet text {text-anchor:middle;font:600 19px var(--reading-ui)}
@@ -640,18 +632,14 @@
             <p id="discrete-optimization">
               My research concerns the <strong>mathematical foundations of discrete optimization</strong> and the design of <strong>exact and approximation algorithms</strong> for NP-hard problems. A recurring theme is how different mathematical representations of the same combinatorial objects reveal their geometric and algebraic properties, strengthen relaxations, and inform algorithm design.
             </p>
-            <div class="research-topic">
-              <h3 id="integer-programming-research">Integer Programming and Polyhedral Combinatorics</h3>
-              <p>
-                I study integer programming formulations, polyhedral structure, cutting planes, and decomposition methods. My contributions include strengthened formulations for <a href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/JSTSP.pdf">job sequencing and tool switching</a>, a pseudo-polynomial-time algorithm for the <a href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/7ed1d12f3df4e75d6dbaa52fa9923c5b8ac045db/SitoWebMedia/Articles/Cover.pdf">exact separation of maximum-depth cover inequalities</a>, and branch-and-cut and branch-and-price algorithms for <a href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/PHLRP.pdf">network design</a> and <a href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/7ed1d12f3df4e75d6dbaa52fa9923c5b8ac045db/SitoWebMedia/Articles/MPTG2.pdf">graph covering problems</a>, respectively.
-              </p>
-            </div>
-            <div class="research-topic">
-              <h3 id="uncertainty-learning">Optimization under Uncertainty and Learning</h3>
-              <p>
-                I investigate <strong>robust optimization</strong> and <strong>learning-based approaches</strong> to decision-making under uncertainty. My work includes minimax regret models for <a href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/USPP.pdf">shortest paths</a> and <a href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/439c4eacce20cdea2b10377d2703a59ff067be5e/SitoWebMedia/Articles/BMEU.pdf">phylogenetic inference</a>. In joint work with colleagues, I have shown experimentally that <a href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/DRL.pdf">deep reinforcement learning</a> can yield near-optimal dynamic policies for lot sizing under non-stationary demand, without periodically re-solving the optimization problem.
-              </p>
-            </div>
+            <h3 id="integer-programming-research">Integer Programming and Polyhedral Combinatorics</h3>
+            <p>
+              I study integer programming formulations, polyhedral structure, cutting planes, and decomposition methods. My contributions include strengthened formulations for <a href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/JSTSP.pdf">job sequencing and tool switching</a>, a pseudo-polynomial-time algorithm for the <a href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/7ed1d12f3df4e75d6dbaa52fa9923c5b8ac045db/SitoWebMedia/Articles/Cover.pdf">exact separation of maximum-depth cover inequalities</a>, and branch-and-cut and branch-and-price algorithms for <a href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/PHLRP.pdf">network design</a> and <a href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/7ed1d12f3df4e75d6dbaa52fa9923c5b8ac045db/SitoWebMedia/Articles/MPTG2.pdf">graph covering problems</a>, respectively.
+            </p>
+            <h3 id="uncertainty-learning">Optimization under Uncertainty and Learning</h3>
+            <p>
+              I investigate <strong>robust optimization</strong> and <strong>learning-based approaches</strong> to decision-making under uncertainty. My work includes minimax regret models for <a href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/USPP.pdf">shortest paths</a> and <a href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/439c4eacce20cdea2b10377d2703a59ff067be5e/SitoWebMedia/Articles/BMEU.pdf">phylogenetic inference</a>. In joint work with colleagues, I have shown experimentally that <a href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/DRL.pdf">deep reinforcement learning</a> can yield near-optimal dynamic policies for lot sizing under non-stationary demand, without periodically re-solving the optimization problem.
+            </p>
             <h3 id="hidden-structures">The Mathematics of Hidden Structures</h3>
             <p class="research-subtitle"><em>From Pairwise Observations to Hierarchies</em></p>
             <p>
