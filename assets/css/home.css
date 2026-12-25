@@ -56,7 +56,7 @@ header.major> :last-child {border-bottom:1px solid var(--line)}
 #main .fold > summary h3 {margin:0}
 #main section .fold {margin-top:2.2em}
 
-/* Questions that guide the research. */
+/* Main results of the research. */
 #main .research-questions {list-style:none;margin:1.4em 0 1.8em;padding:1em 1.4em;background:var(--wash);border-left:3px solid var(--a);border-radius:4px}
 #main .research-questions li {position:relative;list-style:none;margin:.5em 0;padding-left:1.3em;text-align:left}
 #main .research-questions li::before {content:"";position:absolute;left:0;top:.7em;width:.4em;height:.4em;border-radius:50%;background:var(--b)}
@@ -230,3 +230,12 @@ html[data-theme="dark"] #banner > .content > header h1 {color:#f0ede6}
   #main .page-coda .view-counts span{white-space:nowrap;display:flex;flex-direction:column}
   #main .page-coda .view-counts :is(strong,time){margin-left:0}
 }
+
+/* Formulas: MathJax vectors with hidden MathML, as in the BMEP guide. */
+.glyphs {position:absolute}
+.typeset {display:inline-block;position:relative;max-width:100%;font-size:1.08em;line-height:1;vertical-align:baseline}
+.typeset>svg {display:inline-block;height:auto;max-width:100%;overflow:visible}
+.notation {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nb {white-space:nowrap}
+.eq {display:flex;justify-content:center;margin:1.2em 0 1.6em}
+.eq .typeset {font-size:1.2em;min-width:0}
