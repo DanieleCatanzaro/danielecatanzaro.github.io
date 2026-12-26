@@ -491,6 +491,13 @@
       #main #research > #integer-programming-research,
       #main #research > #uncertainty-learning,
       #main #research > #hidden-structures {color:var(--b)}
+      #main #research > #hidden-structures + .research-subtitle {
+        color:var(--muted);
+        font-size:calc(1em - 1pt);
+        line-height:1.5;
+        text-wrap:balance;
+        margin:0 0 1.65em;
+      }
       #biography .genealogy-icon {width:1.1em;height:1.1em;vertical-align:-.18em;margin-right:.42em;color:var(--b)}
       #main #scientificproduction .publication-notice {
         font-size:14px;
@@ -621,7 +628,8 @@
             <p>
               I investigate robust optimization and learning-based approaches to decision-making under uncertainty. We studied minimax regret models for <a href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/USPP.pdf">shortest paths</a> and <a href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/439c4eacce20cdea2b10377d2703a59ff067be5e/SitoWebMedia/Articles/BMEU.pdf">phylogenetic inference</a>. In inventory management, our experiments showed that <a href="https://github.com/DanieleCatanzaro/danielecatanzaro.github.io/blob/83ad50658352aded314c11a7f02982ed75715902/SitoWebMedia/Articles/DRL.pdf">deep reinforcement learning</a> can yield near-optimal dynamic policies for lot sizing under non-stationary demand, without periodically re-solving the optimization problem.
             </p>
-            <h3 id="hidden-structures">Optimization over Trees and Networks</h3>
+            <h3 id="hidden-structures">The Mathematics of Hidden Structures</h3>
+            <p class="research-subtitle"><em>From Pairwise Observations to Hierarchies</em></p>
             <p>
               In hierarchical clustering, the available data may consist only of dissimilarities between pairs of objects. I study which features of a hierarchy can be recovered from these observations and how sensitive the result is to changes in the data.
             </p>
