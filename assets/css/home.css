@@ -253,3 +253,17 @@ html[data-theme="dark"] #banner > .content > header h1 {color:#f0ede6}
   text-wrap:balance;
   margin:0 0 1.65em;
 }
+
+@media screen and (min-width:980px) {
+  #main #banner {grid-template-columns:minmax(0,58fr) minmax(0,42fr);gap:0 2.25em;align-items:start;container-type:inline-size}
+  #banner > .content, #banner > .content > header {display:contents}
+  #banner > .content > header h1 {grid-column:1/-1}
+  #banner > .content > header h3 {grid-column:1;margin-top:0;font-size:16px;letter-spacing:normal;color:var(--fg)}
+  #banner > .content > * {grid-column:1;min-width:0}
+  #banner h3 .line {white-space:normal;text-wrap:pretty}
+  #banner .content .research-question {margin-bottom:0}
+  #main #banner > .image.dani-pic {grid-area:2/2/7/3;align-self:stretch;aspect-ratio:auto;max-width:none;position:relative;margin-top:.32em;max-height:76cqw}
+  #banner > .image.dani-pic img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 50%}
+  #main #banner .research-question + p {grid-column:1/-1;margin:1.55em 0 0}
+  #main #banner .profile-links {grid-column:1/-1;justify-content:center}
+}
