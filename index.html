@@ -486,12 +486,14 @@
 
       #main #research .research-lead {color:inherit;font-weight:600}
       #main #research > h2 {margin-bottom:.4em}
-      #main #research > h3:not(#funding) {margin:1.15em 0 .45em}
-      #main #research > p {margin:0 0 .75em}
-      #main #research > #integer-programming-research,
-      #main #research > #uncertainty-learning,
-      #main #research > #hidden-structures {color:var(--b)}
-      #main #research > #hidden-structures + .research-subtitle {
+      #main #research > .research-topic {margin:1em 0;scroll-margin-top:4.2em}
+      #main #research > p, #main #research .fold-body > p {margin:0 0 .75em}
+      #main #research > .research-topic > summary {border:0;padding:.28em 0}
+      #main #research > .research-topic > summary h3 {color:var(--b);margin:0}
+      #main section > details.fold {scroll-margin-top:4.2em}
+      #main section > details.fold + details.fold {margin-top:.65em}
+      #main section > details.fold:not([open]) {margin-bottom:.65em}
+      #main #research #hidden-structures .research-subtitle {
         color:var(--muted);
         font-size:calc(1em - 1pt);
         line-height:1.5;
@@ -623,7 +625,9 @@
             <p>
               My work also extends to graph theory and nonlinear optimization, particularly in connection with inverse problems arising in computational biology.
             </p>
-            <h3 id="hidden-structures">The Mathematics of Hidden Structures</h3>
+            <details class="fold research-topic" id="hidden-structures">
+              <summary><h3>The Mathematics of Hidden Structures</h3></summary>
+              <div class="fold-body">
             <p class="research-subtitle"><em>From Pairwise Observations to Hierarchies</em></p>
             <p>
               Many optimization problems arise from the need to reconstruct structures that cannot be observed directly.
@@ -703,7 +707,11 @@
             </p>
               </div>
             </details>
-            <h3 id="integer-programming-research">Integer Programming, Polyhedral Combinatorics and Graph Theory</h3>
+              </div>
+            </details>
+            <details class="fold research-topic" id="integer-programming-research">
+              <summary><h3>Integer Programming, Polyhedral Combinatorics and Graph Theory</h3></summary>
+              <div class="fold-body">
             <p>
               I am interested in developing mathematical formulations for discrete optimization problems, studying the polyhedral structure of their feasible sets, and designing cutting-plane and decomposition algorithms.
             </p>
@@ -716,13 +724,19 @@
             <p>
               In graph theory, I have studied <a href="SitoWebMedia/Articles/MPTG.pdf">max point-tolerance graphs</a>, their geometric representations and combinatorial characterizations, as well as the computational complexity of optimization problems on this class of graphs.
             </p>
-            <h3 id="uncertainty-learning">Optimization under Uncertainty and Learning</h3>
+              </div>
+            </details>
+            <details class="fold research-topic" id="uncertainty-learning">
+              <summary><h3>Optimization under Uncertainty and Learning</h3></summary>
+              <div class="fold-body">
             <p>
               I am interested in how uncertainty in the input data affects optimization problems and the decisions derived from their solutions. My work in robust optimization includes the study of <a href="SitoWebMedia/Articles/USPP.pdf">shortest path problems</a> and <a href="SitoWebMedia/Articles/BMEU.pdf">phylogenetic inference</a> under interval uncertainty.
             </p>
             <p>
               More recently, I have investigated the use of <a href="SitoWebMedia/Articles/DRL.pdf">deep reinforcement learning</a> in inventory management, with particular attention to dynamic lot sizing under non-stationary demand.
             </p>
+              </div>
+            </details>
             <h3 id="funding">
               Research Funding and Fellowships
             </h3>
@@ -829,10 +843,10 @@
                 <h3>
                   Publications by Research Area
                 </h3>
-                <button type="button" class="fold-all" aria-expanded="true" hidden><span class="when-open">Hide all</span><span class="when-closed">Show all</span></button>
+                <button type="button" class="fold-all" aria-expanded="false" hidden><span class="when-open">Hide all</span><span class="when-closed">Show all</span></button>
               </div>
               <div class="fold-group">
-              <details class="fold" id="trees-and-networks" open>
+              <details class="fold" id="trees-and-networks">
                 <summary><h4>Tree and Network Optimization, Computational Phylogenetics, and Mathematical Biology <span class="fold-count">(23)</span></h4></summary>
                 <div class="fold-body">
                   <ul class="pub-list">
@@ -1000,7 +1014,7 @@
                   </ul>
                 </div>
               </details>
-              <details class="fold" id="coloring-and-covering" open>
+              <details class="fold" id="coloring-and-covering">
                 <summary><h4>Coloring, Covering, and Computational Genetics <span class="fold-count">(6)</span></h4></summary>
                 <div class="fold-body">
                   <ul class="pub-list">
@@ -1050,7 +1064,7 @@
                   </ul>
                 </div>
               </details>
-              <details class="fold" id="graph-theory" open>
+              <details class="fold" id="graph-theory">
                 <summary><h4>Graph Theory and Discrete Mathematics <span class="fold-count">(1)</span></h4></summary>
                 <div class="fold-body">
                   <ul class="pub-list">
@@ -1064,7 +1078,7 @@
                   </ul>
                 </div>
               </details>
-              <details class="fold" id="integer-programming" open>
+              <details class="fold" id="integer-programming">
                 <summary><h4>Integer Programming and Cutting-Plane Methods <span class="fold-count">(1)</span></h4></summary>
                 <div class="fold-body">
                   <ul class="pub-list">
@@ -1078,7 +1092,7 @@
                   </ul>
                 </div>
               </details>
-              <details class="fold" id="industrial-applications" open>
+              <details class="fold" id="industrial-applications">
                 <summary><h4>Industrial Applications and Operations Research <span class="fold-count">(7)</span></h4></summary>
                 <div class="fold-body">
                   <ul class="pub-list">
@@ -1134,7 +1148,7 @@
                   </ul>
                 </div>
               </details>
-              <details class="fold" id="conference-proceedings" open>
+              <details class="fold" id="conference-proceedings">
                 <summary><h4>Peer-Reviewed Conference Proceedings <span class="fold-count">(2)</span></h4></summary>
                 <div class="fold-body">
                   <ul class="pub-list">
@@ -1155,7 +1169,7 @@
                   </ul>
                 </div>
               </details>
-              <details class="fold" id="under-review" open>
+              <details class="fold" id="under-review">
                 <summary><h4>Manuscripts Under Review <span class="fold-count">(2)</span></h4></summary>
                 <div class="fold-body">
                   <ul class="pub-list">
@@ -1177,7 +1191,7 @@
                   </ul>
                 </div>
               </details>
-              <details class="fold" id="working-papers" open>
+              <details class="fold" id="working-papers">
                 <summary><h4>Manuscripts in Preparation <span class="fold-count">(5)</span></h4></summary>
                 <div class="fold-body">
                   <ul class="pub-list">
@@ -1221,10 +1235,11 @@
               </details>
               </div>
             </div>
-            <div class="section level3 pub-block" id="codes">
-              <h3>
+            <details class="fold pub-block" id="codes">
+              <summary><h3>
                 Software and Research Data
-              </h3>
+              </h3></summary>
+              <div class="fold-body">
               <ul class="card-list">
                 <li><strong>Guide to the BMEP</strong> <a href="bmep/">an introduction to the Balanced Minimum Evolution Problem</a>, with its origins, history, and statistical and information-theoretic interpretation.</li>
                 <li><strong>Benchmark instances</strong> <a href="SitoWebMedia/BMEP-datasets.zip">datasets for the BMEP and the MEP</a> (NEXUS, FASTA, and distance matrices).</li>
@@ -1235,6 +1250,7 @@
                 Please contact me if you need specific problem instances or the source code for any of the above works.
               </p>
             </div>
+            </details>
             <p class="publication-notice">
               The manuscripts available on this page are provided solely for personal research and educational purposes. Access to published versions may be subject to the copyright and licensing policies of the respective publishers.
             </p>
@@ -1321,7 +1337,7 @@
               </div>
             </div>
 
-            <details class="fold" id="past-courses" open>
+            <details class="fold" id="past-courses">
               <summary><h3>Past Courses <span class="fold-count">(11, at UCLouvain, Groningen, and Université libre de Bruxelles)</span></h3></summary>
               <div class="fold-body">
               <div class="row past-courses">
@@ -1364,10 +1380,11 @@
               </div>
             </details>
 
-            <div class="section level2" id="teaching-resources">
-              <h3>
+            <details class="fold" id="teaching-resources">
+              <summary><h3>
                 Teaching Resources
-              </h3>
+              </h3></summary>
+              <div class="fold-body">
               <ul class="link-cards">
                 <li>
                   <a href="https://colab.research.google.com/">Google Colaboratory</a>
@@ -1395,6 +1412,7 @@
               <em>Disclaimer:</em> The material available on this webpage is intended for my own use and may include resources that either belong to UCL or that are covered by copyrights. If you reached this page, and you are not a student of UCL, please ensure that your institution has the appropriate rights of use before accessing any of the links above. Also note that the content of the courses listed above is periodically subject to change. If you participate in one of my courses, please refer to the official Teams channel for supplementary information.
             </p>
           </div>
+            </details>
         </section>
         
         <!-- Supervision -->
@@ -1433,10 +1451,11 @@
               </div>
             </div>
           </div>
-          <div class="section level3">
-            <h3>
+            <details class="fold" id="former-doctoral-students">
+              <summary><h3>
               Former Doctoral Students and Postdocs
-            </h3>
+              </h3></summary>
+              <div class="fold-body">
             <div class="row">
               <div class="col-4 col-12-small">
                 <p>
@@ -1466,10 +1485,12 @@
 
             </div>
           </div>
-          <div class="section level3">
-            <h3>
+            </details>
+            <details class="fold" id="doctoral-collaborations">
+              <summary><h3>
               Collaborations with Doctoral Students and Postdocs
-            </h3>
+              </h3></summary>
+              <div class="fold-body">
             <div class="row">
               <div class="col-4 col-12-small">
                 <p>
@@ -1505,7 +1526,8 @@
               </div>
             </div>
           </div>
-          <details class="fold" id="doctoral-defense-committee-memberships" open>
+            </details>
+          <details class="fold" id="doctoral-defense-committee-memberships">
             <summary><h3>Doctoral Defense Committee Memberships <span class="fold-count">(18)</span></h3></summary>
             <div class="fold-body">
             <p>
@@ -1618,12 +1640,7 @@
           }
         });
 
-        // All the lists start open; on phones they start closed
         const phone = Math.min(screen.width, screen.height) < 600;
-
-        if (phone) {
-          document.querySelectorAll('details.fold').forEach(function (d) { d.open = false; });
-        }
 
         // Open the collapsed list that a link points to
         function reveal(element) {
