@@ -487,7 +487,14 @@
       #main section > details.fold {scroll-margin-top:4.2em;margin:1em 0}
       #main section > details.fold + details.fold {margin-top:.12em}
       #main section > details.fold:not([open]) {margin-bottom:.12em}
-      #main #codes {margin-top:.75em}
+      #main #scientificproduction > details.pub-block {margin-top:.2em}
+      #main #scientificproduction > details.pub-block > summary {padding:.45em 0}
+      #main #scientificproduction .fold > summary :is(h3,h4) {
+        font-size:1em;
+        font-weight:var(--fw-strong,700);
+        line-height:1.4;
+        letter-spacing:-.01em;
+      }
       #main #selected-contributions .pub-list {margin-bottom:0}
       @media (pointer:coarse), (max-width:736px) {
         #main details.fold > summary {min-height:44px;box-sizing:border-box;padding-block:10px}
