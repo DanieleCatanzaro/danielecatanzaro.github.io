@@ -331,9 +331,8 @@
         display: flex;
         align-items: baseline;
         gap: 0.8em;
-        padding: 0.7em 0;
-        border-top: 1px solid var(--border-strong);
-        border-bottom: 1px solid var(--border-strong);
+        padding: .32em 0;
+        border: 0;
         color: var(--c-accent);
         cursor: pointer;
         list-style: none;
@@ -369,14 +368,17 @@
       }
 
       .fold > .fold-body {
-        margin-top: 1.5em;
+        margin-top: .75em;
       }
 
       /* Publications */
       .pub-block {
-        margin-top: 3em;
-        padding-top: 2.5em;
-        border-top: 1px solid var(--border-strong);
+        margin-top: 1.35em;
+        padding-top: 0;
+      }
+
+      #main #classification .pub-head h3 {
+        margin-top: 0;
       }
 
       .pub-head {
@@ -414,14 +416,6 @@
         margin: 0;
       }
 
-      .fold-group > .fold > summary {
-        border-top: 0;
-        border-bottom-color: var(--border-soft);
-      }
-
-      .fold-group > .fold:last-child > summary {
-        border-bottom: 0;
-      }
 
       .pub-list {
         margin: 0 0 2em 0;
@@ -490,9 +484,14 @@
       #main #research > p, #main #research .fold-body > p {margin:0 0 .75em}
       #main #research > .research-topic > summary {border:0;padding:.28em 0}
       #main #research > .research-topic > summary h3 {color:var(--b);margin:0}
-      #main section > details.fold {scroll-margin-top:4.2em}
-      #main section > details.fold + details.fold {margin-top:.65em}
-      #main section > details.fold:not([open]) {margin-bottom:.65em}
+      #main section > details.fold {scroll-margin-top:4.2em;margin:1em 0}
+      #main section > details.fold + details.fold {margin-top:.12em}
+      #main section > details.fold:not([open]) {margin-bottom:.12em}
+      #main #codes {margin-top:.75em}
+      #main #selected-contributions .pub-list {margin-bottom:0}
+      @media (pointer:coarse), (max-width:736px) {
+        #main details.fold > summary {min-height:44px;box-sizing:border-box;padding-block:10px}
+      }
       #main #research #hidden-structures .research-subtitle {
         color:var(--muted);
         font-size:calc(1em - 1pt);
@@ -505,7 +504,7 @@
         font-size:14px;
         line-height:1.55;
         color:var(--muted);
-        margin:2em 0 0;
+        margin:.85em 0 0;
       }
     </style>
     <link href="assets/css/reading.css?v=9" rel="stylesheet"/>
