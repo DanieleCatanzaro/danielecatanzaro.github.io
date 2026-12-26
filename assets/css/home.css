@@ -144,7 +144,7 @@ h1,h2,h3,h4 {letter-spacing:-.01em}
 #main .profile-links {margin:1.2em 0 0}
 #main .profile-links li {background:var(--wash)}
 @media(max-width:979px){#main > .inner > #banner {padding:1.4em 1.3em}}
-/* Profile links always on one line; on narrow screens the row scrolls sideways. */
+/* Profile links on one line; on narrow screens they wrap, so that none is cut off. */
 #main .profile-links {flex-wrap:nowrap;gap:.45em;overflow-x:auto;scrollbar-width:none}
 #main .profile-links::-webkit-scrollbar {display:none}
 #main .profile-links li {flex:none;white-space:nowrap;padding:.4em .7em}
@@ -240,3 +240,7 @@ html[data-theme="dark"] #banner > .content > header h1 {color:#f0ede6}
   #banner > .image.dani-pic img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 50%}
   #main #banner .profile-links {grid-column:1/-1;justify-content:flex-start}
 }
+@media(max-width:979px){#main .profile-links {flex-wrap:wrap;overflow-x:visible}}
+
+/* Separate page with the complete list of talks. */
+#main .page-title {margin:0 0 .6em;font-size:1.9em;line-height:1.15;color:var(--a)}

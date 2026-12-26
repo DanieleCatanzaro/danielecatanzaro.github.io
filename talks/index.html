@@ -1,0 +1,660 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <title>
+      Talks and Seminars · Daniele Catanzaro
+    </title>
+    <script src="../assets/js/theme.js?v=10"></script>
+    <script data-goatcounter="https://danielecatanzaro.goatcounter.com/count"
+      async src="//gc.zgo.at/count.js">
+    </script>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+    <link href="../assets/css/main.css" rel="stylesheet"/>
+    <style>
+      /* Main navigation: hamburger menu up to 979px, horizontal bar above */
+      .top-nav {
+        position: fixed;
+        top: max(0.8rem, env(safe-area-inset-top));
+        right: max(0.8rem, env(safe-area-inset-right));
+        display: flex;
+        gap: 1.65em;
+        justify-content: flex-end;
+        align-items: center;
+        z-index: 2100;
+      }
+
+      .top-nav a {
+        border-bottom: 0;
+        color: var(--c-nav);
+      }
+
+      .top-nav .nav-links a {
+        font-family: var(--font-serif);
+        font-weight: var(--fw-heading);
+        white-space: nowrap;
+      }
+
+      .top-nav .nav-links a[aria-current] {
+        color: var(--c-accent);
+      }
+
+      html[data-theme="light"] .top-nav .nav-links a[aria-current] {
+        color: var(--c-heading);
+        box-shadow: 0 2px 0 var(--c-accent);
+      }
+
+      .top-nav > .theme-toggle,
+      .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--c-heading);
+        font-size: 1.2em;
+      }
+
+      @media screen and (max-width: 979px) {
+        #header {
+          height: 3.4em;
+          transform: none !important;
+          -webkit-transform: none !important;
+        }
+
+        .top-nav::before {
+          content: "";
+          position: absolute;
+          inset: -0.5em -0.7em;
+          z-index: -1;
+          border-radius: var(--radius);
+          background: var(--c-bg);
+          opacity: 0.94;
+        }
+
+        .top-nav .nav-links {
+          position: absolute;
+          top: calc(100% + 0.45em);
+          right: 0;
+          min-width: 16rem;
+          max-height: calc(100vh - 5rem);
+          overflow-y: auto;
+          padding: 0.75em 1.2em;
+          border: 1px solid var(--border-strong);
+          border-radius: var(--radius);
+          background: var(--c-bg-alt);
+          box-shadow: 0 0.9em 2.2em rgba(0, 0, 0, 0.2);
+          text-align: right;
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(-0.4em);
+          transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+        }
+
+        body.menu-open .top-nav .nav-links {
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0);
+        }
+
+        .top-nav .nav-links a {
+          display: block;
+          padding: 0.3em 0;
+          font-size: 1.15em;
+        }
+
+        .top-nav .sub-links a {
+          padding: 0.2em 0;
+          font-family: var(--font-sans);
+          font-size: 0.95em;
+          font-weight: var(--fw-normal);
+        }
+
+        .sub-toggle {
+          display: none !important;
+        }
+      }
+
+      @media screen and (min-width: 980px) {
+        #header {
+          padding: 0;
+        }
+
+        .top-nav {
+          position: static;
+          width: 100%;
+          min-height: 3.6em;
+          justify-content: space-between;
+        }
+
+        .nav-toggle {
+          display: none;
+        }
+
+        .top-nav .lang-menu {
+          order: 2;
+          margin-left: auto;
+        }
+
+        .top-nav .theme-toggle {
+          order: 3;
+        }
+
+        .top-nav .nav-links {
+          display: flex;
+          align-items: center;
+          gap: clamp(1.1em, 4vw - 1.4em, 2.3em);
+        }
+
+        .top-nav .nav-links > a,
+        .nav-item > a {
+          padding: 0.3em 0;
+        }
+
+        .top-nav .nav-links a[aria-current] {
+          box-shadow: 0 2px 0 var(--c-accent);
+        }
+
+        .nav-item {
+          position: relative;
+          display: flex;
+          align-items: center;
+          min-height: 3.6em;
+        }
+
+        .sub-links {
+          position: absolute;
+          top: calc(100% - 0.4em);
+          left: -1.1em;
+          display: none;
+          padding: 0.6em 0;
+          border: 1px solid var(--border-strong);
+          border-radius: var(--radius);
+          background: var(--c-bg-alt);
+          box-shadow: 0 0.9em 2.2em rgba(0, 0, 0, 0.35);
+        }
+
+        .nav-item.open .sub-links {
+          display: block;
+        }
+
+        .top-nav .sub-links a {
+          display: block;
+          padding: 0.4em 1.1em;
+          font-family: var(--font-sans);
+          font-size: 0.95em;
+          font-weight: var(--fw-strong);
+        }
+
+        .top-nav .sub-links a:hover,
+        .top-nav .sub-links a:focus-visible {
+          background: var(--c-bg);
+        }
+      }
+
+      .sub-toggle,
+      .sub-toggle:hover,
+      .lang-button,
+      .lang-button:hover {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.7em;
+        height: 1.9em;
+        line-height: 1;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        color: var(--c-nav) !important;
+        cursor: pointer;
+      }
+
+      .sub-toggle::before,
+      .lang-button::before,
+      .fold > summary::before {
+        content: "";
+        flex: none;
+        width: 0.45em;
+        height: 0.45em;
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+        transition: transform 0.2s ease;
+      }
+
+      .sub-toggle::before,
+      .lang-button::before {
+        margin-top: -0.25em;
+      }
+
+      /* Language menu */
+      .lang-menu {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .lang-button,
+      .lang-button:hover {
+        gap: 0.55em;
+        width: auto;
+        padding: 0 0.2em;
+        font-family: var(--font-serif);
+        font-size: 1em;
+        font-weight: var(--fw-heading);
+        letter-spacing: 0;
+        color: var(--c-heading) !important;
+      }
+
+      .lang-button::before {
+        order: 2;
+      }
+
+      .lang-list {
+        position: absolute;
+        top: calc(100% + 0.6em);
+        right: 0;
+        display: none;
+        padding: 0.5em 0;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        background: var(--c-bg-alt);
+        box-shadow: 0 0.9em 2.2em rgba(0, 0, 0, 0.35);
+      }
+
+      .lang-menu.open .lang-list {
+        display: block;
+      }
+
+      .top-nav .lang-list a {
+        display: block;
+        padding: 0.35em 1.3em;
+        font-weight: var(--fw-strong);
+        white-space: nowrap;
+      }
+
+      .top-nav .lang-list a[aria-current] {
+        color: var(--c-accent);
+      }
+
+      .top-nav .lang-list a:hover,
+      .top-nav .lang-list a:focus-visible {
+        background: var(--c-bg);
+      }
+
+      .top-nav a:focus-visible,
+      .sub-toggle:focus-visible,
+      .lang-button:focus-visible,
+      .fold-all:focus-visible,
+      .fold > summary:focus-visible {
+        outline: 2px solid var(--c-accent);
+        outline-offset: 3px;
+      }
+
+      /* Opening */
+      @media screen and (min-width: 980px) {
+        #banner {
+          display: grid;
+          grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+          align-items: center;
+          gap: 4em;
+          padding: 3em 0 4em 0;
+        }
+
+        #banner > .image.dani-pic {
+          justify-self: end;
+          width: 100%;
+          max-width: 30em;
+          margin: 0;
+          aspect-ratio: 4 / 5;
+        }
+
+        #banner > .image.dani-pic img {
+          object-position: 70% 50%;
+        }
+
+        #banner h1 {
+          font-size: clamp(2.4em, 4vw, 3.5em);
+        }
+
+        #banner .content > :last-child {
+          margin-bottom: 0;
+        }
+      }
+
+      /* Collapsible lists */
+      .fold {
+        margin: 0 0 2em 0;
+      }
+
+      .fold > summary {
+        display: flex;
+        align-items: baseline;
+        gap: 0.8em;
+        padding: 0.7em 0;
+        border-top: 1px solid var(--border-strong);
+        border-bottom: 1px solid var(--border-strong);
+        color: var(--c-accent);
+        cursor: pointer;
+        list-style: none;
+      }
+
+      .fold > summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .fold > summary::before {
+        transform: translateY(-0.15em) rotate(-45deg);
+      }
+
+      .fold[open] > summary::before {
+        transform: translateY(-0.2em) rotate(45deg);
+      }
+
+      .fold > summary h3,
+      .fold > summary h4 {
+        margin: 0;
+      }
+
+      .fold > summary:hover h3,
+      .fold > summary:hover h4 {
+        color: var(--c-accent);
+      }
+
+      .fold-count {
+        color: var(--c-text-muted);
+        font-family: var(--font-sans);
+        font-size: 0.85em;
+        font-weight: var(--fw-normal);
+      }
+
+      .fold > .fold-body {
+        margin-top: 1.5em;
+      }
+
+      /* Publications */
+      .pub-block {
+        margin-top: 3em;
+        padding-top: 2.5em;
+        border-top: 1px solid var(--border-strong);
+      }
+
+      .pub-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1.5em;
+      }
+
+      .fold-all[aria-expanded="true"] .when-closed,
+      .fold-all[aria-expanded="false"] .when-open {
+        display: none;
+      }
+
+      .fold-all,
+      .fold-all:hover {
+        flex: none;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        color: var(--c-accent) !important;
+        font-family: var(--font-sans);
+        font-size: 0.9em;
+        font-weight: var(--fw-strong);
+        letter-spacing: 0;
+        line-height: 1.5;
+        text-transform: none;
+        cursor: pointer;
+      }
+
+      .fold-group > .fold {
+        margin: 0;
+      }
+
+      .fold-group > .fold > summary {
+        border-top: 0;
+        border-bottom-color: var(--border-soft);
+      }
+
+      .fold-group > .fold:last-child > summary {
+        border-bottom: 0;
+      }
+
+      .pub-list {
+        margin: 0 0 2em 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .pub-list li {
+        display: grid;
+        grid-template-columns: 3.4em minmax(0, 1fr);
+        margin: 0 0 1.1em 0;
+        padding: 0;
+      }
+
+      .talk-list li {
+        margin-bottom: 0.6em;
+      }
+
+      .talk-date {
+        white-space: nowrap;
+      }
+
+      .pub-year {
+        color: var(--c-text-muted);
+      }
+
+      .pub-title {
+        color: var(--c-heading);
+        font-weight: var(--fw-strong);
+      }
+
+      a.pub-title:hover {
+        color: var(--c-accent);
+      }
+
+      .pub-ref,
+      .pub-note {
+        margin: 0;
+      }
+
+      .pub-note {
+        color: var(--c-text-muted);
+        font-size: 0.93em;
+      }
+
+      /* Room for the fixed bar when jumping to a section */
+      #biography, #research, #scientificproduction, #talks, #teaching, #supervision, #contact {
+        scroll-margin-top: 2em;
+      }
+
+      #selected-contributions, .fold {
+        scroll-margin-top: 6em;
+      }
+
+      .pub-block {
+        scroll-margin-top: 3.5em;
+      }
+
+      .fold-group > .fold {
+        scroll-margin-top: 4.2em;
+      }
+
+      #main #research .research-lead {color:inherit;font-weight:600}
+      #main #research > h2 {margin-bottom:.4em}
+      #main #research > h3:not(#funding) {margin:1.15em 0 .45em}
+      #main #research > p {margin:0 0 .75em}
+      #main #research > #integer-programming-research,
+      #main #research > #uncertainty-learning,
+      #main #research > #hidden-structures {color:var(--b)}
+      #main #research > #hidden-structures + .research-subtitle {
+        color:var(--muted);
+        font-size:calc(1em - 1pt);
+        line-height:1.5;
+        text-wrap:balance;
+        margin:0 0 1.65em;
+      }
+      #biography .genealogy-icon {width:1.1em;height:1.1em;vertical-align:-.18em;margin-right:.42em;color:var(--b)}
+      #main #scientificproduction .publication-notice {
+        font-size:14px;
+        line-height:1.55;
+        color:var(--muted);
+        margin:2em 0 0;
+      }
+    </style>
+    <link href="../assets/css/reading.css?v=9" rel="stylesheet"/>
+    <link href="../assets/css/home.css?v=30" rel="stylesheet"/>
+    <link href="../assets/css/bar.css?v=10" rel="stylesheet"/>
+  </head>
+  <body>
+    <nav class="site-bar" aria-label="Main navigation">
+      <div class="bar">
+        <span class="brand"><a href="../">Home</a><a href="./" aria-current="page">Talks</a></span>
+        <span class="here"></span>
+        <button id="theme" type="button" aria-label="Toggle color theme">&#9680;</button>
+        <details id="chapters"><summary aria-label="Sections"><svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M2 4H22 M2 11H22 M2 18H22"/></svg></summary>
+          <div>
+            <a href="../">Home</a>
+            <a href="../#biography">Biography</a>
+            <a href="../#research">Research</a>
+            <a href="../#scientificproduction">Publications</a>
+            <a href="./" aria-current="page">Talks</a>
+            <a href="../#teaching">Teaching</a>
+            <a href="../#supervision">Supervision</a>
+            <a href="../#contact">Contact</a>
+            <a class="guide" href="../bmep/">Guide to the BMEP</a>
+          </div>
+        </details>
+      </div>
+    </nav>
+    <div id="wrapper">
+      <div id="main">
+        <div class="inner">
+          <section id="talks">
+
+            <h1 class="page-title">Talks and Seminars</h1>
+            <p>
+              A selection of my talks at conferences, workshops, universities, and research institutes.
+            </p>
+            <div class="row">
+              <div class="col-6 col-12-small">
+                <h3>
+                  Conferences and Workshops
+                </h3>
+                <ul class="pub-list talk-list">
+                  <li><span class="pub-year">2026</span> <div>24th Conference of the International Federation of Operational Research Societies (IFORS 2026), Vienna, Austria, <span class="talk-date">July 12-17</span>.</div></li>
+                  <li><span class="pub-year">2026</span> <div>Phylogenetics Workshop, Lorentz Center, Leiden University, the Netherlands, <span class="talk-date">June 29 - July 3</span>.</div></li>
+                  <li><span class="pub-year">2025</span> <div>Mixed Integer Programming Workshop (MIP 2025), University of Minnesota, Minneapolis, <span class="talk-date">June 2-6</span>.</div></li>
+                  <li><span class="pub-year">2024</span> <div>Algorithmic Advances and Implementation Challenges: Developing Practical Tools for Phylogenetic Inference, ICERM, Brown University, Rhode Island, <span class="talk-date">November 18-22</span> <span>(video)</span>.</div></li>
+                  <li><span class="pub-year">2024</span> <div>25th International Symposium on Mathematical Programming (ISMP 2024), Montreal, Canada, <span class="talk-date">July 21-26</span>.</div></li>
+                  <li><span class="pub-year">2024</span> <div>International Symposium on Combinatorial Optimization (ISCO 2024), Tenerife, <span class="talk-date">May 22-24</span>.</div></li>
+                  <li><span class="pub-year">2023</span> <div>Sumner Workshop 2023 on Phylogenomics and Evolutionary Networks, Christchurch, New Zealand, <span class="talk-date">February 13-16</span>.</div></li>
+                  <li><span class="pub-year">2023</span> <div>Deco 23, 26th Annual New Zealand Phylogenomics Meeting, Napier, New Zealand, <span class="talk-date">February 7-10</span>.</div></li>
+                  <li><span class="pub-year">2022</span> <div>Cargèse Workshop on Combinatorial Optimization, Cargèse, France, <span class="talk-date">September 19-23</span>.</div></li>
+                  <li><span class="pub-year">2022</span> <div>32nd European Conference on Operations Research (EURO 2022), Espoo, Finland, <span class="talk-date">July 3-6</span>.</div></li>
+                  <li><span class="pub-year">2022</span> <div>Mathematical and Computational Evolutionary Biology (MCEB 2022), Château-d’Œx, Switzerland, <span class="talk-date">June 26-30</span>.</div></li>
+                  <li><span class="pub-year">2022</span> <div>International Symposium on Combinatorial Optimization (ISCO 2022), <span>held online</span>, <span class="talk-date">May 18-20</span>.</div></li>
+                </ul>
+                <details class="fold" open>
+                  <summary><h4>Earlier conferences and workshops, 2005-2019 <span class="fold-count">(23)</span></h4></summary>
+                  <ul class="fold-body pub-list talk-list">
+                  <li><span class="pub-year">2019</span> <div>30th European Conference on Operations Research (EURO) 2019, Dublin, Ireland, <span class="talk-date">June 23-26</span>.</div></li>
+                  <li><span class="pub-year">2018</span> <div>23rd International Symposium on Mathematical Programming (ISMP 2018), Bordeaux, France, <span class="talk-date">July 1-6</span>.</div></li>
+                  <li><span class="pub-year">2018</span> <div>International Conference 2018 on Applied Combinatorial Optimization (EURO/ALIO 2018), Bologna, Italy, <span class="talk-date">June 25-27</span>.</div></li>
+                  <li><span class="pub-year">2016</span> <div>CORE@50 Conference, Center for Operations Research and Econometrics, Louvain-la-Neuve, Belgium, <span class="talk-date">May 23-27</span>.</div></li>
+                  <li><span class="pub-year">2016</span> <div>30th Annual Conference of the Belgian Operations Research Society, Louvain-la-Neuve, Belgium, <span class="talk-date">January 28-29</span>.</div></li>
+                  <li><span class="pub-year">2015</span> <div>22nd International Symposium on Mathematical Programming (ISMP 2015), Pittsburgh, PA, <span class="talk-date">July 12-17</span>.</div></li>
+                  <li><span class="pub-year">2013</span> <div>26th European Conference on Operations Research (EURO) 2013, Rome, Italy, <span class="talk-date">July 1-4</span>.</div></li>
+                  <li><span class="pub-year">2012</span> <div>Journées Graphes et Algorithmes 2012 (JGA), Clermont-Ferrand, France, <span class="talk-date">November 14-16</span>. <span>Invited Talk.</span></div></li>
+                  <li><span class="pub-year">2012</span> <div>2nd Bio-Optimization Workshop: Optimization techniques applied to biology, Lisbon, Portugal, <span class="talk-date">September 22</span>. <span>Plenary Talk.</span></div></li>
+                  <li><span class="pub-year">2012</span> <div>Computational Biology, Bioinformatics and Medicine (EURO-CBBM), University of Nottingham, Nottingham, United Kingdom, <span class="talk-date">September 13-15</span>.</div></li>
+                  <li><span class="pub-year">2012</span> <div>21st International Symposium on Mathematical Programming (ISMP 2012), Berlin, Germany, <span class="talk-date">August 19-24</span>.</div></li>
+                  <li><span class="pub-year">2012</span> <div>International Symposium on Bioinformatics Research and Applications (ISBRA 2012), Dallas, Texas, <span class="talk-date">May 21-23</span>.</div></li>
+                  <li><span class="pub-year">2012</span> <div>26th Annual Conference of the Belgian Operations Research Society, Brussels, <span class="talk-date">February 2-3</span>.</div></li>
+                  <li><span class="pub-year">2011</span> <div>Bio-Optimization Workshop: Optimization techniques applied to biology, Coimbra, Portugal, <span class="talk-date">June 25</span>. <span>Plenary Talk.</span></div></li>
+                  <li><span class="pub-year">2010</span> <div>24th European Conference on Operations Research (EURO XXIV), Lisbon, Portugal, <span class="talk-date">July 11-14</span>.</div></li>
+                  <li><span class="pub-year">2010</span> <div>International Workshop on Combinatorial Optimization (Aussois 2010), Aussois, France, <span class="talk-date">January 3-9</span>.</div></li>
+                  <li><span class="pub-year">2009</span> <div>20th International Symposium on Mathematical Programming (ISMP 2009), Chicago, Illinois, <span class="talk-date">August 23-28</span>.</div></li>
+                  <li><span class="pub-year">2009</span> <div>23rd European Immunogenetics and Histocompatibility Conference (EFI) 2009, Ulm, Germany, <span class="talk-date">May 09-12</span>.</div></li>
+                  <li><span class="pub-year">2008</span> <div>Computational Biology, Bioinformatics and Medicine (EURO-CBBM), Consiglio Nazionale delle Ricerche (CNR), Rome, Italy, <span class="talk-date">September 15-17</span>.</div></li>
+                  <li><span class="pub-year">2008</span> <div>7th Cologne-Twente Workshop on Graphs and Combinatorial Optimization, Università degli Studi di Milano, Gargnano, Italy, <span class="talk-date">May 13-15</span>.</div></li>
+                  <li><span class="pub-year">2008</span> <div>International Symposium on Combinatorial Optimization 2008, University of Warwick, Warwick, United Kingdom, <span class="talk-date">March 16-19</span>.</div></li>
+                  <li><span class="pub-year">2007</span> <div>Future Directions in Phylogenetic Methods and Models, Isaac Newton Institute for Mathematical Sciences, Cambridge, United Kingdom, <span class="talk-date">December 17-21</span>.</div></li>
+                  <li><span class="pub-year">2005</span> <div>9th Evolutionary Biology Meeting, Marseille, France, <span class="talk-date">September 21-23</span>.</div></li>
+                  </ul>
+                </details>
+              </div>
+              <div class="col-6 col-12-small">
+                <h3>
+                  Research Seminars
+                </h3>
+                <ul class="pub-list talk-list">
+                  <li><span class="pub-year">2026</span> <div>KU Leuven, Belgium, <span class="talk-date">November 26</span>.</div></li>
+                  <li><span class="pub-year">2024</span> <div>Louvain Institute of Biomolecular Science and Technology, UCLouvain, <span class="talk-date">December 6</span>.</div></li>
+                  <li><span class="pub-year">2024</span> <div>Department of Electrical, Electronic, and Information Engineering, University of Bologna, <span class="talk-date">April 11</span>.</div></li>
+                  <li><span class="pub-year">2024</span> <div>Computer Science Department, University of Pisa, <span class="talk-date">April 9</span>.</div></li>
+                  <li><span class="pub-year">2023</span> <div>Business School, University of Edinburgh, <span class="talk-date">April 26</span>.</div></li>
+                  <li><span class="pub-year">2023</span> <div>ICHEC Brussels Management School, Brussels, Belgium.</div></li>
+                  <li><span class="pub-year">2022</span> <div>Computer Science Department, Université libre de Bruxelles, <span class="talk-date">February 8</span>.</div></li>
+                  <li><span class="pub-year">2021</span> <div>1ère journée ROADEF et ORBEL, joint annual meeting of ROADEF and ORBEL, <span class="talk-date">February 1</span>. <span>Workshop held online due to COVID-19 restrictions. Co-Organizer.</span></div></li>
+                  <li><span class="pub-year">2020</span> <div>Istituto di Analisi dei Sistemi ed Informatica “Antonio Ruberti” (IASI-CNR), Roma, Italy, <span class="talk-date">February 26</span>.</div></li>
+                </ul>
+                <details class="fold" open>
+                  <summary><h4>Earlier seminars, 2004-2016 <span class="fold-count">(32)</span></h4></summary>
+                  <ul class="fold-body pub-list talk-list">
+                  <li><span class="pub-year">2016</span> <div>IB2, Université libre de Bruxelles – Vrije Universiteit Brussel, Brussels, Belgium, <span class="talk-date">April 22</span>.</div></li>
+                  <li><span class="pub-year">2015</span> <div>Department of Computer Science, University of Palermo, Palermo, Italy, <span class="talk-date">February 12</span>.</div></li>
+                  <li><span class="pub-year">2015</span> <div>Ludwig Institute for Cancer Research, De Duve Institute, Université catholique de Louvain, Brussels, Belgium, <span class="talk-date">February 5</span>.</div></li>
+                  <li><span class="pub-year">2014</span> <div>Center for Operations Research and Econometrics (CORE), Université catholique de Louvain, Louvain-la-Neuve, Belgium, <span class="talk-date">October 28</span>.</div></li>
+                  <li><span class="pub-year">2013</span> <div>Department of Applied Mathematics, SINTEF, Oslo, Norway, <span class="talk-date">November 8</span>.</div></li>
+                  <li><span class="pub-year">2013</span> <div>CODeS – KAHO Sint-Lieven, Catholic University Leuven, Gent, Belgium, <span class="talk-date">August 23</span>.</div></li>
+                  <li><span class="pub-year">2013</span> <div>Operations Research Unit, Polytechnic of Mons, Belgium, <span class="talk-date">June 8</span>.</div></li>
+                  <li><span class="pub-year">2013</span> <div>Computer Science Department, Polytechnic of Lille, France, <span class="talk-date">May 13</span>.</div></li>
+                  <li><span class="pub-year">2013</span> <div>Computer Science Department, University of Southern Denmark, Odense, Denmark, <span class="talk-date">February 12</span>.</div></li>
+                  <li><span class="pub-year">2012</span> <div>Unit of Bioinformatics and Sequence Analysis, INRIA Lille – Nord Europe, France, <span class="talk-date">December 4</span>.</div></li>
+                  <li><span class="pub-year">2012</span> <div>CODeS – KAHO Sint-Lieven – KU Leuven, Gent, Belgium, <span class="talk-date">December 3</span>.</div></li>
+                  <li><span class="pub-year">2012</span> <div>Department of Computer Science, King’s College London, UK, <span class="talk-date">November 6</span>.</div></li>
+                  <li><span class="pub-year">2012</span> <div>Laboratoire d’Informatique, de Robotique et de Microélectronique de Montpellier (LIRMM)-CNRS, Montpellier, France, <span class="talk-date">October 3</span>.</div></li>
+                  <li><span class="pub-year">2012</span> <div>Center of Genomic Science, Italian Institute of Technology, Milan, Italy, <span class="talk-date">September 19</span>.</div></li>
+                  <li><span class="pub-year">2012</span> <div>Faculty of Economics and Business, University of Groningen, Groningen, The Netherlands, <span class="talk-date">September 17</span>.</div></li>
+                  <li><span class="pub-year">2012</span> <div>Department of Biological Sciences, Carnegie Mellon University, Pittsburgh, PA, USA, <span class="talk-date">June 5</span>.</div></li>
+                  <li><span class="pub-year">2011</span> <div>Bioinformatics Research Center and Department of Economics and Business, Aarhus Universitet, Aarhus, Denmark, <span class="talk-date">October 20-21</span>.</div></li>
+                  <li><span class="pub-year">2011</span> <div>School of Mathematics, University of Southampton, Southampton, UK, <span class="talk-date">May 30th – June 1</span>.</div></li>
+                  <li><span class="pub-year">2011</span> <div>Department of Industrial Engineering and Operations Research, Columbia University, New York, NY, <span class="talk-date">April 26</span>.</div></li>
+                  <li><span class="pub-year">2011</span> <div>Tepper School of Business, Carnegie Mellon University, Pittsburgh, PA, USA, <span class="talk-date">April 8</span>.</div></li>
+                  <li><span class="pub-year">2010</span> <div>Department of Computer Science, Reykjavik University, Reykjavik, Iceland, <span class="talk-date">June 10</span>.</div></li>
+                  <li><span class="pub-year">2010</span> <div>Department of Mathematics and Computer Science, Freie Universität Berlin, Germany, <span class="talk-date">June 2</span>.</div></li>
+                  <li><span class="pub-year">2009</span> <div>Computational Evolutionary Genomics Group, University Medical Center (C.M.U.), Department of Medicine, Swiss Institute for Bioinformatics (S.I.B.), Geneva, Switzerland, <span class="talk-date">June 22</span>.</div></li>
+                  <li><span class="pub-year">2009</span> <div>Computer Science Department, Università degli Studi di Torino, Turin, Italy, <span class="talk-date">June 16</span>.</div></li>
+                  <li><span class="pub-year">2008</span> <div>Bioinformatics Research Group, Department of Electrical Engineering (ESAT/SCD), Catholic University Leuven, Belgium, <span class="talk-date">November 5</span>.</div></li>
+                  <li><span class="pub-year">2008</span> <div>OptLab, Department of Information Technologies, University of Milan, Crema, Italy, <span class="talk-date">May 17</span>.</div></li>
+                  <li><span class="pub-year">2008</span> <div>Centro de Investigação Operacional, Faculdade de Ciências, Universidade de Lisboa, Lisbon, Portugal, <span class="talk-date">February 10-12</span>.</div></li>
+                  <li><span class="pub-year">2007</span> <div>Institut de Recherches Interdisciplinaires et de Développements en Intelligence Artificielle (IRIDIA), Université libre de Bruxelles (ULB), Belgium, <span class="talk-date">March 20</span>.</div></li>
+                  <li><span class="pub-year">2007</span> <div>13th Mathematical Programming Meeting – 3rd FNRS cycle, Han-sur-Lesse, Belgium, <span class="talk-date">March 22-23</span>.</div></li>
+                  <li><span class="pub-year">2006</span> <div>CINBIOS (Centre de BioInformatique et BioModelisation) meeting, Department of Computer Science, Université libre de Bruxelles, Belgium, <span class="talk-date">September 29</span>.</div></li>
+                  <li><span class="pub-year">2004</span> <div>Computer Engineering and Networks Laboratory (TIK), E.T.H. Zurich, Switzerland, <span class="talk-date">October 7</span>.</div></li>
+                  <li><span class="pub-year">2004</span> <div>Metaheuristics Network Final Meeting, Edinburgh, UK, <span class="talk-date">June 27-29</span>.</div></li>
+                  </ul>
+                </details>
+              </div>
+            </div>
+          </section>
+          <p><a href="../#talks">← Back to the homepage</a></p>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        const menu = document.getElementById('chapters');
+        document.addEventListener('click', function (e) { if (!menu.contains(e.target)) { menu.open = false; } });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+        });
+      })();
+    </script>
+  </body>
+</html>

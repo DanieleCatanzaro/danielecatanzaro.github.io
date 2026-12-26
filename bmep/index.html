@@ -63,7 +63,7 @@
 
 <p>Suppose the four terminal branches of AB | CD each have length 1 and the internal branch has length 0.2. The distance within each pair is 2. Every distance across the split is 2.2. Doubling all five lengths changes every distance and preserves the split.</p>
 <p>Even an imperfect estimate can preserve the distinction. The sum for AB and CD is 4, while both competing sums are 4.4. If each distance changes by less than 0.1, the first sum remains strictly smaller. The exact branch lengths need not be known to identify the split.</p>
-<blockquote>What can be identified robustly from the data should not depend on a detailed evolutionary model.</blockquote>
+<blockquote>Once the distances are fixed, comparing topologies requires no further appeal to the evolutionary model. How reliable the choice is depends on how small the errors in the distances are relative to the internal branches.</blockquote>
 <h3>Where the model enters</h3>
 <p>In a distance analysis, a model of molecular evolution can be used to convert the observed differences between two sequences into an estimate of the change along the path connecting them. Repeating this calculation for all pairs gives a distance matrix.</p>
 <p>Once that matrix is fixed, the BME criterion ranks topologies without fitting the molecular model again for each candidate. Branch lengths and other parameters can subsequently be estimated on the selected topology.</p>
